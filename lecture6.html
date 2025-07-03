@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Dev Guru - JavaScript Tutorial Lecture 6</title>
+    <link rel="stylesheet" href="lecture6.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <i class="fas fa-code"></i>
+          <span>Tech Dev Guru</span>
+        </div>
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>JavaScript Tutorial Series</h3>
+        <button class="close-sidebar" onclick="toggleSidebar()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h4>Getting Started</h4>
+          <a href="index.html" class="sidebar-link">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <h4>Core Concepts</h4>
+          <a href="lecture1.html" class="sidebar-link">
+            <i class="fas fa-play"></i>
+            <span>Lecture 1: JavaScript Introduction</span>
+            <div class="lecture-meta">
+              <small>What is JavaScript, Features, History</small>
+            </div>
+          </a>
+          <a href="lecture2.html" class="sidebar-link">
+            <i class="fas fa-play-circle"></i>
+            <span>Lecture 2: JavaScript Execution</span>
+            <div class="lecture-meta">
+              <small>Browser, HTML, Node.js</small>
+            </div>
+          </a>
+          <a href="lecture3.html" class="sidebar-link">
+            <i class="fas fa-server"></i>
+            <span>Lecture 3: Architecture & Rendering</span>
+            <div class="lecture-meta">
+              <small>Client-Server, Render Process</small>
+            </div>
+          </a>
+          <a href="lecture4.html" class="sidebar-link">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Lecture 4: Async Programming</span>
+            <div class="lecture-meta">
+              <small>Promises, Async/Await, Event Loop</small>
+            </div>
+          </a>
+          <a href="lecture5.html" class="sidebar-link">
+            <i class="fas fa-box"></i>
+            <span>Lecture 5: JavaScript Variables</span>
+            <div class="lecture-meta">
+              <small>Variables, Data Types, Dynamic Typing</small>
+            </div>
+          </a>
+          <a href="lecture6.html" class="sidebar-link active">
+            <i class="fas fa-calculator"></i>
+            <span>Lecture 6: JavaScript Operators</span>
+            <div class="lecture-meta">
+              <small>Arithmetic, Comparison, Logical, Assignment</small>
+            </div>
+          </a>
+          <a href="lecture7.html" class="sidebar-link">
+            <i class="fas fa-code-branch"></i>
+            <span>Lecture 7: Conditional Statements</span>
+            <div class="lecture-meta">
+              <small>if, else, switch, ternary, truthy/falsy</small>
+            </div>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              <span class="highlight">Lecture 6</span>
+              JavaScript Operators
+            </h1>
+            <p class="hero-description">
+              Master the different types of operators in JavaScript - the
+              building blocks for performing operations on variables and values
+              in your code.
+            </p>
+            <div class="operator-types-overview">
+              <div class="operator-type">
+                <span class="operator-symbol">+</span>
+                <span class="operator-name">Arithmetic</span>
+              </div>
+              <div class="operator-type">
+                <span class="operator-symbol">===</span>
+                <span class="operator-name">Comparison</span>
+              </div>
+              <div class="operator-type">
+                <span class="operator-symbol">&&</span>
+                <span class="operator-name">Logical</span>
+              </div>
+              <div class="operator-type">
+                <span class="operator-symbol">=</span>
+                <span class="operator-name">Assignment</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="content">
+        <div class="container">
+          <h2 class="section-title">What are Operators?</h2>
+
+          <div class="concept-card">
+            <div class="concept-header">
+              <div class="concept-icon">
+                <i class="fas fa-calculator"></i>
+              </div>
+              <div class="concept-info">
+                <h3>Operator Definition</h3>
+                <p>Symbols that perform operations on operands</p>
+              </div>
+            </div>
+            <div class="concept-content">
+              <p>
+                Operators in JavaScript are <strong>symbols</strong> that
+                perform operations on operands (values and variables). They are
+                the building blocks for creating expressions and manipulating
+                data in your programs.
+              </p>
+            </div>
+          </div>
+
+          <!-- Arithmetic Operators -->
+          <div class="operator-category">
+            <h3 class="category-title">
+              <i class="fas fa-plus-circle"></i>
+              Arithmetic Operators
+              <span class="category-subtitle">Mathematical operations</span>
+            </h3>
+            <div class="operators-grid">
+              <div class="operator-card">
+                <div class="operator-header">
+                  <div class="operator-symbol">+</div>
+                  <div class="operator-name">Addition</div>
+                </div>
+                <div class="operator-description">
+                  <p>Adds two operands together</p>
+                  <code>5 + 3 = 8</code>
+                  <code>"Hello" + " World" = "Hello World"</code>
+                </div>
+              </div>
+
+              <div class="operator-card">
+                <div class="operator-header">
+                  <div class="operator-symbol">-</div>
+                  <div class="operator-name">Subtraction</div>
+                </div>
+                <div class="operator-description">
+                  <p>Subtracts the right operand from the left</p>
+                  <code>10 - 4 = 6</code>
+                </div>
+              </div>
+
+              <div class="operator-card">
+                <div class="operator-header">
+                  <div class="operator-symbol">*</div>
+                  <div class="operator-name">Multiplication</div>
+                </div>
+                <div class="operator-description">
+                  <p>Multiplies two operands</p>
+                  <code>6 * 7 = 42</code>
+                </div>
+              </div>
+
+              <div class="operator-card">
+                <div class="operator-header">
+                  <div class="operator-symbol">/</div>
+                  <div class="operator-name">Division</div>
+                </div>
+                <div class="operator-description">
+                  <p>Divides the left operand by the right</p>
+                  <code>20 / 4 = 5</code>
+                </div>
+              </div>
+
+              <div class="operator-card">
+                <div class="operator-header">
+                  <div class="operator-symbol">%</div>
+                  <div class="operator-name">Modulus</div>
+                </div>
+                <div class="operator-description">
+                  <p>Returns the remainder of a division</p>
+                  <code>17 % 5 = 2</code>
+                </div>
+              </div>
+
+              <div class="operator-card">
+                <div class="operator-header">
+                  <div class="operator-symbol">**</div>
+                  <div class="operator-name">Exponentiation</div>
+                </div>
+                <div class="operator-description">
+                  <p>Raises the left operand to the power of the right</p>
+                  <code>2 ** 3 = 8</code>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparison Operators -->
+          <div class="operator-category">
+            <h3 class="category-title">
+              <i class="fas fa-balance-scale"></i>
+              Comparison Operators
+              <span class="category-subtitle"
+                >Compare values and return boolean</span
+              >
+            </h3>
+            <div class="operators-grid">
+              <div class="operator-card comparison">
+                <div class="operator-header">
+                  <div class="operator-symbol">===</div>
+                  <div class="operator-name">Strict Equality</div>
+                </div>
+                <div class="operator-description">
+                  <p>Compares value and type (no type coercion)</p>
+                  <code>5 === 5 → true</code>
+                  <code>5 === "5" → false</code>
+                </div>
+              </div>
+
+              <div class="operator-card comparison">
+                <div class="operator-header">
+                  <div class="operator-symbol">!==</div>
+                  <div class="operator-name">Strict Inequality</div>
+                </div>
+                <div class="operator-description">
+                  <p>Compares value and type for inequality</p>
+                  <code>5 !== "5" → true</code>
+                  <code>5 !== 5 → false</code>
+                </div>
+              </div>
+
+              <div class="operator-card comparison">
+                <div class="operator-header">
+                  <div class="operator-symbol">></div>
+                  <div class="operator-name">Greater Than</div>
+                </div>
+                <div class="operator-description">
+                  <p>Checks if left operand is greater than right</p>
+                  <code>10 > 5 → true</code>
+                  <code>3 > 8 → false</code>
+                </div>
+              </div>
+
+              <div class="operator-card comparison">
+                <div class="operator-header">
+                  <div class="operator-symbol"><</div>
+                  <div class="operator-name">Less Than</div>
+                </div>
+                <div class="operator-description">
+                  <p>Checks if left operand is less than right</p>
+                  <code>3 < 8 → true</code>
+                  <code>10 < 5 → false</code>
+                </div>
+              </div>
+
+              <div class="operator-card comparison">
+                <div class="operator-header">
+                  <div class="operator-symbol">>=</div>
+                  <div class="operator-name">Greater Than or Equal</div>
+                </div>
+                <div class="operator-description">
+                  <p>
+                    Checks if left operand is greater than or equal to right
+                  </p>
+                  <code>10 >= 10 → true</code>
+                  <code>5 >= 8 → false</code>
+                </div>
+              </div>
+
+              <div class="operator-card comparison">
+                <div class="operator-header">
+                  <div class="operator-symbol"><=</div>
+                  <div class="operator-name">Less Than or Equal</div>
+                </div>
+                <div class="operator-description">
+                  <p>Checks if left operand is less than or equal to right</p>
+                  <code>5 <= 8 → true</code>
+                  <code>10 <= 5 → false</code>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Logical Operators -->
+          <div class="operator-category">
+            <h3 class="category-title">
+              <i class="fas fa-sitemap"></i>
+              Logical Operators
+              <span class="category-subtitle"
+                >Logical operations on boolean values</span
+              >
+            </h3>
+            <div class="operators-grid">
+              <div class="operator-card logical">
+                <div class="operator-header">
+                  <div class="operator-symbol">&&</div>
+                  <div class="operator-name">AND</div>
+                </div>
+                <div class="operator-description">
+                  <p>Returns true if both operands are true</p>
+                  <code>true && true → true</code>
+                  <code>true && false → false</code>
+                </div>
+              </div>
+
+              <div class="operator-card logical">
+                <div class="operator-header">
+                  <div class="operator-symbol">||</div>
+                  <div class="operator-name">OR</div>
+                </div>
+                <div class="operator-description">
+                  <p>Returns true if at least one operand is true</p>
+                  <code>true || false → true</code>
+                  <code>false || false → false</code>
+                </div>
+              </div>
+
+              <div class="operator-card logical">
+                <div class="operator-header">
+                  <div class="operator-symbol">!</div>
+                  <div class="operator-name">NOT</div>
+                </div>
+                <div class="operator-description">
+                  <p>Returns the opposite boolean value</p>
+                  <code>!true → false</code>
+                  <code>!false → true</code>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Assignment Operators -->
+          <div class="operator-category">
+            <h3 class="category-title">
+              <i class="fas fa-arrow-right"></i>
+              Assignment Operators
+              <span class="category-subtitle">Assign values to variables</span>
+            </h3>
+            <div class="operators-grid">
+              <div class="operator-card assignment">
+                <div class="operator-header">
+                  <div class="operator-symbol">=</div>
+                  <div class="operator-name">Assignment</div>
+                </div>
+                <div class="operator-description">
+                  <p>Assigns value to a variable</p>
+                  <code>let x = 5;</code>
+                </div>
+              </div>
+
+              <div class="operator-card assignment">
+                <div class="operator-header">
+                  <div class="operator-symbol">+=</div>
+                  <div class="operator-name">Addition Assignment</div>
+                </div>
+                <div class="operator-description">
+                  <p>Adds and assigns the result</p>
+                  <code>x += 3 // x = x + 3</code>
+                </div>
+              </div>
+
+              <div class="operator-card assignment">
+                <div class="operator-header">
+                  <div class="operator-symbol">-=</div>
+                  <div class="operator-name">Subtraction Assignment</div>
+                </div>
+                <div class="operator-description">
+                  <p>Subtracts and assigns the result</p>
+                  <code>x -= 2 // x = x - 2</code>
+                </div>
+              </div>
+
+              <div class="operator-card assignment">
+                <div class="operator-header">
+                  <div class="operator-symbol">*=</div>
+                  <div class="operator-name">Multiplication Assignment</div>
+                </div>
+                <div class="operator-description">
+                  <p>Multiplies and assigns the result</p>
+                  <code>x *= 4 // x = x * 4</code>
+                </div>
+              </div>
+
+              <div class="operator-card assignment">
+                <div class="operator-header">
+                  <div class="operator-symbol">/=</div>
+                  <div class="operator-name">Division Assignment</div>
+                </div>
+                <div class="operator-description">
+                  <p>Divides and assigns the result</p>
+                  <code>x /= 2 // x = x / 2</code>
+                </div>
+              </div>
+
+              <div class="operator-card assignment">
+                <div class="operator-header">
+                  <div class="operator-symbol">%=</div>
+                  <div class="operator-name">Modulus Assignment</div>
+                </div>
+                <div class="operator-description">
+                  <p>Applies modulus and assigns the result</p>
+                  <code>x %= 3 // x = x % 3</code>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Increment/Decrement Operators -->
+          <div class="operator-category">
+            <h3 class="category-title">
+              <i class="fas fa-sort"></i>
+              Increment & Decrement
+              <span class="category-subtitle">Increase or decrease by 1</span>
+            </h3>
+            <div class="operators-grid">
+              <div class="operator-card increment">
+                <div class="operator-header">
+                  <div class="operator-symbol">++</div>
+                  <div class="operator-name">Increment</div>
+                </div>
+                <div class="operator-description">
+                  <p>Increases value by 1</p>
+                  <code>++x // Pre-increment</code>
+                  <code>x++ // Post-increment</code>
+                </div>
+              </div>
+
+              <div class="operator-card increment">
+                <div class="operator-header">
+                  <div class="operator-symbol">--</div>
+                  <div class="operator-name">Decrement</div>
+                </div>
+                <div class="operator-description">
+                  <p>Decreases value by 1</p>
+                  <code>--x // Pre-decrement</code>
+                  <code>x-- // Post-decrement</code>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ternary Operator -->
+          <div class="operator-category">
+            <h3 class="category-title">
+              <i class="fas fa-question-circle"></i>
+              Conditional (Ternary) Operator
+              <span class="category-subtitle"
+                >Shorthand for if-else statements</span
+              >
+            </h3>
+            <div class="operators-grid">
+              <div class="operator-card ternary">
+                <div class="operator-header">
+                  <div class="operator-symbol">? :</div>
+                  <div class="operator-name">Ternary</div>
+                </div>
+                <div class="operator-description">
+                  <p>Conditional operator with three operands</p>
+                  <code>condition ? valueIfTrue : valueIfFalse</code>
+                  <code>age >= 18 ? "Adult" : "Minor"</code>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Practical Examples -->
+          <div class="examples-section">
+            <h3 class="section-title">Practical Examples</h3>
+
+            <div class="example-card">
+              <h4>Calculator Function</h4>
+              <pre><code>function calculate(a, b, operator) {
+  switch (operator) {
+    case '+':
+      return a + b;
+    case '-':
+      return a - b;
+    case '*':
+      return a * b;
+    case '/':
+      return b !== 0 ? a / b : "Cannot divide by zero";
+    case '%':
+      return a % b;
+    default:
+      return "Invalid operator";
+  }
+}
+
+console.log(calculate(10, 5, '+')); // 15
+console.log(calculate(10, 3, '%')); // 1</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Age Verification</h4>
+              <pre><code>function checkAge(age) {
+  // Using comparison and logical operators
+  if (age >= 18 && age <= 65) {
+    return "Eligible for employment";
+  } else if (age > 65) {
+    return "Eligible for retirement";
+  } else {
+    return "Too young for employment";
+  }
+}
+
+// Using ternary operator
+const canVote = age >= 18 ? "Can vote" : "Cannot vote";
+console.log(canVote);</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Form Validation</h4>
+              <pre><code>function validateForm(username, password) {
+  // Using logical operators
+  const isValidUsername = username.length >= 3 && username.length <= 20;
+  const isValidPassword = password.length >= 8;
+  
+  // Using logical AND
+  const isFormValid = isValidUsername && isValidPassword;
+  
+  return {
+    valid: isFormValid,
+    message: isFormValid ? "Form is valid" : "Please check your inputs"
+  };
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Overlay for mobile sidebar -->
+    <div
+      class="sidebar-overlay"
+      id="sidebarOverlay"
+      onclick="toggleSidebar()"
+    ></div>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2024 Tech Dev Guru. Empowering developers worldwide.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="lecture6.js"></script>
+  </body>
+</html>

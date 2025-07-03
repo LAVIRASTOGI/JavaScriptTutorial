@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Dev Guru - JavaScript Tutorial Lecture 7</title>
+    <link rel="stylesheet" href="lecture7.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <i class="fas fa-code"></i>
+          <span>Tech Dev Guru</span>
+        </div>
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>JavaScript Tutorial Series</h3>
+        <button class="close-sidebar" onclick="toggleSidebar()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h4>Getting Started</h4>
+          <a href="index.html" class="sidebar-link">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <h4>Core Concepts</h4>
+          <a href="lecture1.html" class="sidebar-link">
+            <i class="fas fa-play"></i>
+            <span>Lecture 1: JavaScript Introduction</span>
+            <div class="lecture-meta">
+              <small>What is JavaScript, Features, History</small>
+            </div>
+          </a>
+          <a href="lecture2.html" class="sidebar-link">
+            <i class="fas fa-play-circle"></i>
+            <span>Lecture 2: JavaScript Execution</span>
+            <div class="lecture-meta">
+              <small>Browser, HTML, Node.js</small>
+            </div>
+          </a>
+          <a href="lecture3.html" class="sidebar-link">
+            <i class="fas fa-server"></i>
+            <span>Lecture 3: Architecture & Rendering</span>
+            <div class="lecture-meta">
+              <small>Client-Server, Render Process</small>
+            </div>
+          </a>
+          <a href="lecture4.html" class="sidebar-link">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Lecture 4: Async Programming</span>
+            <div class="lecture-meta">
+              <small>Promises, Async/Await, Event Loop</small>
+            </div>
+          </a>
+          <a href="lecture5.html" class="sidebar-link">
+            <i class="fas fa-box"></i>
+            <span>Lecture 5: JavaScript Variables</span>
+            <div class="lecture-meta">
+              <small>Variables, Data Types, Dynamic Typing</small>
+            </div>
+          </a>
+          <a href="lecture6.html" class="sidebar-link">
+            <i class="fas fa-calculator"></i>
+            <span>Lecture 6: JavaScript Operators</span>
+            <div class="lecture-meta">
+              <small>Arithmetic, Comparison, Logical, Assignment</small>
+            </div>
+          </a>
+          <a href="lecture7.html" class="sidebar-link active">
+            <i class="fas fa-code-branch"></i>
+            <span>Lecture 7: Conditional Statements</span>
+            <div class="lecture-meta">
+              <small>if, else, switch, ternary, truthy/falsy</small>
+            </div>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              <span class="highlight">Lecture 7</span>
+              JavaScript Conditional Statements
+            </h1>
+            <p class="hero-description">
+              Learn how to control the flow of your programs with conditional
+              statements - the decision-making tools that make your code
+              intelligent and responsive.
+            </p>
+            <div class="conditional-types-overview">
+              <div class="conditional-type">
+                <span class="conditional-symbol">if</span>
+                <span class="conditional-name">Basic Condition</span>
+              </div>
+              <div class="conditional-type">
+                <span class="conditional-symbol">else</span>
+                <span class="conditional-name">Alternative</span>
+              </div>
+              <div class="conditional-type">
+                <span class="conditional-symbol">switch</span>
+                <span class="conditional-name">Multiple Cases</span>
+              </div>
+              <div class="conditional-type">
+                <span class="conditional-symbol">? :</span>
+                <span class="conditional-name">Ternary</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="content">
+        <div class="container">
+          <h2 class="section-title">What are Conditional Statements?</h2>
+
+          <div class="concept-card">
+            <div class="concept-header">
+              <div class="concept-icon">
+                <i class="fas fa-code-branch"></i>
+              </div>
+              <div class="concept-info">
+                <h3>Conditional Definition</h3>
+                <p>Control structures that execute code based on conditions</p>
+              </div>
+            </div>
+            <div class="concept-content">
+              <p>
+                Conditional statements allow your program to make
+                <strong>decisions</strong> and execute different blocks of code
+                based on whether certain conditions are true or false. They are
+                the foundation of program logic and control flow.
+              </p>
+            </div>
+          </div>
+
+          <!-- if Statement -->
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-question-circle"></i>
+              if Statement
+              <span class="category-subtitle"
+                >Execute code when condition is true</span
+              >
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Basic if Statement</h4>
+                  <p>Executes code block if condition is true</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>if (condition) {
+  // Code to execute if condition is true
+}
+
+// Example
+let age = 18;
+if (age >= 18) {
+  console.log("You are an adult!");
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- if-else Statement -->
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-arrows-alt-h"></i>
+              if-else Statement
+              <span class="category-subtitle"
+                >Choose between two alternatives</span
+              >
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>if-else Structure</h4>
+                  <p>Executes one block if true, another if false</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>if (condition) {
+  // Code if condition is true
+} else {
+  // Code if condition is false
+}
+
+// Example
+let temperature = 25;
+if (temperature > 30) {
+  console.log("It's hot outside!");
+} else {
+  console.log("It's nice weather!");
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- if-else if-else Statement -->
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-layer-group"></i>
+              if-else if-else Statement
+              <span class="category-subtitle">Handle multiple conditions</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Multiple Conditions</h4>
+                  <p>Chain multiple conditions together</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>if (condition1) {
+  // Code for condition1
+} else if (condition2) {
+  // Code for condition2
+} else if (condition3) {
+  // Code for condition3
+} else {
+  // Default code
+}
+
+// Example
+let grade = 85;
+if (grade >= 90) {
+  console.log("Grade: A");
+} else if (grade >= 80) {
+  console.log("Grade: B");
+} else if (grade >= 70) {
+  console.log("Grade: C");
+} else if (grade >= 60) {
+  console.log("Grade: D");
+} else {
+  console.log("Grade: F");
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- switch Statement -->
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-list-ul"></i>
+              switch Statement
+              <span class="category-subtitle"
+                >Handle multiple specific values</span
+              >
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>switch-case Structure</h4>
+                  <p>Compare a variable against multiple values</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>switch (expression) {
+  case value1:
+    // Code for value1
+    break;
+  case value2:
+    // Code for value2
+    break;
+  case value3:
+    // Code for value3
+    break;
+  default:
+    // Default code
+}
+
+// Example
+let day = "Monday";
+switch (day) {
+  case "Monday":
+    console.log("Start of work week");
+    break;
+  case "Tuesday":
+    console.log("Tuesday blues");
+    break;
+  case "Wednesday":
+    console.log("Hump day");
+    break;
+  case "Thursday":
+    console.log("Almost Friday");
+    break;
+  case "Friday":
+    console.log("TGIF!");
+    break;
+  case "Saturday":
+  case "Sunday":
+    console.log("Weekend time!");
+    break;
+  default:
+    console.log("Invalid day");
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ternary Operator -->
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-compress-arrows-alt"></i>
+              Ternary Operator
+              <span class="category-subtitle"
+                >Concise conditional expressions</span
+              >
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Conditional Expression</h4>
+                  <p>Shorthand for simple if-else statements</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>condition ? valueIfTrue : valueIfFalse
+
+// Example
+let age = 20;
+let status = age >= 18 ? "adult" : "minor";
+console.log(status); // "adult"
+
+// Nested ternary (use sparingly)
+let score = 85;
+let grade = score >= 90 ? "A" : 
+            score >= 80 ? "B" : 
+            score >= 70 ? "C" : "F";
+console.log(grade); // "B"
+
+// In function returns
+function getDiscount(isMember) {
+  return isMember ? 0.1 : 0;
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Truthy and Falsy Values -->
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-balance-scale"></i>
+              Truthy and Falsy Values
+              <span class="category-subtitle"
+                >Understanding JavaScript's truthiness</span
+              >
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card falsy">
+                <div class="conditional-header">
+                  <h4>Falsy Values</h4>
+                  <p>Values that evaluate to false in conditions</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Falsy values in JavaScript:
+false       // Boolean false
+0           // Number zero
+-0          // Negative zero
+0n          // BigInt zero
+""          // Empty string
+null        // Null value
+undefined   // Undefined value
+NaN         // Not a Number
+
+// Example
+if (0) {
+  console.log("This won't run");
+}
+
+if ("") {
+  console.log("This won't run either");
+}</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card truthy">
+                <div class="conditional-header">
+                  <h4>Truthy Values</h4>
+                  <p>All other values evaluate to true</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Truthy values (everything else):
+true        // Boolean true
+1           // Non-zero numbers
+"hello"     // Non-empty strings
+"0"         // String with zero
+"false"     // String with false
+[]          // Empty array
+{}          // Empty object
+function(){}// Functions
+
+// Example
+if ("hello") {
+  console.log("This will run");
+}
+
+if ([]) {
+  console.log("This will also run");
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Logical Operators in Conditionals -->
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-sitemap"></i>
+              Logical Operators in Conditionals
+              <span class="category-subtitle">Combine multiple conditions</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>AND (&&) Operator</h4>
+                  <p>Both conditions must be true</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>let age = 25;
+let hasLicense = true;
+
+if (age >= 18 && hasLicense) {
+  console.log("Can drive legally");
+}
+
+// Short-circuit evaluation
+let user = { name: "John" };
+user.profile && user.profile.age && console.log(user.profile.age);</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>OR (||) Operator</h4>
+                  <p>At least one condition must be true</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>let isWeekend = false;
+let isHoliday = true;
+
+if (isWeekend || isHoliday) {
+  console.log("No work today!");
+}
+
+// Default values
+let username = user.name || "Guest";
+let theme = localStorage.getItem("theme") || "light";</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>NOT (!) Operator</h4>
+                  <p>Inverts the boolean value</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>let isLoggedIn = false;
+
+if (!isLoggedIn) {
+  console.log("Please log in");
+}
+
+// Double negation for boolean conversion
+let hasItems = !!items.length;
+console.log(hasItems); // true or false</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Practical Examples -->
+          <div class="examples-section">
+            <h3 class="section-title">Practical Examples</h3>
+
+            <div class="example-card">
+              <h4>User Authentication System</h4>
+              <pre><code>function authenticateUser(username, password, role) {
+  if (!username || !password) {
+    return {
+      success: false,
+      message: "Username and password are required"
+    };
+  }
+  
+  if (username.length < 3) {
+    return {
+      success: false,
+      message: "Username must be at least 3 characters"
+    };
+  }
+  
+  if (password.length < 8) {
+    return {
+      success: false,
+      message: "Password must be at least 8 characters"
+    };
+  }
+  
+  // Role-based access
+  switch (role) {
+    case "admin":
+      return {
+        success: true,
+        message: "Admin access granted",
+        permissions: ["read", "write", "delete"]
+      };
+    case "user":
+      return {
+        success: true,
+        message: "User access granted",
+        permissions: ["read"]
+      };
+    default:
+      return {
+        success: false,
+        message: "Invalid role"
+      };
+  }
+}</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>E-commerce Discount Calculator</h4>
+              <pre><code>function calculateDiscount(cartValue, customerType, couponCode) {
+  let discount = 0;
+  
+  // Customer type discount
+  if (customerType === "premium") {
+    discount = 0.15; // 15% for premium customers
+  } else if (customerType === "regular") {
+    discount = 0.05; // 5% for regular customers
+  }
+  
+  // Cart value bonus
+  if (cartValue >= 500) {
+    discount += 0.10; // Additional 10% for orders over $500
+  } else if (cartValue >= 200) {
+    discount += 0.05; // Additional 5% for orders over $200
+  }
+  
+  // Coupon code
+  switch (couponCode) {
+    case "SAVE20":
+      discount += 0.20;
+      break;
+    case "SAVE10":
+      discount += 0.10;
+      break;
+    case "FIRSTTIME":
+      discount = customerType === "new" ? 0.25 : discount;
+      break;
+  }
+  
+  // Cap maximum discount at 50%
+  discount = discount > 0.5 ? 0.5 : discount;
+  
+  return {
+    originalPrice: cartValue,
+    discountRate: discount,
+    discountAmount: cartValue * discount,
+    finalPrice: cartValue * (1 - discount)
+  };
+}</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Form Validation</h4>
+              <pre><code>function validateForm(formData) {
+  const errors = [];
+  
+  // Email validation
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!formData.email) {
+    errors.push("Email is required");
+  } else if (!emailRegex.test(formData.email)) {
+    errors.push("Please enter a valid email address");
+  }
+  
+  // Age validation
+  const age = parseInt(formData.age);
+  if (!formData.age) {
+    errors.push("Age is required");
+  } else if (isNaN(age) || age < 1 || age > 120) {
+    errors.push("Please enter a valid age (1-120)");
+  }
+  
+  // Password validation
+  if (!formData.password) {
+    errors.push("Password is required");
+  } else {
+    const password = formData.password;
+    if (password.length < 8) {
+      errors.push("Password must be at least 8 characters");
+    }
+    if (!/[A-Z]/.test(password)) {
+      errors.push("Password must contain at least one uppercase letter");
+    }
+    if (!/[a-z]/.test(password)) {
+      errors.push("Password must contain at least one lowercase letter");
+    }
+    if (!/\d/.test(password)) {
+      errors.push("Password must contain at least one number");
+    }
+  }
+  
+  return {
+    isValid: errors.length === 0,
+    errors: errors
+  };
+}</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Game Logic Example</h4>
+              <pre><code>function playGame(playerChoice, computerChoice) {
+  const choices = ["rock", "paper", "scissors"];
+  
+  // Validate input
+  if (!choices.includes(playerChoice)) {
+    return "Invalid choice! Please choose rock, paper, or scissors.";
+  }
+  
+  // Check for tie
+  if (playerChoice === computerChoice) {
+    return `It's a tie! Both chose ${playerChoice}`;
+  }
+  
+  // Determine winner
+  let playerWins = false;
+  
+  switch (playerChoice) {
+    case "rock":
+      playerWins = computerChoice === "scissors";
+      break;
+    case "paper":
+      playerWins = computerChoice === "rock";
+      break;
+    case "scissors":
+      playerWins = computerChoice === "paper";
+      break;
+  }
+  
+  const result = playerWins ? "You win!" : "Computer wins!";
+  return `${result} ${playerChoice} ${playerWins ? "beats" : "loses to"} ${computerChoice}`;
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Overlay for mobile sidebar -->
+    <div
+      class="sidebar-overlay"
+      id="sidebarOverlay"
+      onclick="toggleSidebar()"
+    ></div>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2024 Tech Dev Guru. Empowering developers worldwide.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="lecture7.js"></script>
+  </body>
+</html>
