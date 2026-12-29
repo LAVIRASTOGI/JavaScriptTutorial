@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Dev Guru - JavaScript Tutorial Lecture 10</title>
+    <link rel="stylesheet" href="lecture10.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <i class="fas fa-code"></i><span>Tech Dev Guru</span>
+        </div>
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>JavaScript Tutorial Series</h3>
+        <button class="close-sidebar" onclick="toggleSidebar()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h4>Getting Started</h4>
+          <a href="index.html" class="sidebar-link"
+            ><i class="fas fa-home"></i><span>Home</span></a
+          >
+        </div>
+        <div class="nav-section">
+          <h4>Core Concepts</h4>
+          <a href="lecture8.html" class="sidebar-link"
+            ><i class="fas fa-arrows-rotate"></i
+            ><span>Lecture 8: Loops in JavaScript</span>
+            <div class="lecture-meta">
+              <small>for, while, do...while, for...of, for...in</small>
+            </div></a
+          >
+          <a href="lecture9.html" class="sidebar-link"
+            ><i class="fas fa-list-ul"></i
+            ><span>Lecture 9: Arrays in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration patterns</small>
+            </div></a
+          >
+          <a href="lecture10.html" class="sidebar-link active"
+            ><i class="fas fa-font"></i
+            ><span>Lecture 10: Strings in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration</small>
+            </div></a
+          >
+          <a href="lecture11.html" class="sidebar-link"
+            ><i class="fas fa-cube"></i
+            ><span>Lecture 11: Objects in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Structure, methods, traversal</small>
+            </div></a
+          >
+          <a href="lecture12.html" class="sidebar-link"
+            ><i class="fas fa-code"></i
+            ><span>Lecture 12: Functions in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Declarations, expressions, advanced</small>
+            </div></a
+          >
+          <a href="lecture13.html" class="sidebar-link"
+            ><i class="fas fa-function"></i
+            ><span>Lecture 13: Function Types & this</span>
+            <div class="lecture-meta">
+              <small>Normal vs Arrow, this binding</small>
+            </div></a
+          >
+          <a href="lecture14.html" class="sidebar-link"
+            ><i class="fas fa-bolt"></i><span>Lecture 14: Event Handling</span>
+            <div class="lecture-meta">
+              <small>Events, delegation, optimization</small>
+            </div></a
+          >
+          <a href="lecture15.html" class="sidebar-link"
+            ><i class="fas fa-sitemap"></i
+            ><span>Lecture 15: DOM - Document Object Model</span>
+            <div class="lecture-meta">
+              <small>Select, traverse, modify, events, performance</small>
+            </div></a
+          >
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              <span class="highlight">Lecture 10</span> Strings in JavaScript
+            </h1>
+            <p class="hero-description">
+              Understand string creation, interpolation, core methods,
+              searching, slicing, and iteration.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="content">
+        <div class="container">
+          <h2 class="section-title">String Basics</h2>
+          <div class="concept-card">
+            <div class="concept-header">
+              <div class="concept-icon"><i class="fas fa-font"></i></div>
+              <div class="concept-info">
+                <h3>Creating Strings</h3>
+                <p>Quotes and template literals</p>
+              </div>
+            </div>
+            <div class="code-example">
+              <pre><code>const a = 'hello';
+const b = "world";
+const name = 'Lavi';
+const c = `Hi ${name}!`; // template literal with interpolation
+
+// Escapes
+const d = 'It\'s JS';
+const e = "\"Quoted\"";
+const multi = `Line 1\nLine 2`;</code></pre>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-wrench"></i> Core Methods
+              <span class="category-subtitle">Search, slice, transform</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card string">
+                <div class="conditional-header">
+                  <h4>Search</h4>
+                  <p>Find substrings</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const s = 'JavaScript strings';
+s.includes('Script');      // true
+s.indexOf('s');            // first index
+s.lastIndexOf('s');        // last index
+s.startsWith('Java');      // true
+s.endsWith('strings');     // true
+(/script/i).test(s);       // regex search (true)</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Slice</h4>
+                  <p>Extract parts</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const s = 'abcdef';
+s.slice(1, 4);   // 'bcd'
+s.substring(1,4);// 'bcd'
+s.substr(1,3);   // legacy, avoid
+// split and join
+'a,b,c'.split(','); // ['a','b','c']
+['a','b','c'].join('-'); // 'a-b-c'</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Transform</h4>
+                  <p>Change case/trim/pad</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const s = '  Hello  ';
+s.trim();       // 'Hello'
+s.toUpperCase();// '  HELLO  '
+s.toLowerCase();// '  hello  '
+'5'.padStart(3,'0'); // '005'
+'5'.padEnd(3,'0');   // '500'
+'hello'.replace('l','L');   // 'heLlo'
+'hello'.replaceAll('l','L'); // 'heLLo'</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-toolbox"></i> Advanced Methods
+              <span class="category-subtitle">Regex and normalization</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>match, matchAll, replace with regex</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>const text = 'a1 b22 c333';
+text.match(/\d+/);         // first match
+[...text.matchAll(/\d+/g)].map(m => m[0]); // ['1','22','333']
+'Color'.replace(/or/, 'our');   // 'Colour'
+'aaa'.replace(/a/g, 'b');       // 'bbb'</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>normalize</h4>
+                  <p>Canonical unicode form</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const s1 = '\u00f1';        // ñ composed
+const s2 = 'n\u0303';      // ñ decomposed
+console.log(s1 === s2);     // false
+console.log(s1.normalize() === s2.normalize()); // true</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Immutability of Strings</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>let s = 'hi';
+s[0] = 'H';       // no effect
+s = 'Hi';         // create a new string
+// All string methods return new strings; original is unchanged</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-sync"></i> Iteration and Unicode
+              <span class="category-subtitle">Traversing characters</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header"><h4>Loops</h4></div>
+                <div class="code-example">
+                  <pre><code>const s = 'JS';
+for (let i = 0; i < s.length; i++) console.log(i, s[i]);
+for (const ch of s) console.log(ch);
+[...s].forEach(ch => console.log(ch));</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header"><h4>Unicode-safe</h4></div>
+                <div class="code-example">
+                  <pre><code>const emoji = '😀';
+console.log(emoji.length);        // 2 (UTF-16)
+for (const ch of emoji) console.log(ch); // 😀 (1 iteration)
+Array.from(emoji).length;         // 1</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-text-width"></i> String Manipulation Patterns
+              <span class="category-subtitle">Common string operations</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Text Processing</h4>
+                  <p>Common text operations</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const text = '  Hello, World!  ';
+
+// Basic cleanup
+text.trim();                    // 'Hello, World!'
+text.toLowerCase();             // '  hello, world!  '
+text.toUpperCase();             // '  HELLO, WORLD!  '
+
+// Substring operations
+text.slice(2, 7);               // 'Hello'
+text.substring(2, 7);           // 'Hello'
+'Hello'.padStart(10, '*');      // '*****Hello'
+'Hello'.padEnd(10, '*');        // 'Hello*****'
+
+// Split and join
+'a,b,c'.split(',');            // ['a', 'b', 'c']
+['a', 'b', 'c'].join('-');     // 'a-b-c'
+
+// Character access
+'Hello'[0];                    // 'H'
+'Hello'.charAt(0);             // 'H'
+'Hello'.charCodeAt(0);         // 72</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Search and Replace</h4>
+                  <p>Find and modify text</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const text = 'The quick brown fox';
+
+// Simple search
+text.includes('quick');         // true
+text.startsWith('The');         // true
+text.endsWith('fox');          // true
+text.indexOf('brown');         // 10
+text.lastIndexOf('o');        // 12
+
+// Replace operations
+'hello'.replace('l', 'L');     // 'heLlo'
+'hello'.replaceAll('l', 'L');  // 'heLLo'
+
+// Regex replace
+'date: 2024'.replace(/\d+/, y => (+y + 1));
+// 'date: 2025'
+
+// Complex replace
+const snakeCase = str => str
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, '_')
+  .replace(/^_|_$/g, '');</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Template Literals</h4>
+                  <p>Advanced string interpolation</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const name = 'John';
+const age = 30;
+
+// Basic interpolation
+`Hello, ${name}!`;             // 'Hello, John!'
+
+// Expression interpolation
+`Age next year: ${age + 1}`;   // 'Age next year: 31'
+
+// Multi-line strings
+const html = `
+  <div>
+    <h1>${name}</h1>
+    <p>Age: ${age}</p>
+  </div>
+`;
+
+// Tagged templates
+function highlight(strings, ...values) {
+  return strings.reduce((acc, str, i) => 
+    acc + str + (values[i] ? `<em>${values[i]}</em>` : ''),
+    ''
+  );
+}
+
+const desc = highlight`Name: ${name} is ${age} years old`;
+// 'Name: <em>John</em> is <em>30</em> years old'</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="examples-section">
+            <h3 class="section-title">Practical Examples</h3>
+            <div class="example-card">
+              <h4>Capitalize Words</h4>
+              <pre><code>function capitalizeWords(s) {
+  return s
+    .split(/\s+/)
+    .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+    .join(' ');
+}
+console.log(capitalizeWords('hello WORLD'));</code></pre>
+            </div>
+            <div class="example-card">
+              <h4>Slugify</h4>
+              <pre><code>function slugify(s) {
+  return s
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-');
+}
+console.log(slugify('Hello, World!  ')); // 'hello-world'</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Count Characters</h4>
+              <pre><code>const text = "Hello World";
+console.log(text.length); // 11
+
+// Count specific character
+function countChar(str, char) {
+  return str.split(char).length - 1;
+}
+console.log(countChar("hello", "l")); // 2</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Reverse String</h4>
+              <pre><code>const str = "JavaScript";
+
+// Method 1: Using split, reverse, join
+const reversed = str.split('').reverse().join('');
+console.log(reversed); // "tpircSavaJ"
+
+// Method 2: Using for loop
+function reverseString(str) {
+  let result = '';
+  for (let i = str.length - 1; i >= 0; i--) {
+    result += str[i];
+  }
+  return result;
+}
+console.log(reverseString("Hello")); // "olleH"</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Check Palindrome</h4>
+              <pre><code>function isPalindrome(str) {
+  const clean = str.toLowerCase().replace(/[^a-z0-9]/g, '');
+  return clean === clean.split('').reverse().join('');
+}
+
+console.log(isPalindrome("racecar")); // true
+console.log(isPalindrome("A man, a plan, a canal: Panama")); // true
+console.log(isPalindrome("hello")); // false</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Extract Numbers from String</h4>
+              <pre><code>const text = "I have 5 apples and 3 oranges";
+
+// Extract all numbers
+const numbers = text.match(/\d+/g);
+console.log(numbers); // ["5", "3"]
+
+// Convert to integers
+const nums = numbers.map(Number);
+console.log(nums); // [5, 3]
+
+// Sum the numbers
+const sum = nums.reduce((a, b) => a + b, 0);
+console.log(sum); // 8</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Truncate Text</h4>
+              <pre><code>function truncate(str, maxLength) {
+  if (str.length <= maxLength) return str;
+  return str.slice(0, maxLength) + '...';
+}
+
+console.log(truncate("Hello World", 5)); // "Hello..."
+console.log(truncate("Short", 10)); // "Short"</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Format Phone Number</h4>
+              <pre><code>function formatPhone(phone) {
+  const cleaned = phone.replace(/\D/g, '');
+  const match = cleaned.match(/^(\d{3})(\d{3})(\d{4})$/);
+  if (match) {
+    return '(' + match[1] + ') ' + match[2] + '-' + match[3];
+  }
+  return phone;
+}
+
+console.log(formatPhone("1234567890")); // "(123) 456-7890"
+console.log(formatPhone("123-456-7890")); // "(123) 456-7890"</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Convert Case Styles</h4>
+              <pre><code>// camelCase to kebab-case
+function toKebabCase(str) {
+  return str.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
+}
+
+// kebab-case to camelCase
+function toCamelCase(str) {
+  return str.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+}
+
+console.log(toKebabCase("helloWorld")); // "hello-world"
+console.log(toCamelCase("hello-world")); // "helloWorld"</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Remove Duplicate Characters</h4>
+              <pre><code>function removeDuplicates(str) {
+  return [...new Set(str)].join('');
+}
+
+console.log(removeDuplicates("hello")); // "helo"
+console.log(removeDuplicates("javascript")); // "javscript"</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Check if String Contains Only Letters</h4>
+              <pre><code>function isOnlyLetters(str) {
+  return /^[a-zA-Z]+$/.test(str);
+}
+
+console.log(isOnlyLetters("Hello")); // true
+console.log(isOnlyLetters("Hello123")); // false
+console.log(isOnlyLetters("")); // false</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Generate Random String</h4>
+              <pre><code>function randomString(length) {
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  let result = '';
+  for (let i = 0; i < length; i++) {
+    result += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return result;
+}
+
+console.log(randomString(8)); // "aB3kP9mN"
+console.log(randomString(5)); // "x7Y2z"</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Count Words in String</h4>
+              <pre><code>function countWords(str) {
+  return str.trim().split(/\s+/).length;
+}
+
+console.log(countWords("Hello world")); // 2
+console.log(countWords("  JavaScript  is  awesome  ")); // 3
+console.log(countWords("")); // 0</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Mask Sensitive Data</h4>
+              <pre><code>function maskEmail(email) {
+  const [local, domain] = email.split('@');
+  const maskedLocal = local.charAt(0) + '*'.repeat(local.length - 2) + local.charAt(local.length - 1);
+  return maskedLocal + '@' + domain;
+}
+
+function maskPhone(phone) {
+  return phone.replace(/\d(?=\d{4})/g, '*');
+}
+
+console.log(maskEmail("john.doe@example.com")); // "j***e@example.com"
+console.log(maskPhone("1234567890")); // "******7890"</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div
+      class="sidebar-overlay"
+      id="sidebarOverlay"
+      onclick="toggleSidebar()"
+    ></div>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2024 Tech Dev Guru. Empowering developers worldwide.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="lecture10.js"></script>
+  </body>
+</html>

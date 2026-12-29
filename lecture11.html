@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Dev Guru - JavaScript Tutorial Lecture 11</title>
+    <link rel="stylesheet" href="lecture11.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <i class="fas fa-code"></i><span>Tech Dev Guru</span>
+        </div>
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>JavaScript Tutorial Series</h3>
+        <button class="close-sidebar" onclick="toggleSidebar()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h4>Getting Started</h4>
+          <a href="index.html" class="sidebar-link"
+            ><i class="fas fa-home"></i><span>Home</span></a
+          >
+        </div>
+        <div class="nav-section">
+          <h4>Core Concepts</h4>
+          <a href="lecture8.html" class="sidebar-link"
+            ><i class="fas fa-arrows-rotate"></i
+            ><span>Lecture 8: Loops in JavaScript</span>
+            <div class="lecture-meta">
+              <small>for, while, do...while, for...of, for...in</small>
+            </div></a
+          >
+          <a href="lecture9.html" class="sidebar-link"
+            ><i class="fas fa-list-ul"></i
+            ><span>Lecture 9: Arrays in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration patterns</small>
+            </div></a
+          >
+          <a href="lecture10.html" class="sidebar-link"
+            ><i class="fas fa-font"></i
+            ><span>Lecture 10: Strings in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration</small>
+            </div></a
+          >
+          <a href="lecture11.html" class="sidebar-link active"
+            ><i class="fas fa-cube"></i
+            ><span>Lecture 11: Objects in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Structure, methods, traversal</small>
+            </div></a
+          >
+          <a href="lecture12.html" class="sidebar-link"
+            ><i class="fas fa-code"></i
+            ><span>Lecture 12: Functions in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Declarations, expressions, advanced</small>
+            </div></a
+          >
+          <a href="lecture13.html" class="sidebar-link"
+            ><i class="fas fa-function"></i
+            ><span>Lecture 13: Function Types & this</span>
+            <div class="lecture-meta">
+              <small>Normal vs Arrow, this binding</small>
+            </div></a
+          >
+          <a href="lecture14.html" class="sidebar-link"
+            ><i class="fas fa-bolt"></i><span>Lecture 14: Event Handling</span>
+            <div class="lecture-meta">
+              <small>Events, delegation, optimization</small>
+            </div></a
+          >
+          <a href="lecture15.html" class="sidebar-link"
+            ><i class="fas fa-sitemap"></i
+            ><span>Lecture 15: DOM - Document Object Model</span>
+            <div class="lecture-meta">
+              <small>Select, traverse, modify, events, performance</small>
+            </div></a
+          >
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              <span class="highlight">Lecture 11</span> Objects in JavaScript
+            </h1>
+            <p class="hero-description">
+              Master object creation, property access, descriptors, cloning,
+              merging, traversal, and built-in helpers.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="content">
+        <div class="container">
+          <h2 class="section-title">Object Basics</h2>
+          <div class="concept-card">
+            <div class="concept-header">
+              <div class="concept-icon"><i class="fas fa-cube"></i></div>
+              <div class="concept-info">
+                <h3>Create and Access</h3>
+                <p>Literals and constructors</p>
+              </div>
+            </div>
+            <div class="code-example">
+              <pre><code>const user = { name: 'Lavi', age: 25 };
+user.city = 'Delhi';
+console.log(user.name);
+console.log(user['age']);
+
+const obj = new Object();
+obj.id = 1;
+// Shorthand and computed keys
+const key = 'score';
+const result = 95;
+const exam = { key, result, [key]: result };</code></pre>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-wrench"></i> Core Operations
+              <span class="category-subtitle">Clone, merge, enumerate</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card object">
+                <div class="conditional-header"><h4>Clone & Merge</h4></div>
+                <div class="code-example">
+                  <pre><code>const a = { x: 1 }, b = { y: 2 };
+const shallow = { ...a };        // shallow copy
+const merged = { ...a, ...b };   // merge
+const assigned = Object.assign({}, a, b);
+
+// Deep clone simple objects
+const deep = JSON.parse(JSON.stringify({ x: { y: 1 } }));</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header"><h4>Enumerate</h4></div>
+                <div class="code-example">
+                  <pre><code>const o = { a: 1, b: 2 };
+Object.keys(o);   // ['a','b']
+Object.values(o); // [1,2]
+Object.entries(o);// [['a',1],['b',2]]
+for (const [k, v] of Object.entries(o)) { console.log(k, v); }
+for (const k in o) { console.log(k, o[k]); } // includes inherited</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header"><h4>Descriptors</h4></div>
+                <div class="code-example">
+                  <pre><code>const obj = {};
+Object.defineProperty(obj, 'id', { value: 1, writable: false });
+Object.getOwnPropertyDescriptor(obj, 'id');
+Object.seal(obj);   // prevent adding/removing
+Object.freeze(obj); // make properties read-only</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-toolbox"></i> Built-in Helpers
+              <span class="category-subtitle">Utility methods on Object</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>assign, entries, fromEntries</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>const src = { a:1, b:2 };
+const dst = Object.assign({}, src, { b:3 }); // {a:1,b:3}
+const entries = Object.entries(src);         // [['a',1],['b',2]]
+const back = Object.fromEntries(entries);    // {a:1,b:2}</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>hasOwn, is, groupBy</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>const obj = { x: 1 };
+Object.hasOwn(obj, 'x'); // true (ES2022)
+Object.is(NaN, NaN);     // true; safer equality corners
+// Proposal: Object.groupBy (available in modern runtimes)
+// const grouped = Object.groupBy([1,2,3], n => n%2 ? 'odd':'even');</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-exclamation-triangle"></i> Pitfalls & Patterns
+              <span class="category-subtitle">Mutability and references</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header"><h4>Shallow vs Deep</h4></div>
+                <div class="code-example">
+                  <pre><code>const a = { n: { x: 1 } };
+const shallow = { ...a };     // shares nested reference
+shallow.n.x = 2;
+console.log(a.n.x); // 2 (changed)
+
+const deep = structuredClone(a); // modern deep clone
+deep.n.x = 3;
+console.log(a.n.x); // 2</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header"><h4>Optional chaining</h4></div>
+                <div class="code-example">
+                  <pre><code>const user = { profile: { name: 'A' } };
+console.log(user.profile?.age ?? 'unknown'); // 'unknown'</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-plug"></i> Prototypes & Methods
+              <span class="category-subtitle">this, methods, classes</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header"><h4>Methods and this</h4></div>
+                <div class="code-example">
+                  <pre><code>const counter = {
+  value: 0,
+  inc() { this.value++; },
+  dec() { this.value--; },
+};
+counter.inc();
+console.log(counter.value); // 1</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header"><h4>Class Syntax</h4></div>
+                <div class="code-example">
+                  <pre><code>class Person {
+  constructor(name) { this.name = name; }
+  greet() { return `Hi ${this.name}`; }
+  static species() { return 'Homo sapiens'; }
+}
+const p = new Person('Lavi');
+console.log(p.greet());
+console.log(Person.species());</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="examples-section">
+            <h3 class="section-title">Practical Examples</h3>
+            <div class="example-card">
+              <h4>Immutable Update</h4>
+              <pre><code>function updateUser(user, patch) {
+  return { ...user, ...patch };
+}
+console.log(updateUser({ id: 1, name: 'A' }, { name: 'B' }));</code></pre>
+            </div>
+            <div class="example-card">
+              <h4>Index by Key</h4>
+              <pre><code>function indexBy(arr, key) {
+  return arr.reduce((acc, item) => (acc[item[key]] = item, acc), {});
+}
+console.log(indexBy([{id:1},{id:2}], 'id'));</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div
+      class="sidebar-overlay"
+      id="sidebarOverlay"
+      onclick="toggleSidebar()"
+    ></div>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2024 Tech Dev Guru. Empowering developers worldwide.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="lecture11.js"></script>
+  </body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Dev Guru - JavaScript Tutorial Lecture 14</title>
+    <link rel="stylesheet" href="lecture14.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      .demo-area {
+        margin: 20px 0;
+        padding: 20px;
+        border: 2px dashed #ccc;
+        border-radius: 8px;
+      }
+      .demo-item {
+        margin: 10px;
+        padding: 15px;
+        background: #f3f4f6;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .demo-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      .demo-input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+      }
+      .demo-button {
+        padding: 8px 16px;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .demo-button:hover {
+        background: #5a67d8;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <i class="fas fa-code"></i><span>Tech Dev Guru</span>
+        </div>
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>JavaScript Tutorial Series</h3>
+        <button class="close-sidebar" onclick="toggleSidebar()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h4>Getting Started</h4>
+          <a href="index.html" class="sidebar-link"
+            ><i class="fas fa-home"></i><span>Home</span></a
+          >
+        </div>
+        <div class="nav-section">
+          <h4>Core Concepts</h4>
+          <a href="lecture8.html" class="sidebar-link"
+            ><i class="fas fa-arrows-rotate"></i
+            ><span>Lecture 8: Loops in JavaScript</span>
+            <div class="lecture-meta">
+              <small>for, while, do...while, for...of, for...in</small>
+            </div></a
+          >
+          <a href="lecture9.html" class="sidebar-link"
+            ><i class="fas fa-list-ul"></i
+            ><span>Lecture 9: Arrays in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration patterns</small>
+            </div></a
+          >
+          <a href="lecture10.html" class="sidebar-link"
+            ><i class="fas fa-font"></i
+            ><span>Lecture 10: Strings in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration</small>
+            </div></a
+          >
+          <a href="lecture11.html" class="sidebar-link"
+            ><i class="fas fa-cube"></i
+            ><span>Lecture 11: Objects in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Structure, methods, traversal</small>
+            </div></a
+          >
+          <a href="lecture12.html" class="sidebar-link"
+            ><i class="fas fa-code"></i
+            ><span>Lecture 12: Functions in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Declarations, expressions, advanced</small>
+            </div></a
+          >
+          <a href="lecture13.html" class="sidebar-link"
+            ><i class="fas fa-function"></i
+            ><span>Lecture 13: Function Types & this</span>
+            <div class="lecture-meta">
+              <small>Normal vs Arrow, this binding</small>
+            </div></a
+          >
+          <a href="lecture14.html" class="sidebar-link active"
+            ><i class="fas fa-bolt"></i><span>Lecture 14: Event Handling</span>
+            <div class="lecture-meta">
+              <small>Events, delegation, optimization</small>
+            </div></a
+          >
+          <a href="lecture15.html" class="sidebar-link"
+            ><i class="fas fa-sitemap"></i
+            ><span>Lecture 15: DOM - Document Object Model</span>
+            <div class="lecture-meta">
+              <small>Select, traverse, modify, events, performance</small>
+            </div></a
+          >
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              <span class="highlight">Lecture 14</span>
+              Event Handling in JavaScript
+            </h1>
+            <p class="hero-description">
+              Master event handling, bubbling, delegation, and performance
+              optimization techniques for interactive web applications.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="content">
+        <div class="container">
+          <h2 class="section-title">Event Fundamentals</h2>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-bolt"></i> Event Basics
+              <span class="category-subtitle">Core concepts</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Adding Event Listeners</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Modern way (preferred)
+element.addEventListener('click', (e) => {
+  console.log('Clicked!', e);
+});
+
+// Multiple listeners for same event
+element.addEventListener('click', handler1);
+element.addEventListener('click', handler2);
+
+// Removing listeners
+element.removeEventListener('click', handler1);
+
+// Options object
+element.addEventListener('click', handler, {
+  once: true,      // run once then remove
+  capture: false,  // event phase
+  passive: true    // performance hint
+});</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Event Object Properties</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>element.addEventListener('click', (e) => {
+  e.target;           // Element that triggered event
+  e.currentTarget;    // Element handler attached to
+  e.type;            // "click"
+  e.preventDefault(); // Stop default behavior
+  e.stopPropagation(); // Stop bubbling
+  
+  // Mouse event properties
+  e.clientX;         // Mouse X relative to viewport
+  e.clientY;         // Mouse Y relative to viewport
+  e.button;          // Mouse button pressed
+  
+  // Keyboard event properties
+  e.key;             // Key pressed
+  e.code;            // Physical key code
+  e.ctrlKey;         // Ctrl key pressed?
+  e.shiftKey;        // Shift key pressed?
+});</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-sitemap"></i> Event Bubbling & Delegation
+              <span class="category-subtitle">Event propagation patterns</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Event Bubbling</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Events bubble up through ancestors
+&lt;div id="outer"&gt;
+  &lt;div id="inner"&gt;
+    &lt;button&gt;Click&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+// Click order: button → inner → outer
+outer.addEventListener('click', e => {
+  console.log('Outer clicked');
+});
+
+inner.addEventListener('click', e => {
+  console.log('Inner clicked');
+  // e.stopPropagation(); // Stop bubbling
+});</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Event Delegation</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Instead of many individual handlers
+const list = document.querySelector('ul');
+
+list.addEventListener('click', (e) => {
+  const item = e.target.closest('li');
+  if (item) {
+    console.log('List item clicked:', item.textContent);
+  }
+});
+
+// Dynamic elements work automatically
+const newItem = document.createElement('li');
+list.appendChild(newItem); // No need for new handler</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-gauge-high"></i> Performance Optimization
+              <span class="category-subtitle">Handle events efficiently</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Debounce & Throttle</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Debounce: Wait for pause in events
+function debounce(fn, delay) {
+  let timeoutId;
+  return function (...args) {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => fn.apply(this, args), delay);
+  };
+}
+
+// Throttle: Limit event rate
+function throttle(fn, limit) {
+  let inThrottle;
+  return function (...args) {
+    if (!inThrottle) {
+      fn.apply(this, args);
+      inThrottle = true;
+      setTimeout(() => inThrottle = false, limit);
+    }
+  };
+}
+
+// Usage
+const handleSearch = debounce((e) => {
+  console.log('Searching:', e.target.value);
+}, 300);
+
+const handleScroll = throttle(() => {
+  console.log('Scrolled');
+}, 100);</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Passive Events</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Hint that handler won't call preventDefault
+element.addEventListener('touchstart', handler, {
+  passive: true  // Better mobile performance
+});
+
+// Use for scroll/touch events especially
+window.addEventListener('scroll', handler, {
+  passive: true
+});
+
+// Check if passive supported
+let passiveSupported = false;
+try {
+  window.addEventListener('test', null, {
+    get passive() {
+      passiveSupported = true;
+      return false;
+    }
+  });
+} catch(e) {}</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="examples-section">
+            <h3 class="section-title">Live Examples</h3>
+
+            <div class="example-card">
+              <h4>Event Delegation Demo</h4>
+              <div id="eventDemoArea" class="demo-area">
+                <div class="demo-item">Item 1</div>
+                <div class="demo-item">Item 2</div>
+                <div class="demo-item">Item 3</div>
+              </div>
+              <button id="addDemoItem" class="demo-button">Add Item</button>
+              <p>
+                Click items to change their color. New items work automatically!
+              </p>
+            </div>
+
+            <div class="example-card">
+              <h4>Debounce Demo</h4>
+              <input
+                type="text"
+                id="demoSearch"
+                class="demo-input"
+                placeholder="Type to search..."
+              />
+              <p>
+                Type quickly - notice the console logs are delayed until you
+                pause typing.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div
+      class="sidebar-overlay"
+      id="sidebarOverlay"
+      onclick="toggleSidebar()"
+    ></div>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2024 Tech Dev Guru. Empowering developers worldwide.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="lecture14.js"></script>
+  </body>
+</html>

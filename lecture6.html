@@ -96,6 +96,62 @@
               <small>if, else, switch, ternary, truthy/falsy</small>
             </div>
           </a>
+          <a href="lecture8.html" class="sidebar-link">
+            <i class="fas fa-arrows-rotate"></i>
+            <span>Lecture 8: Loops in JavaScript</span>
+            <div class="lecture-meta">
+              <small>for, while, do...while, for...of, for...in</small>
+            </div>
+          </a>
+          <a href="lecture9.html" class="sidebar-link">
+            <i class="fas fa-list-ul"></i>
+            <span>Lecture 9: Arrays in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration patterns</small>
+            </div>
+          </a>
+          <a href="lecture10.html" class="sidebar-link">
+            <i class="fas fa-font"></i>
+            <span>Lecture 10: Strings in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration</small>
+            </div>
+          </a>
+          <a href="lecture11.html" class="sidebar-link">
+            <i class="fas fa-cube"></i>
+            <span>Lecture 11: Objects in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Structure, methods, traversal</small>
+            </div>
+          </a>
+          <a href="lecture12.html" class="sidebar-link">
+            <i class="fas fa-code"></i>
+            <span>Lecture 12: Functions in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Declarations, expressions, advanced</small>
+            </div>
+          </a>
+          <a href="lecture13.html" class="sidebar-link">
+            <i class="fas fa-function"></i>
+            <span>Lecture 13: Function Types & this</span>
+            <div class="lecture-meta">
+              <small>Normal vs Arrow, this binding</small>
+            </div>
+          </a>
+          <a href="lecture14.html" class="sidebar-link">
+            <i class="fas fa-bolt"></i>
+            <span>Lecture 14: Event Handling</span>
+            <div class="lecture-meta">
+              <small>Events, delegation, optimization</small>
+            </div>
+          </a>
+          <a href="lecture15.html" class="sidebar-link">
+            <i class="fas fa-sitemap"></i>
+            <span>Lecture 15: DOM - Document Object Model</span>
+            <div class="lecture-meta">
+              <small>Select, traverse, modify, events, performance</small>
+            </div>
+          </a>
         </div>
       </nav>
     </aside>
@@ -503,6 +559,43 @@
               </div>
             </div>
           </div>
+
+          <section class="examples-section" id="type-conversion-and-coercion">
+            <h3 class="section-title">Type Conversion and Type Coercion</h3>
+
+            <div class="example-card">
+              <h4>Explicit Type Conversion</h4>
+              <p>
+                Type conversion changes a value from one data type to another.
+                It is explicit when you call a function such as
+                <strong>Number()</strong>, <strong>String()</strong>, or
+                <strong>Boolean()</strong> to choose the result type.
+                A non-empty string becomes true when converted to a boolean,
+                and text like "hello" becomes NaN when converted to a number.
+              </p>
+              <pre><code>console.log(Number("5") + 2); // 7
+console.log(String(5)); // "5" (string)
+console.log(Boolean(0)); // false
+console.log(Boolean("false")); // true (non-empty string)
+console.log(Number("hello")); // NaN (Not a Number)</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Implicit Type Coercion</h4>
+              <p>
+                Type coercion happens when JavaScript converts a value automatically.
+                With a string and a number, <strong>+</strong> converts the number
+                to text and joins the strings. The <strong>-</strong> operator
+                converts the string to a number before subtracting. Loose equality
+                (<strong>==</strong>) can convert operands before comparing them.
+                Strict equality (<strong>===</strong>) compares them as they are.
+              </p>
+              <pre><code>console.log("5" + 2); // "52" (string)
+console.log("5" - 2); // 3 (number)
+console.log(5 == "5"); // true (JavaScript converts "5" to 5)
+console.log(5 === "5"); // false (different types)</code></pre>
+            </div>
+          </section>
 
           <!-- Practical Examples -->
           <div class="examples-section">

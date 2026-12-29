@@ -1,0 +1,7 @@
+@import url("lecture7.css");
+.concept-icon i.fa-bolt {
+  opacity: 1;
+}
+.conditional-card.event::before {
+  background: linear-gradient(45deg, #f59e0b, #d97706);
+}

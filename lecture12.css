@@ -1,0 +1,7 @@
+@import url("lecture7.css");
+.concept-icon i.fa-code {
+  opacity: 1;
+}
+.conditional-card.func::before {
+  background: linear-gradient(45deg, #06b6d4, #0ea5e9);
+}

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Dev Guru - JavaScript Tutorial Lecture 8</title>
+    <link rel="stylesheet" href="lecture8.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <i class="fas fa-code"></i>
+          <span>Tech Dev Guru</span>
+        </div>
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>JavaScript Tutorial Series</h3>
+        <button class="close-sidebar" onclick="toggleSidebar()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h4>Getting Started</h4>
+          <a href="index.html" class="sidebar-link">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <h4>Core Concepts</h4>
+          <a href="lecture1.html" class="sidebar-link">
+            <i class="fas fa-play"></i>
+            <span>Lecture 1: JavaScript Introduction</span>
+            <div class="lecture-meta">
+              <small>What is JavaScript, Features, History</small>
+            </div>
+          </a>
+          <a href="lecture2.html" class="sidebar-link">
+            <i class="fas fa-play-circle"></i>
+            <span>Lecture 2: JavaScript Execution</span>
+            <div class="lecture-meta">
+              <small>Browser, HTML, Node.js</small>
+            </div>
+          </a>
+          <a href="lecture3.html" class="sidebar-link">
+            <i class="fas fa-server"></i>
+            <span>Lecture 3: Architecture & Rendering</span>
+            <div class="lecture-meta">
+              <small>Client-Server, Render Process</small>
+            </div>
+          </a>
+          <a href="lecture4.html" class="sidebar-link">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Lecture 4: Async Programming</span>
+            <div class="lecture-meta">
+              <small>Promises, Async/Await, Event Loop</small>
+            </div>
+          </a>
+          <a href="lecture5.html" class="sidebar-link">
+            <i class="fas fa-box"></i>
+            <span>Lecture 5: JavaScript Variables</span>
+            <div class="lecture-meta">
+              <small>Variables, Data Types, Dynamic Typing</small>
+            </div>
+          </a>
+          <a href="lecture6.html" class="sidebar-link">
+            <i class="fas fa-calculator"></i>
+            <span>Lecture 6: JavaScript Operators</span>
+            <div class="lecture-meta">
+              <small>Arithmetic, Comparison, Logical, Assignment</small>
+            </div>
+          </a>
+          <a href="lecture7.html" class="sidebar-link">
+            <i class="fas fa-code-branch"></i>
+            <span>Lecture 7: Conditional Statements</span>
+            <div class="lecture-meta">
+              <small>if, else, switch, ternary, truthy/falsy</small>
+            </div>
+          </a>
+          <a href="lecture8.html" class="sidebar-link active">
+            <i class="fas fa-arrows-rotate"></i>
+            <span>Lecture 8: Loops in JavaScript</span>
+            <div class="lecture-meta">
+              <small>for, while, do...while, for...of, for...in</small>
+            </div>
+          </a>
+          <a href="lecture9.html" class="sidebar-link">
+            <i class="fas fa-list-ul"></i>
+            <span>Lecture 9: Arrays in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration patterns</small>
+            </div>
+          </a>
+          <a href="lecture10.html" class="sidebar-link">
+            <i class="fas fa-font"></i>
+            <span>Lecture 10: Strings in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration</small>
+            </div>
+          </a>
+          <a href="lecture11.html" class="sidebar-link">
+            <i class="fas fa-cube"></i>
+            <span>Lecture 11: Objects in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Structure, methods, traversal</small>
+            </div>
+          </a>
+          <a href="lecture12.html" class="sidebar-link">
+            <i class="fas fa-code"></i>
+            <span>Lecture 12: Functions in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Declarations, expressions, advanced</small>
+            </div>
+          </a>
+          <a href="lecture13.html" class="sidebar-link">
+            <i class="fas fa-function"></i>
+            <span>Lecture 13: Function Types & this</span>
+            <div class="lecture-meta">
+              <small>Normal vs Arrow, this binding</small>
+            </div>
+          </a>
+          <a href="lecture14.html" class="sidebar-link">
+            <i class="fas fa-bolt"></i>
+            <span>Lecture 14: Event Handling</span>
+            <div class="lecture-meta">
+              <small>Events, delegation, optimization</small>
+            </div>
+          </a>
+          <a href="lecture15.html" class="sidebar-link">
+            <i class="fas fa-sitemap"></i>
+            <span>Lecture 15: DOM - Document Object Model</span>
+            <div class="lecture-meta">
+              <small>Select, traverse, modify, events, performance</small>
+            </div>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              <span class="highlight">Lecture 8</span>
+              JavaScript Loops
+            </h1>
+            <p class="hero-description">
+              Learn how to repeat actions efficiently using loops. Master for,
+              while, do...while, and modern iteration with for...of and
+              for...in.
+            </p>
+            <div class="conditional-types-overview">
+              <div class="conditional-type">
+                <span class="conditional-symbol">for</span>
+                <span class="conditional-name">Counted Loop</span>
+              </div>
+              <div class="conditional-type">
+                <span class="conditional-symbol">while</span>
+                <span class="conditional-name">Conditional Loop</span>
+              </div>
+              <div class="conditional-type">
+                <span class="conditional-symbol">do...while</span>
+                <span class="conditional-name">Run at least once</span>
+              </div>
+              <div class="conditional-type">
+                <span class="conditional-symbol">for...of</span>
+                <span class="conditional-name">Iterables</span>
+              </div>
+              <div class="conditional-type">
+                <span class="conditional-symbol">for...in</span>
+                <span class="conditional-name">Object keys</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="content">
+        <div class="container">
+          <h2 class="section-title">What are Loops?</h2>
+
+          <div class="concept-card">
+            <div class="concept-header">
+              <div class="concept-icon">
+                <i class="fas fa-arrows-rotate"></i>
+              </div>
+              <div class="concept-info">
+                <h3>Looping Definition</h3>
+                <p>
+                  Execute a block of code repeatedly while a condition holds
+                </p>
+              </div>
+            </div>
+            <div class="concept-content">
+              <p>
+                Loops help you avoid repeating similar code by running the same
+                logic multiple times. Choose the right loop based on whether you
+                know the count in advance, need to check a condition first, or
+                want to iterate over collections.
+              </p>
+            </div>
+          </div>
+
+          <!-- for Loop -->
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-hashtag"></i>
+              for Loop
+              <span class="category-subtitle">Count-controlled iteration</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Basic for</h4>
+                  <p>Initialize, check condition, update</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>for (let i = 0; i &lt; 5; i++) {
+  console.log("i =", i);
+}
+
+// Counting down
+for (let i = 5; i &gt; 0; i--) {
+  console.log(i);
+}
+
+// Custom step
+for (let i = 0; i &lt;= 10; i += 2) {
+  console.log(i); // 0,2,4,6,8,10
+}</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Nested for</h4>
+                  <p>Matrix iteration or pattern printing</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>// 3x3 multiplication grid
+for (let row = 1; row &lt;= 3; row++) {
+  for (let col = 1; col &lt;= 3; col++) {
+    console.log(`${row} x ${col} = ${row * col}`);
+  }
+}</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>2D Array Sum</h4>
+                  <p>Sum all elements in a matrix</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const matrix = [
+  [1, 2, 3],
+  [4, 5, 6],
+  [7, 8, 9]
+];
+
+let total = 0;
+for (let i = 0; i &lt; matrix.length; i++) {
+  for (let j = 0; j &lt; matrix[i].length; j++) {
+    total += matrix[i][j];
+  }
+}
+console.log(total); // 45</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Pattern Printing</h4>
+                  <p>Print star patterns</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Print right triangle
+for (let i = 1; i &lt;= 5; i++) {
+  let row = '';
+  for (let j = 1; j &lt;= i; j++) {
+    row += '* ';
+  }
+  console.log(row);
+}
+
+// Output:
+// * 
+// * * 
+// * * * 
+// * * * * 
+// * * * * *</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Find Maximum in 2D Array</h4>
+                  <p>Find the largest value in matrix</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const scores = [
+  [85, 92, 78],
+  [95, 88, 91],
+  [76, 89, 94]
+];
+
+let max = scores[0][0];
+for (let i = 0; i &lt; scores.length; i++) {
+  for (let j = 0; j &lt; scores[i].length; j++) {
+    if (scores[i][j] > max) {
+      max = scores[i][j];
+    }
+  }
+}
+console.log(max); // 95</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Transpose Matrix</h4>
+                  <p>Swap rows and columns</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const matrix = [
+  [1, 2, 3],
+  [4, 5, 6]
+];
+
+const transpose = [];
+for (let i = 0; i &lt; matrix[0].length; i++) {
+  transpose[i] = [];
+  for (let j = 0; j &lt; matrix.length; j++) {
+    transpose[i][j] = matrix[j][i];
+  }
+}
+console.log(transpose);
+// [[1, 4], [2, 5], [3, 6]]</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- while Loop -->
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-rotate-left"></i>
+              while Loop
+              <span class="category-subtitle">Condition-checked first</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Basic while</h4>
+                  <p>Run as long as the condition is true</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>let n = 3;
+while (n &gt; 0) {
+  console.log("n =", n);
+  n--;
+}
+
+// Common pitfall: ensure the loop changes the condition
+// Otherwise it may become an infinite loop</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- do...while Loop -->
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-rotate"></i>
+              do...while Loop
+              <span class="category-subtitle">Runs at least once</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Basic do...while</h4>
+                  <p>Execute first, then check the condition</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>let attempts = 0;
+do {
+  console.log("Attempt:", attempts);
+  attempts++;
+} while (attempts &lt; 3);
+
+// Useful when the body must run at least once</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- for...of Loop -->
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-list"></i>
+              for...of
+              <span class="category-subtitle">Iterate values of iterables</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Arrays and Strings</h4>
+                  <p>Clean iteration over values</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const fruits = ["apple", "banana", "mango"];
+for (const fruit of fruits) {
+  console.log(fruit);
+}
+
+for (const ch of "JS") {
+  console.log(ch);
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- for...in Loop -->
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-table"></i>
+              for...in
+              <span class="category-subtitle">Iterate object keys</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Objects</h4>
+                  <p>Enumerate keys, then access values</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const user = { name: "Lavi", age: 25, city: "Delhi" };
+for (const key in user) {
+  console.log(key, ":", user[key]);
+}
+
+// Note: for arrays, prefer for or for...of instead of for...in</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Break and Continue -->
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-stop-circle"></i>
+              break and continue
+              <span class="category-subtitle">Control loop flow</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Flow Control</h4>
+                  <p>Skip an iteration or exit the loop</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>for (let i = 1; i &lt;= 10; i++) {
+  if (i % 2 === 0) continue; // skip even numbers
+  if (i &gt; 7) break;           // stop the loop
+  console.log(i);
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Practical Examples -->
+          <div class="examples-section">
+            <h3 class="section-title">Practical Examples</h3>
+
+            <div class="example-card">
+              <h4>Sum of Array (for...of)</h4>
+              <pre><code>const numbers = [1, 2, 3, 4, 5];
+let sum = 0;
+for (const n of numbers) {
+  sum += n;
+}
+console.log(sum); // 15</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Sum of Array (for loop)</h4>
+              <pre><code>const numbers = [1, 2, 3, 4, 5];
+let sum = 0;
+for (let i = 0; i < numbers.length; i++) {
+  sum += numbers[i];
+}
+console.log(sum); // 15</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Sum of Even Numbers Only</h4>
+              <pre><code>const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+let evenSum = 0;
+for (const num of numbers) {
+  if (num % 2 === 0) {
+    evenSum += num;
+  }
+}
+console.log(evenSum); // 30 (2+4+6+8+10)</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Sum of Numbers from 1 to N</h4>
+              <pre><code>const n = 10;
+let sum = 0;
+for (let i = 1; i <= n; i++) {
+  sum += i;
+}
+console.log(sum); // 55 (1+2+3+...+10)</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Sum of Array with while Loop</h4>
+              <pre><code>const numbers = [1, 2, 3, 4, 5];
+let sum = 0;
+let i = 0;
+while (i < numbers.length) {
+  sum += numbers[i];
+  i++;
+}
+console.log(sum); // 15</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Sum of Object Values</h4>
+              <pre><code>const scores = { math: 85, science: 92, english: 78 };
+let totalScore = 0;
+for (const subject in scores) {
+  totalScore += scores[subject];
+}
+console.log(totalScore); // 255</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Running Sum (Cumulative)</h4>
+              <pre><code>const numbers = [1, 2, 3, 4, 5];
+const runningSum = [];
+let currentSum = 0;
+
+for (const num of numbers) {
+  currentSum += num;
+  runningSum.push(currentSum);
+}
+console.log(runningSum); // [1, 3, 6, 10, 15]</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Find First Match</h4>
+              <pre><code>const names = ["Aman", "Riya", "Lavi", "Zara"];
+let found = null;
+for (let i = 0; i &lt; names.length; i++) {
+  if (names[i].startsWith("L")) {
+    found = names[i];
+    break;
+  }
+}
+console.log(found); // "Lavi"</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Factorial</h4>
+              <pre><code>const n = 5;
+let fact = 1;
+for (let i = 2; i &lt;= n; i++) {
+  fact *= i;
+}
+console.log(fact); // 120</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Iterate Object Entries</h4>
+              <pre><code>const product = { id: 101, name: "Laptop", price: 59999 };
+for (const [key, value] of Object.entries(product)) {
+  console.log(`${key}: ${value}`);
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Overlay for mobile sidebar -->
+    <div
+      class="sidebar-overlay"
+      id="sidebarOverlay"
+      onclick="toggleSidebar()"
+    ></div>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2024 Tech Dev Guru. Empowering developers worldwide.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="lecture8.js"></script>
+  </body>
+</html>

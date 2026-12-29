@@ -1,0 +1,67 @@
+@import url("lecture7.css");
+.concept-icon i.fa-sitemap {
+  opacity: 1;
+}
+.conditional-card.dom::before {
+  background: linear-gradient(45deg, #3b82f6, #06b6d4);
+}
+
+/* Lecture 15 specific helpers */
+.btn {
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  filter: brightness(1.05);
+}
+
+.demo-list {
+  list-style: none;
+  margin-top: 0.5rem;
+}
+.demo-list li {
+  padding: 0.6rem 0.9rem;
+  background: #fff;
+  border: 1px solid rgba(102, 126, 234, 0.2);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  transition: background 0.2s ease;
+}
+
+.demo-list li.active {
+  background: rgba(102, 126, 234, 0.1);
+}
+
+/* Dimensions demo */
+.measure-area {
+  margin-top: 1rem;
+}
+.measure-box {
+  max-height: 160px;
+  overflow: auto;
+  padding: 16px;
+  border: 2px solid rgba(102, 126, 234, 0.35);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #f8fafc, #eef2ff);
+}
+.measure-content {
+  min-height: 240px;
+}
+.measure-controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+.measure-output {
+  background: #0b1220;
+  color: #e2e8f0;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+  white-space: pre-wrap;
+}

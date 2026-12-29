@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Dev Guru - JavaScript Tutorial Lecture 13</title>
+    <link rel="stylesheet" href="lecture13.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <i class="fas fa-code"></i><span>Tech Dev Guru</span>
+        </div>
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>JavaScript Tutorial Series</h3>
+        <button class="close-sidebar" onclick="toggleSidebar()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h4>Getting Started</h4>
+          <a href="index.html" class="sidebar-link"
+            ><i class="fas fa-home"></i><span>Home</span></a
+          >
+        </div>
+        <div class="nav-section">
+          <h4>Core Concepts</h4>
+          <a href="lecture8.html" class="sidebar-link"
+            ><i class="fas fa-arrows-rotate"></i
+            ><span>Lecture 8: Loops in JavaScript</span>
+            <div class="lecture-meta">
+              <small>for, while, do...while, for...of, for...in</small>
+            </div></a
+          >
+          <a href="lecture9.html" class="sidebar-link"
+            ><i class="fas fa-list-ul"></i
+            ><span>Lecture 9: Arrays in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration patterns</small>
+            </div></a
+          >
+          <a href="lecture10.html" class="sidebar-link"
+            ><i class="fas fa-font"></i
+            ><span>Lecture 10: Strings in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration</small>
+            </div></a
+          >
+          <a href="lecture11.html" class="sidebar-link"
+            ><i class="fas fa-cube"></i
+            ><span>Lecture 11: Objects in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Structure, methods, traversal</small>
+            </div></a
+          >
+          <a href="lecture12.html" class="sidebar-link"
+            ><i class="fas fa-code"></i
+            ><span>Lecture 12: Functions in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Declarations, expressions, advanced</small>
+            </div></a
+          >
+          <a href="lecture13.html" class="sidebar-link active"
+            ><i class="fas fa-function"></i
+            ><span>Lecture 13: Function Types & this</span>
+            <div class="lecture-meta">
+              <small>Normal vs Arrow, this binding</small>
+            </div></a
+          >
+          <a href="lecture14.html" class="sidebar-link"
+            ><i class="fas fa-bolt"></i><span>Lecture 14: Event Handling</span>
+            <div class="lecture-meta">
+              <small>Events, delegation, optimization</small>
+            </div></a
+          >
+          <a href="lecture15.html" class="sidebar-link"
+            ><i class="fas fa-sitemap"></i
+            ><span>Lecture 15: DOM - Document Object Model</span>
+            <div class="lecture-meta">
+              <small>Select, traverse, modify, events, performance</small>
+            </div></a
+          >
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              <span class="highlight">Lecture 13</span>
+              Function Types & this Binding
+            </h1>
+            <p class="hero-description">
+              Deep dive into normal functions vs arrow functions, understanding
+              'this' context, and when to use each type.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="content">
+        <div class="container">
+          <h2 class="section-title">Normal Functions vs Arrow Functions</h2>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-code"></i> Syntax Differences
+              <span class="category-subtitle">Writing functions</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Normal Function Syntax</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Function declaration
+function greet(name) {
+  return `Hello, ${name}!`;
+}
+
+// Function expression
+const greet = function(name) {
+  return `Hello, ${name}!`;
+};
+
+// Method in object
+const obj = {
+  greet: function(name) {
+    return `Hello, ${name}!`;
+  }
+};
+
+// Method shorthand
+const obj = {
+  greet(name) {
+    return `Hello, ${name}!`;
+  }
+};</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Arrow Function Syntax</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Basic arrow function
+const greet = (name) => {
+  return `Hello, ${name}!`;
+};
+
+// Implicit return (one line)
+const greet = name => `Hello, ${name}!`;
+
+// Multiple parameters need parentheses
+const add = (a, b) => a + b;
+
+// No parameters need empty parentheses
+const sayHi = () => 'Hi!';
+
+// Object literal needs parentheses
+const makeUser = (name, age) => ({ name, age });</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-arrows-turn-to-dots"></i> 'this' Binding
+              <span class="category-subtitle"
+                >Key difference between function types</span
+              >
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Normal Function 'this'</h4>
+                  <p>Dynamic binding based on call site</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const user = {
+  name: 'John',
+  greet: function() {
+    return `Hello, ${this.name}!`;
+  },
+  friends: ['Jane', 'Bob'],
+  greetFriends: function() {
+    // 'this' is preserved in normal function
+    this.friends.forEach(function(friend) {
+      console.log(`${this.name} says hi to ${friend}`);
+    }.bind(this)); // need bind/arrow/that=this
+  }
+};
+
+user.greet();  // "Hello, John!"
+
+const greet = user.greet;
+greet();  // "Hello, undefined!" - lost context</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Arrow Function 'this'</h4>
+                  <p>Lexical binding from enclosing scope</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const user = {
+  name: 'John',
+  friends: ['Jane', 'Bob'],
+  greetFriends: function() {
+    // Arrow function inherits 'this'
+    this.friends.forEach(friend => {
+      console.log(`${this.name} says hi to ${friend}`);
+    });
+  },
+  // WARNING: Don't use arrow for methods
+  greet: () => {
+    // 'this' is from outer scope (window/global)
+    return `Hello, ${this?.name}!`;
+  }
+};
+
+user.greetFriends();  // Works correctly
+user.greet();         // "Hello, undefined!"</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-list-check"></i> When to Use Each
+              <span class="category-subtitle"
+                >Best practices and use cases</span
+              >
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Use Normal Functions For</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>// 1. Object methods
+const calculator = {
+  value: 0,
+  add(n) { 
+    this.value += n;
+    return this;
+  }
+};
+
+// 2. Constructor functions
+function User(name) {
+  this.name = name;
+}
+
+// 3. When you need 'arguments' object
+function sum() {
+  return Array.from(arguments).reduce((a,b) => a+b, 0);
+}
+
+// 4. When you need dynamic 'this'
+element.addEventListener('click', function(e) {
+  this.classList.toggle('active');
+});</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Use Arrow Functions For</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>// 1. Callbacks that need parent 'this'
+class Timer {
+  constructor() {
+    this.seconds = 0;
+    setInterval(() => {
+      this.seconds++;
+    }, 1000);
+  }
+}
+
+// 2. Short callbacks in array methods
+const numbers = [1, 2, 3];
+const doubled = numbers.map(n => n * 2);
+
+// 3. Promise chains
+fetchUser()
+  .then(user => fetchProfile(user.id))
+  .then(profile => updateUI(profile));
+
+// 4. Immediately-returning functions
+const getFullName = (user) => 
+  `${user.firstName} ${user.lastName}`;</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="examples-section">
+            <h3 class="section-title">Common Pitfalls</h3>
+            <div class="example-card">
+              <h4>Method Definition</h4>
+              <pre><code>const counter = {
+  count: 0,
+  // DON'T: Arrow method loses 'this'
+  increment: () => {
+    this.count++;  // wrong 'this'
+  },
+  // DO: Use regular function
+  increment() {
+    this.count++;  // correct 'this'
+  }
+};</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Event Handlers</h4>
+              <pre><code>class Component {
+  constructor() {
+    // DON'T: Arrow function can't access button's 'this'
+    button.onclick = () => {
+      this.classList.toggle('active');  // wrong 'this'
+    };
+
+    // DO: Regular function for DOM element 'this'
+    button.onclick = function() {
+      this.classList.toggle('active');  // correct 'this'
+    };
+  }
+}</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Callback Context</h4>
+              <pre><code>class Logger {
+  constructor() {
+    this.logs = [];
+    this.lastLog = null;
+  }
+
+  // DO: Arrow function preserves class context
+  start() {
+    this.intervalId = setInterval(() => {
+      this.lastLog = new Date();
+      this.logs.push(this.lastLog);
+    }, 1000);
+  }
+
+  // DON'T: Regular function creates new context
+  start() {
+    this.intervalId = setInterval(function() {
+      // 'this' is undefined or window
+      this.lastLog = new Date(); // error
+    }, 1000);
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div
+      class="sidebar-overlay"
+      id="sidebarOverlay"
+      onclick="toggleSidebar()"
+    ></div>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2024 Tech Dev Guru. Empowering developers worldwide.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="lecture13.js"></script>
+  </body>
+</html>

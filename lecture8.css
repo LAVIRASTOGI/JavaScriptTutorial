@@ -1,0 +1,11 @@
+/* Reuse Lecture 7 styling with minor icon/section naming tweaks for loops */
+@import url("lecture7.css");
+
+/* Optional loop-specific accents */
+.conditional-card.loop::before {
+  background: linear-gradient(45deg, #22c55e, #16a34a);
+}
+
+.concept-icon i.fa-arrows-rotate {
+  transform: rotate(0deg);
+}

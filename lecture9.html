@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Dev Guru - JavaScript Tutorial Lecture 9</title>
+    <link rel="stylesheet" href="lecture9.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <i class="fas fa-code"></i>
+          <span>Tech Dev Guru</span>
+        </div>
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>JavaScript Tutorial Series</h3>
+        <button class="close-sidebar" onclick="toggleSidebar()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h4>Getting Started</h4>
+          <a href="index.html" class="sidebar-link">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <h4>Core Concepts</h4>
+          <a href="lecture1.html" class="sidebar-link">
+            <i class="fas fa-play"></i>
+            <span>Lecture 1: JavaScript Introduction</span>
+            <div class="lecture-meta">
+              <small>What is JavaScript, Features, History</small>
+            </div>
+          </a>
+          <a href="lecture2.html" class="sidebar-link">
+            <i class="fas fa-play-circle"></i>
+            <span>Lecture 2: JavaScript Execution</span>
+            <div class="lecture-meta">
+              <small>Browser, HTML, Node.js</small>
+            </div>
+          </a>
+          <a href="lecture3.html" class="sidebar-link">
+            <i class="fas fa-server"></i>
+            <span>Lecture 3: Architecture & Rendering</span>
+            <div class="lecture-meta">
+              <small>Client-Server, Render Process</small>
+            </div>
+          </a>
+          <a href="lecture4.html" class="sidebar-link">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Lecture 4: Async Programming</span>
+            <div class="lecture-meta">
+              <small>Promises, Async/Await, Event Loop</small>
+            </div>
+          </a>
+          <a href="lecture5.html" class="sidebar-link">
+            <i class="fas fa-box"></i>
+            <span>Lecture 5: JavaScript Variables</span>
+            <div class="lecture-meta">
+              <small>Variables, Data Types, Dynamic Typing</small>
+            </div>
+          </a>
+          <a href="lecture6.html" class="sidebar-link">
+            <i class="fas fa-calculator"></i>
+            <span>Lecture 6: JavaScript Operators</span>
+            <div class="lecture-meta">
+              <small>Arithmetic, Comparison, Logical, Assignment</small>
+            </div>
+          </a>
+          <a href="lecture7.html" class="sidebar-link">
+            <i class="fas fa-code-branch"></i>
+            <span>Lecture 7: Conditional Statements</span>
+            <div class="lecture-meta">
+              <small>if, else, switch, ternary, truthy/falsy</small>
+            </div>
+          </a>
+          <a href="lecture8.html" class="sidebar-link">
+            <i class="fas fa-arrows-rotate"></i>
+            <span>Lecture 8: Loops in JavaScript</span>
+            <div class="lecture-meta">
+              <small>for, while, do...while, for...of, for...in</small>
+            </div>
+          </a>
+          <a href="lecture9.html" class="sidebar-link active">
+            <i class="fas fa-list-ul"></i>
+            <span>Lecture 9: Arrays in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration patterns</small>
+            </div>
+          </a>
+          <a href="lecture10.html" class="sidebar-link">
+            <i class="fas fa-font"></i>
+            <span>Lecture 10: Strings in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration</small>
+            </div>
+          </a>
+          <a href="lecture11.html" class="sidebar-link">
+            <i class="fas fa-cube"></i>
+            <span>Lecture 11: Objects in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Structure, methods, traversal</small>
+            </div>
+          </a>
+          <a href="lecture12.html" class="sidebar-link">
+            <i class="fas fa-code"></i>
+            <span>Lecture 12: Functions in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Declarations, expressions, advanced</small>
+            </div>
+          </a>
+          <a href="lecture13.html" class="sidebar-link">
+            <i class="fas fa-function"></i>
+            <span>Lecture 13: Function Types & this</span>
+            <div class="lecture-meta">
+              <small>Normal vs Arrow, this binding</small>
+            </div>
+          </a>
+          <a href="lecture14.html" class="sidebar-link">
+            <i class="fas fa-bolt"></i>
+            <span>Lecture 14: Event Handling</span>
+            <div class="lecture-meta">
+              <small>Events, delegation, optimization</small>
+            </div>
+          </a>
+          <a href="lecture15.html" class="sidebar-link">
+            <i class="fas fa-sitemap"></i>
+            <span>Lecture 15: DOM - Document Object Model</span>
+            <div class="lecture-meta">
+              <small>Select, traverse, modify, events, performance</small>
+            </div>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              <span class="highlight">Lecture 9</span>
+              Arrays in JavaScript
+            </h1>
+            <p class="hero-description">
+              Learn array creation, mutation vs non-mutation methods, iteration
+              techniques, and practical patterns.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="content">
+        <div class="container">
+          <h2 class="section-title">Array Basics</h2>
+
+          <div class="concept-card">
+            <div class="concept-header">
+              <div class="concept-icon"><i class="fas fa-list-ul"></i></div>
+              <div class="concept-info">
+                <h3>Creating Arrays</h3>
+                <p>Literals and constructors</p>
+              </div>
+            </div>
+            <div class="code-example">
+              <pre><code>// Literals
+const a = [1, 2, 3];
+const b = ["a", "b", "c"];
+
+// Constructor (less common)
+const c = new Array(3); // [empty x 3]
+const d = Array.of(1, 2, 3);
+const e = Array.from("hello"); // ["h","e","l","l","o"]</code></pre>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-wrench"></i> Core Methods
+              <span class="category-subtitle">Mutating vs Non-mutating</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card array">
+                <div class="conditional-header">
+                  <h4>Mutating</h4>
+                  <p>Change the original array</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const nums = [1,2,3];
+nums.push(4);       // [1,2,3,4]
+nums.pop();         // [1,2,3]
+nums.unshift(0);    // [0,1,2,3]
+nums.shift();       // [1,2,3]
+nums.splice(1, 1);  // remove at index 1 → [1,3]
+nums.reverse();     // reverse in place
+nums.sort();        // sort in place (lexicographic by default)</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Non-mutating</h4>
+                  <p>Return new arrays or values</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const arr = [1,2,3,4];
+const doubled = arr.map(x => x * 2);     // [2,4,6,8]
+const evens = arr.filter(x => x % 2 === 0); // [2,4]
+const sum = arr.reduce((a,b) => a + b, 0);  // 10
+const firstEven = arr.find(x => x % 2 === 0); // 2
+const idx = arr.findIndex(x => x === 3);     // 2
+const sliced = arr.slice(1,3); // [2,3]
+const joined = arr.join("-"); // "1-2-3-4"
+const hasEven = arr.some(x => x % 2 === 0); // true
+const allPositive = arr.every(x => x > 0);  // true
+const flat = [1, [2, [3]]].flat(2); // [1,2,3]</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Copying and Combining</h4>
+                  <p>Spread, concat, from</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const a1 = [1,2], a2 = [3,4];
+const combined = a1.concat(a2); // [1,2,3,4]
+const combined2 = [...a1, ...a2];
+const copy = [...a1];
+const fromSet = Array.from(new Set([1,1,2])); // [1,2]</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-sync"></i> Iteration Patterns
+              <span class="category-subtitle">Traverse values and indices</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>for, for...of, forEach</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>const items = ["a","b","c"];
+for (let i = 0; i < items.length; i++) console.log(i, items[i]);
+for (const val of items) console.log(val);
+items.forEach((val, idx) => console.log(idx, val));</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>keys, values, entries</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>const arr = ["x","y","z"];
+for (const i of arr.keys()) console.log(i);
+for (const v of arr.values()) console.log(v);
+for (const [i,v] of arr.entries()) console.log(i, v);</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-toolbox"></i>
+              More Array Methods
+              <span class="category-subtitle">Less obvious but powerful</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>fill, copyWithin</h4>
+                  <p>Mutate ranges efficiently</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const a = [1,2,3,4,5];
+a.fill(0, 1, 4);        // [1,0,0,0,5]
+a.copyWithin(0, 3);     // copy from index 3 to start → [0,0,5,0,5]</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>flatMap</h4>
+                  <p>Map + flatten one level</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const words = ["hi", "js"];
+const chars = words.flatMap(w => w.split(""));
+// ["h","i","j","s"]</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>sort with comparator</h4>
+                  <p>Always provide a comparator for numbers</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const nums = [10, 2, 5];
+nums.sort();           // [10,2,5] (lexicographic)
+nums.sort((a,b)=>a-b); // [2,5,10] (numeric)
+
+// stable sort with key
+const items = [{n:2},{n:10},{n:5}];
+items.sort((a,b)=>a.n-b.n);</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-exclamation-triangle"></i>
+              Pitfalls & Tips
+              <span class="category-subtitle">Avoid subtle bugs</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Mutating vs Immutability</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Immutably remove element at index i
+function removeAt(arr, i) {
+  return [...arr.slice(0,i), ...arr.slice(i+1)];
+}
+
+// Immutably update element
+function updateAt(arr, i, v) {
+  return arr.map((x, idx) => (idx === i ? v : x));
+}</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Reference equality</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>const a = [1];
+const b = [1];
+console.log(a === b); // false (different references)
+console.log(JSON.stringify(a) === JSON.stringify(b)); // value compare</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>includes vs indexOf</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>[NaN].includes(NaN); // true
+[NaN].indexOf(NaN);   // -1 (cannot find NaN)</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-code"></i> Array Manipulation Patterns
+              <span class="category-subtitle">Common array operations</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Array Transformation</h4>
+                  <p>Change array elements</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const numbers = [1, 2, 3, 4, 5];
+
+// Double all numbers
+const doubled = numbers.map(n => n * 2);
+// [2, 4, 6, 8, 10]
+
+// Convert to strings with prefix
+const formatted = numbers.map(n => `Item ${n}`);
+// ['Item 1', 'Item 2', ...]
+
+// Transform objects
+const users = [
+  { name: 'John', age: 30 },
+  { name: 'Jane', age: 25 }
+];
+const names = users.map(user => user.name);
+// ['John', 'Jane']</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Filtering Arrays</h4>
+                  <p>Select elements based on condition</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const numbers = [1, 2, 3, 4, 5, 6];
+
+// Get even numbers
+const evens = numbers.filter(n => n % 2 === 0);
+// [2, 4, 6]
+
+// Complex filtering
+const users = [
+  { name: 'John', age: 30, active: true },
+  { name: 'Jane', age: 25, active: false },
+  { name: 'Bob', age: 35, active: true }
+];
+
+const activeAdults = users.filter(user => 
+  user.active && user.age >= 30
+);
+// [{name: 'John'...}, {name: 'Bob'...}]
+
+// Chaining filters
+const result = numbers
+  .filter(n => n > 2)
+  .filter(n => n % 2 === 0);
+// [4, 6]</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Reducing Arrays</h4>
+                  <p>Combine elements into single value</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const numbers = [1, 2, 3, 4, 5];
+
+// Sum all numbers
+const sum = numbers.reduce((acc, n) => acc + n, 0);
+// 15
+
+// Build object from array
+const users = ['John', 'Jane', 'Bob'];
+const userObj = users.reduce((obj, name, i) => {
+  obj[name] = { id: i, name };
+  return obj;
+}, {});
+// { John: {id: 0, name: 'John'}, ... }
+
+// Group by property
+const items = [
+  { type: 'fruit', name: 'apple' },
+  { type: 'veg', name: 'carrot' },
+  { type: 'fruit', name: 'banana' }
+];
+
+const grouped = items.reduce((groups, item) => {
+  (groups[item.type] ||= []).push(item.name);
+  return groups;
+}, {});
+// { fruit: ['apple', 'banana'], veg: ['carrot'] }</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-sort"></i> Sorting and Searching
+              <span class="category-subtitle">Order and find elements</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Advanced Sorting</h4>
+                  <p>Custom sort comparators</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Sort numbers correctly
+const nums = [10, 2, 30, 4];
+nums.sort((a, b) => a - b);
+// [2, 4, 10, 30]
+
+// Sort by object property
+const users = [
+  { name: 'John', age: 30 },
+  { name: 'Jane', age: 25 },
+  { name: 'Bob', age: 35 }
+];
+
+// Sort by age
+users.sort((a, b) => a.age - b.age);
+
+// Sort by name
+users.sort((a, b) => a.name.localeCompare(b.name));
+
+// Multiple criteria
+users.sort((a, b) => {
+  if (a.age === b.age) return a.name.localeCompare(b.name);
+  return a.age - b.age;
+});</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Finding Elements</h4>
+                  <p>Search array for matches</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const users = [
+  { id: 1, name: 'John', role: 'admin' },
+  { id: 2, name: 'Jane', role: 'user' },
+  { id: 3, name: 'Bob', role: 'admin' }
+];
+
+// Find first match
+const admin = users.find(u => u.role === 'admin');
+// { id: 1, name: 'John', ... }
+
+// Find all matches
+const allAdmins = users.filter(u => u.role === 'admin');
+// [{ id: 1, ... }, { id: 3, ... }]
+
+// Find index
+const janeIndex = users.findIndex(u => u.name === 'Jane');
+// 1
+
+// Check existence
+const hasAdmin = users.some(u => u.role === 'admin');
+// true
+
+const allAdmins = users.every(u => u.role === 'admin');
+// false</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="examples-section">
+            <h3 class="section-title">Practical Examples</h3>
+            <div class="example-card">
+              <h4>Unique, Sorted, and Paginated</h4>
+              <pre><code>function uniqueSortedPage(items, page = 1, size = 5) {
+  const unique = [...new Set(items)];
+  const sorted = [...unique].sort();
+  const start = (page - 1) * size;
+  return sorted.slice(start, start + size);
+}
+console.log(uniqueSortedPage(["b","a","a","c"], 1, 2)); // ["a","b"]</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Group By</h4>
+              <pre><code>function groupBy(arr, getKey) {
+  return arr.reduce((acc, item) => {
+    const key = getKey(item);
+    (acc[key] ||= []).push(item);
+    return acc;
+  }, {});
+}
+console.log(groupBy([1,2,3,4], n => (n % 2 ? 'odd' : 'even')));
+// { odd: [1,3], even: [2,4] }</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div
+      class="sidebar-overlay"
+      id="sidebarOverlay"
+      onclick="toggleSidebar()"
+    ></div>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2024 Tech Dev Guru. Empowering developers worldwide.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="lecture9.js"></script>
+  </body>
+</html>

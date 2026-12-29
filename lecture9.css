@@ -1,0 +1,10 @@
+/* Arrays lecture styling built on Lecture 7 */
+@import url("lecture7.css");
+
+.concept-icon i.fa-list-ul {
+  transform: none;
+}
+
+.conditional-card.array::before {
+  background: linear-gradient(45deg, #22c55e, #16a34a);
+}

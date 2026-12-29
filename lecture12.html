@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Dev Guru - JavaScript Tutorial Lecture 12</title>
+    <link rel="stylesheet" href="lecture12.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <i class="fas fa-code"></i><span>Tech Dev Guru</span>
+        </div>
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>JavaScript Tutorial Series</h3>
+        <button class="close-sidebar" onclick="toggleSidebar()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h4>Getting Started</h4>
+          <a href="index.html" class="sidebar-link"
+            ><i class="fas fa-home"></i><span>Home</span></a
+          >
+        </div>
+        <div class="nav-section">
+          <h4>Core Concepts</h4>
+          <a href="lecture8.html" class="sidebar-link"
+            ><i class="fas fa-arrows-rotate"></i
+            ><span>Lecture 8: Loops in JavaScript</span>
+            <div class="lecture-meta">
+              <small>for, while, do...while, for...of, for...in</small>
+            </div></a
+          >
+          <a href="lecture9.html" class="sidebar-link"
+            ><i class="fas fa-list-ul"></i
+            ><span>Lecture 9: Arrays in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration patterns</small>
+            </div></a
+          >
+          <a href="lecture10.html" class="sidebar-link"
+            ><i class="fas fa-font"></i
+            ><span>Lecture 10: Strings in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration</small>
+            </div></a
+          >
+          <a href="lecture11.html" class="sidebar-link"
+            ><i class="fas fa-cube"></i
+            ><span>Lecture 11: Objects in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Structure, methods, traversal</small>
+            </div></a
+          >
+          <a href="lecture12.html" class="sidebar-link active"
+            ><i class="fas fa-code"></i
+            ><span>Lecture 12: Functions in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Declarations, expressions, advanced</small>
+            </div></a
+          >
+          <a href="lecture13.html" class="sidebar-link"
+            ><i class="fas fa-function"></i
+            ><span>Lecture 13: Function Types & this</span>
+            <div class="lecture-meta">
+              <small>Normal vs Arrow, this binding</small>
+            </div></a
+          >
+          <a href="lecture14.html" class="sidebar-link"
+            ><i class="fas fa-bolt"></i><span>Lecture 14: Event Handling</span>
+            <div class="lecture-meta">
+              <small>Events, delegation, optimization</small>
+            </div></a
+          >
+          <a href="lecture15.html" class="sidebar-link"
+            ><i class="fas fa-sitemap"></i
+            ><span>Lecture 15: DOM - Document Object Model</span>
+            <div class="lecture-meta">
+              <small>Select, traverse, modify, events, performance</small>
+            </div></a
+          >
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              <span class="highlight">Lecture 12</span> Functions in JavaScript
+            </h1>
+            <p class="hero-description">
+              Explore declarations, expressions, arrow functions, parameters,
+              closures, higher-order functions, and patterns.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="content">
+        <div class="container">
+          <h2 class="section-title">Function Basics</h2>
+          <div class="concept-card">
+            <div class="concept-header">
+              <div class="concept-icon"><i class="fas fa-code"></i></div>
+              <div class="concept-info">
+                <h3>Ways to Define</h3>
+                <p>Declaration vs Expression</p>
+              </div>
+            </div>
+            <div class="code-example">
+              <pre><code>// Declaration (hoisted)
+function add(a, b) { return a + b; }
+// Expression
+const mul = function(a, b) { return a * b; };
+// Arrow
+const sub = (a, b) => a - b;
+// IIFE
+(function(){ console.log('IIFE'); })();</code></pre>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-layer-group"></i> Function Types Deep Dive
+              <span class="category-subtitle"
+                >All ways to create functions</span
+              >
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Function Declaration</h4>
+                  <p>Hoisted, can use before definition</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Can use before definition (hoisted)
+console.log(add(1, 2)); // works, outputs 3
+
+function add(a, b) {
+  return a + b;
+}
+
+// Function with multiple returns
+function getGrade(score) {
+  if (score >= 90) return 'A';
+  if (score >= 80) return 'B';
+  if (score >= 70) return 'C';
+  return 'F';
+}</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Function Expression</h4>
+                  <p>Not hoisted, more flexible</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Must define before using (not hoisted)
+const multiply = function(a, b) {
+  return a * b;
+};
+
+// Named function expression (useful for recursion)
+const factorial = function fact(n) {
+  return n <= 1 ? 1 : n * fact(n - 1);
+};
+
+// Immediately assigned to variable
+const greet = function(name) {
+  return `Hello ${name}!`;
+};</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Arrow Functions</h4>
+                  <p>Concise, lexical this</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Single parameter, implicit return
+const double = x => x * 2;
+
+// Multiple parameters need parentheses
+const sum = (a, b) => a + b;
+
+// Multiple lines need curly braces and return
+const getUser = (id) => {
+  const name = getName(id);
+  return { id, name };
+};
+
+// Empty parentheses for no parameters
+const getTime = () => Date.now();
+
+// Return object needs parentheses
+const makePoint = (x, y) => ({ x, y });</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-code"></i> First-Order Functions
+              <span class="category-subtitle">Basic function patterns</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Pure Functions</h4>
+                  <p>Same input → same output, no side effects</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Pure function - predictable, testable
+function add(a, b) {
+  return a + b;
+}
+
+// Impure - depends on external state
+let count = 0;
+function increment() {
+  return ++count; // Avoid this pattern
+}
+
+// Pure alternative
+function incrementValue(n) {
+  return n + 1;
+}</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Methods in Objects</h4>
+                  <p>Functions as object properties</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const calculator = {
+  value: 0,
+  // Method shorthand
+  add(n) { 
+    this.value += n;
+    return this;
+  },
+  // Arrow method (careful with 'this')
+  getValue: () => this.value,
+  // Method with parameters
+  divide(n) {
+    if (n === 0) throw new Error('Zero division');
+    this.value /= n;
+    return this;
+  }
+};</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Function Parameters</h4>
+                  <p>Advanced parameter handling</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Default parameters
+function greet(name = 'Guest', greeting = 'Hello') {
+  return `${greeting}, ${name}!`;
+}
+
+// Rest parameters
+function sum(...numbers) {
+  return numbers.reduce((a, b) => a + b, 0);
+}
+
+// Destructuring parameters
+function printUser({ name, age } = {}) {
+  console.log(`${name} is ${age} years old`);
+}
+
+// Parameter validation
+function divide(a, b) {
+  if (typeof a !== 'number' || typeof b !== 'number') {
+    throw new TypeError('Numbers required');
+  }
+  if (b === 0) {
+    throw new Error('Cannot divide by zero');
+  }
+  return a / b;
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-cogs"></i> Parameters & Return
+              <span class="category-subtitle"
+                >Defaults, rest, destructuring</span
+              >
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card func">
+                <div class="conditional-header"><h4>Defaults & Rest</h4></div>
+                <div class="code-example">
+                  <pre><code>function greet(name = 'Guest') { return `Hi ${name}`; }
+function sum(...nums) { return nums.reduce((a,b) => a + b, 0); }
+function drawPoint({x = 0, y = 0} = {}) { return [x, y]; }</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header"><h4>Return</h4></div>
+                <div class="code-example">
+                  <pre><code>const getUser = () => ({ id: 1, name: 'Lavi' });
+const noop = () => {};</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-puzzle-piece"></i> Function Composition &
+              Currying
+              <span class="category-subtitle"
+                >Building complex from simple</span
+              >
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Currying</h4>
+                  <p>Transform multi-arg into single-arg chain</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Manual currying
+const add = a => b => a + b;
+const add5 = add(5);
+console.log(add5(3)); // 8
+
+// Curry utility
+function curry(fn) {
+  return function curried(...args) {
+    if (args.length >= fn.length) {
+      return fn.apply(this, args);
+    }
+    return (...moreArgs) => curried.apply(this, args.concat(moreArgs));
+  };
+}
+
+// Usage
+const curriedSum = curry((a, b, c) => a + b + c);
+console.log(curriedSum(1)(2)(3)); // 6
+console.log(curriedSum(1, 2)(3)); // 6
+console.log(curriedSum(1, 2, 3)); // 6</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Function Composition</h4>
+                  <p>Combine functions right-to-left</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Basic composition
+const compose = (...fns) => x => 
+  fns.reduceRight((v, f) => f(v), x);
+
+// Left-to-right pipe
+const pipe = (...fns) => x => 
+  fns.reduce((v, f) => f(v), x);
+
+// Usage
+const addOne = x => x + 1;
+const double = x => x * 2;
+const square = x => x * x;
+
+const compute = compose(square, double, addOne);
+console.log(compute(3)); // (3+1)*2^2 = 16
+
+const computePipe = pipe(addOne, double, square);
+console.log(computePipe(3)); // ((3+1)*2)^2 = 64</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Point-free Style</h4>
+                  <p>Function composition without intermediate variables</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Instead of:
+const getNames = people => people.map(p => p.name);
+
+// Point-free:
+const getName = p => p.name;
+const getNames = people => people.map(getName);
+
+// More examples
+const isEven = n => n % 2 === 0;
+const not = fn => (...args) => !fn(...args);
+const isOdd = not(isEven);
+
+const words = str => str.split(' ');
+const length = arr => arr.length;
+const countWords = compose(length, words);</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-link"></i> Scope & Closures
+              <span class="category-subtitle"
+                >Lexical scope, private state</span
+              >
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header"><h4>Closure</h4></div>
+                <div class="code-example">
+                  <pre><code>function makeCounter() {
+  let count = 0;
+  return function() { count++; return count; };
+}
+const counter = makeCounter();
+console.log(counter()); // 1
+console.log(counter()); // 2</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Partial Application</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>function add(a) { return (b) => a + b; }
+const add5 = add(5);
+console.log(add5(3)); // 8</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-code-branch"></i> Function Varieties
+              <span class="category-subtitle"
+                >IIFE, HOF, Generators, Async</span
+              >
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>IIFE (Immediately Invoked)</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>(function(){
+  const secret = 42; // private scope
+  console.log('iife');
+})();
+// Blocks in ES6 can often replace IIFEs, but pattern is still useful</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Higher-order Functions (HOF)</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>function withLogging(fn){
+  return (...args) => {
+    console.time('fn');
+    const res = fn(...args);
+    console.timeEnd('fn');
+    return res;
+  };
+}
+const slow = n => Array.from({length:n}).reduce(a=>a+1,0);
+const timed = withLogging(slow);
+timed(10000);</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Generator Functions</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>function* range(start, end){
+  for(let i=start;i<=end;i++) yield i;
+}
+for(const n of range(1,3)) console.log(n); // 1,2,3</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Async/Await Functions</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>async function fetchJson(url){
+  const res = await fetch(url);
+  if(!res.ok) throw new Error('Network');
+  return res.json();
+}
+// Usage: fetchJson('/data.json').then(console.log).catch(console.error);</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-exclamation-triangle"></i> Notes & Pitfalls
+              <span class="category-subtitle">Arrow vs regular</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>this and arguments</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>const o = {
+  value: 1,
+  incRegular: function(){ this.value++; },
+  incArrow: () => { /* this is lexical, not bound to o */ },
+};
+o.incRegular(); // works
+// o.incArrow(); // not suitable when you need 'this'
+
+function normal(){ console.log(arguments.length); }
+const arrow = () => { /* no 'arguments' object */ };</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-project-diagram"></i> Higher-order & Array
+              Methods <span class="category-subtitle">map, filter, reduce</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header"><h4>Array Helpers</h4></div>
+                <div class="code-example">
+                  <pre><code>const nums = [1,2,3,4];
+const squared = nums.map(n => n*n);
+const evens = nums.filter(n => n%2===0);
+const sum = nums.reduce((a,b)=>a+b,0);</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header"><h4>Compose</h4></div>
+                <div class="code-example">
+                  <pre><code>const compose = (...fns) => (x) => fns.reduceRight((v, f) => f(v), x);
+const trim = s => s.trim();
+const upper = s => s.toUpperCase();
+const exclaim = s => s + '!';
+const shout = compose(exclaim, upper, trim);
+console.log(shout(' hello ')); // 'HELLO!'</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-tools"></i> Advanced Patterns
+              <span class="category-subtitle"
+                >Binding, borrowing, decorators</span
+              >
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Method Binding</h4>
+                  <p>Control function context</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const user = {
+  name: 'John',
+  greet() { return `Hello, ${this.name}`; }
+};
+
+// Losing context
+const greet = user.greet;
+console.log(greet()); // Hello, undefined
+
+// Fix with bind
+const boundGreet = user.greet.bind(user);
+console.log(boundGreet()); // Hello, John
+
+// call and apply
+function introduce(greeting, punctuation) {
+  return `${greeting}, ${this.name}${punctuation}`;
+}
+console.log(introduce.call(user, 'Hi', '!')); // Hi, John!
+console.log(introduce.apply(user, ['Hello', '?'])); // Hello, John?</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Method Borrowing</h4>
+                  <p>Use methods from other objects</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const numbers = {
+  values: [1, 2, 3],
+  sum() {
+    return this.values.reduce((a,b) => a + b, 0);
+  }
+};
+
+const moreNumbers = {
+  values: [4, 5, 6]
+};
+
+// Borrow sum method
+console.log(numbers.sum.call(moreNumbers)); // 15
+
+// Borrow array methods
+const args = { 0: 'a', 1: 'b', length: 2 };
+const array = Array.prototype.slice.call(args);
+// Modern: Array.from(args)</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Function Decorators</h4>
+                  <p>Enhance function behavior</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Timing decorator
+function withTiming(fn) {
+  return function(...args) {
+    console.time(fn.name);
+    const result = fn.apply(this, args);
+    console.timeEnd(fn.name);
+    return result;
+  };
+}
+
+// Retry decorator
+function withRetry(fn, attempts = 3) {
+  return async function(...args) {
+    for(let i = 0; i < attempts; i++) {
+      try {
+        return await fn.apply(this, args);
+      } catch(e) {
+        if (i === attempts - 1) throw e;
+        await new Promise(r => setTimeout(r, 1000 * i));
+      }
+    }
+  };
+}
+
+// Usage
+const slowFn = withTiming(function slow() {
+  // ... slow operation
+});
+
+const fetchWithRetry = withRetry(fetch);</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-puzzle-piece"></i> Real-World Function Patterns
+              <span class="category-subtitle">Common use cases</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Event Handling</h4>
+                  <p>Browser event functions</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Event listener with cleanup
+function setupSearch(inputId, callback) {
+  const input = document.getElementById(inputId);
+  
+  const handleSearch = debounce((e) => {
+    callback(e.target.value);
+  }, 300);
+  
+  input.addEventListener('input', handleSearch);
+  
+  // Return cleanup function
+  return () => {
+    input.removeEventListener('input', handleSearch);
+  };
+}
+
+// Usage
+const cleanup = setupSearch('search', (term) => {
+  console.log('Searching for:', term);
+});
+
+// Later: cleanup();</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Async Data Fetching</h4>
+                  <p>Handle API calls</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Fetch with timeout and retry
+async function fetchWithFallback(url, options = {}) {
+  const { timeout = 5000, retries = 3 } = options;
+  
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeout);
+  
+  for(let i = 0; i < retries; i++) {
+    try {
+      const response = await fetch(url, {
+        ...options,
+        signal: controller.signal
+      });
+      
+      if (!response.ok) throw new Error('Network error');
+      
+      clearTimeout(timeoutId);
+      return await response.json();
+    } catch(err) {
+      if (i === retries - 1) throw err;
+      await new Promise(r => setTimeout(r, 1000 * i));
+    }
+  }
+}</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>State Management</h4>
+                  <p>Track and update state</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>function createStore(reducer, initialState = {}) {
+  let state = initialState;
+  const listeners = new Set();
+
+  return {
+    getState: () => state,
+    
+    dispatch: (action) => {
+      state = reducer(state, action);
+      listeners.forEach(listener => listener(state));
+    },
+    
+    subscribe: (listener) => {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    }
+  };
+}
+
+// Usage
+const store = createStore((state, action) => {
+  switch(action.type) {
+    case 'INCREMENT':
+      return { ...state, count: (state.count || 0) + 1 };
+    default:
+      return state;
+  }
+});</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="examples-section">
+            <h3 class="section-title">Practical Examples</h3>
+            <div class="example-card">
+              <h4>Memoization</h4>
+              <pre><code>function memoize(fn) {
+  const cache = new Map();
+  return function (...args) {
+    const key = JSON.stringify(args);
+    if (cache.has(key)) return cache.get(key);
+    const result = fn.apply(this, args);
+    cache.set(key, result);
+    return result;
+  };
+}
+const slowFib = n => (n < 2 ? n : slowFib(n-1) + slowFib(n-2));
+const fastFib = memoize(slowFib);
+console.log(fastFib(10));</code></pre>
+            </div>
+            <div class="example-card">
+              <h4>Debounce and Throttle</h4>
+              <pre><code>function debounce(fn, wait = 300) {
+  let t;
+  return (...args) => {
+    clearTimeout(t);
+    t = setTimeout(() => fn(...args), wait);
+  };
+}
+
+function throttle(fn, interval = 300) {
+  let last = 0;
+  return (...args) => {
+    const now = Date.now();
+    if (now - last >= interval) {
+      last = now;
+      fn(...args);
+    }
+  };
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div
+      class="sidebar-overlay"
+      id="sidebarOverlay"
+      onclick="toggleSidebar()"
+    ></div>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2024 Tech Dev Guru. Empowering developers worldwide.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="lecture12.js"></script>
+  </body>
+</html>

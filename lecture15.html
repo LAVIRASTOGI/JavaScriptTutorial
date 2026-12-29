@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Dev Guru - JavaScript Tutorial Lecture 15</title>
+    <link rel="stylesheet" href="lecture15.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <i class="fas fa-code"></i><span>Tech Dev Guru</span>
+        </div>
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>JavaScript Tutorial Series</h3>
+        <button class="close-sidebar" onclick="toggleSidebar()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h4>Getting Started</h4>
+          <a href="index.html" class="sidebar-link"
+            ><i class="fas fa-home"></i><span>Home</span></a
+          >
+        </div>
+        <div class="nav-section">
+          <h4>Core Concepts</h4>
+          <a href="lecture8.html" class="sidebar-link"
+            ><i class="fas fa-arrows-rotate"></i
+            ><span>Lecture 8: Loops in JavaScript</span>
+            <div class="lecture-meta">
+              <small>for, while, do...while, for...of, for...in</small>
+            </div></a
+          >
+          <a href="lecture9.html" class="sidebar-link"
+            ><i class="fas fa-list-ul"></i
+            ><span>Lecture 9: Arrays in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration patterns</small>
+            </div></a
+          >
+          <a href="lecture10.html" class="sidebar-link"
+            ><i class="fas fa-font"></i
+            ><span>Lecture 10: Strings in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration</small>
+            </div></a
+          >
+          <a href="lecture11.html" class="sidebar-link"
+            ><i class="fas fa-cube"></i
+            ><span>Lecture 11: Objects in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Structure, methods, traversal</small>
+            </div></a
+          >
+          <a href="lecture12.html" class="sidebar-link"
+            ><i class="fas fa-code"></i
+            ><span>Lecture 12: Functions in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Declarations, expressions, advanced</small>
+            </div></a
+          >
+          <a href="lecture13.html" class="sidebar-link"
+            ><i class="fas fa-function"></i
+            ><span>Lecture 13: Function Types & this</span>
+            <div class="lecture-meta">
+              <small>Normal vs Arrow, this binding</small>
+            </div></a
+          >
+          <a href="lecture14.html" class="sidebar-link"
+            ><i class="fas fa-bolt"></i><span>Lecture 14: Event Handling</span>
+            <div class="lecture-meta">
+              <small>Events, delegation, optimization</small>
+            </div></a
+          >
+          <a href="lecture15.html" class="sidebar-link active"
+            ><i class="fas fa-sitemap"></i
+            ><span>Lecture 15: DOM - Document Object Model</span>
+            <div class="lecture-meta">
+              <small>Select, traverse, modify, events, performance</small>
+            </div></a
+          >
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              <span class="highlight">Lecture 15</span>
+              DOM - Document Object Model
+            </h1>
+            <p class="hero-description">
+              Master the DOM: query and traverse nodes, create and update
+              elements, handle attributes, styles, events, and optimize
+              performance.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="content">
+        <div class="container">
+          <h2 class="section-title">What is the DOM?</h2>
+          <div class="concept-card">
+            <div class="concept-header">
+              <div class="concept-icon"><i class="fas fa-sitemap"></i></div>
+              <div class="concept-info">
+                <h3>Tree representation of your HTML</h3>
+                <p>
+                  Every tag becomes a node you can read and manipulate via JS.
+                </p>
+              </div>
+            </div>
+            <div class="concept-content">
+              <p>
+                The DOM is a language‑agnostic tree interface to your document.
+                JavaScript uses it to read and change structure, content, and
+                presentation during runtime.
+              </p>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-diagram-project"></i> DOM Tree & Node Types
+              <span class="category-subtitle"
+                >document, element, text, etc.</span
+              >
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Core Node Types</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Common node types
+Node.ELEMENT_NODE       // 1
+Node.TEXT_NODE          // 3
+Node.COMMENT_NODE       // 8
+Node.DOCUMENT_NODE      // 9
+
+// Quick checks
+const isElement = node.nodeType === Node.ELEMENT_NODE;
+const tag = element.tagName; // 'DIV', 'P'
+const text = textNode.nodeValue; // string
+</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>DOMContentLoaded vs load</h4>
+                  <p>When your code should run</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>document.addEventListener('DOMContentLoaded', () => {
+  // DOM is parsed, safe to query and modify elements
+});
+
+window.addEventListener('load', () => {
+  // All assets (images, CSS) loaded
+});
+</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-magnifying-glass"></i> Selecting Elements
+              <span class="category-subtitle">Modern query APIs</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>querySelector APIs</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Single/multiple by CSS selector
+const title = document.querySelector('#title');
+const items = document.querySelectorAll('.item');
+
+// Legacy APIs (still common)
+document.getElementById('id');
+document.getElementsByClassName('cls'); // live HTMLCollection
+document.getElementsByTagName('li');    // live HTMLCollection
+</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Traversing</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>const el = document.querySelector('.card');
+el.parentElement;      // up one element
+el.children;           // HTMLCollection (elements only)
+el.firstElementChild;  // first element child
+el.nextElementSibling; // next element sibling
+
+// Text-aware traversal
+el.firstChild;  // could be text
+el.childNodes;  // NodeList (includes text/comments)
+</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-pen-to-square"></i> Creating & Updating Elements
+              <span class="category-subtitle"
+                >Structure, content, attributes</span
+              >
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Create/Insert/Remove</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>const li = document.createElement('li');
+li.textContent = 'New Item';
+
+// Insert
+list.appendChild(li);
+list.prepend(li);
+list.insertBefore(li, list.firstElementChild);
+list.append('text', li); // multiple nodes/strings
+
+// Remove
+li.remove();
+list.replaceChildren(); // clear all
+</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Attributes, Classes, Data</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Attributes
+el.setAttribute('aria-label', 'Close');
+el.getAttribute('aria-label');
+el.removeAttribute('disabled');
+
+// Classes
+el.classList.add('active');
+el.classList.toggle('hidden');
+el.classList.contains('is-open');
+
+// Data attributes
+el.dataset.userId = '42';
+console.log(el.dataset.userId);
+</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-brush"></i> Styling & Layout
+              <span class="category-subtitle"
+                >Inline styles and computed values</span
+              >
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Styles</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>el.style.backgroundColor = '#fef3c7';
+el.style.setProperty('--accent', '#6366f1');
+
+// Computed styles (read-only)
+const cs = getComputedStyle(el);
+console.log(cs.display, cs.color);
+</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Reflow & Repaint</h4>
+                  <p>Batch reads and writes to avoid layout thrash</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>// Bad: interleaving reads/writes forces sync layout
+const h = el.offsetHeight; // read
+el.style.height = h + 10 + 'px'; // write
+const w = el.offsetWidth; // read again (flush)
+
+// Better: read all, then write all
+const rect = el.getBoundingClientRect();
+requestAnimationFrame(() => {
+  el.style.transform = `translateY(${Math.round(rect.height)}px)`;
+});
+</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-ruler-combined"></i> Dimensions & Position
+              <span class="category-subtitle"
+                >height/width, scroll, geometry</span
+              >
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Element Sizes</h4>
+                  <p>client vs offset vs scroll</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const box = document.querySelector('.box');
+// Content box (padding included, border excluded)
+box.clientWidth;   // inner width
+box.clientHeight;  // inner height
+
+// Border box (padding + border)
+box.offsetWidth;   // outer width
+box.offsetHeight;  // outer height
+
+// Scrollable content size (can exceed client size)
+box.scrollWidth;   // total scrollable width
+box.scrollHeight;  // total scrollable height
+
+// Current scroll position inside the element
+box.scrollTop;     // vertical scroll offset
+box.scrollLeft;    // horizontal scroll offset
+
+// Viewport sizes
+window.innerWidth;  // viewport width
+window.innerHeight; // viewport height
+document.documentElement.clientWidth;  // layout viewport
+document.documentElement.clientHeight; // layout viewport</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Position & Geometry</h4>
+                  <p>Viewport rects and hit-testing</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const el = document.querySelector('.card');
+// Viewport-relative box
+const rect = el.getBoundingClientRect();
+rect.top; rect.left; rect.width; rect.height;
+
+// Page scroll offsets
+window.pageXOffset; // horizontal scroll
+window.pageYOffset; // vertical scroll
+
+// Find element at viewport point
+const hit = document.elementFromPoint(100, 200);
+
+// Scroll element into view
+el.scrollIntoView({ behavior: 'smooth', block: 'center' });</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="conditional-category">
+            <h3 class="category-title">
+              <i class="fas fa-bullseye"></i> Events & Delegation
+              <span class="category-subtitle">Efficient event handling</span>
+            </h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Delegation Pattern</h4>
+                </div>
+                <div class="code-example">
+                  <pre><code>list.addEventListener('click', (e) => {
+  const item = e.target.closest('li');
+  if (!item || !list.contains(item)) return;
+  item.classList.toggle('active');
+});
+
+// Stop propagation/prevent default when needed
+button.addEventListener('click', (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+});
+</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Observer APIs</h4>
+                  <p>React to DOM changes and viewport intersections</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>// MutationObserver
+const mo = new MutationObserver((mutations) => {
+  for (const m of mutations) {
+    console.log(m.type, m.addedNodes.length, m.removedNodes.length);
+  }
+});
+mo.observe(container, { childList: true, subtree: true });
+
+// IntersectionObserver
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+});
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="examples-section">
+            <h3 class="section-title">Hands-on Playground</h3>
+            <div class="example-card">
+              <h4>Interactive List Builder</h4>
+              <div style="display: flex; gap: 10px; margin-bottom: 10px">
+                <input id="play-input" placeholder="Item text" />
+                <button id="play-add" class="btn">Add</button>
+                <button id="play-clear" class="btn">Clear</button>
+              </div>
+              <ul id="play-list" class="demo-list"></ul>
+              <pre><code>// Try it: type and click Add. Click any item to toggle active.
+// Clear removes all children using replaceChildren().</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Template & Fragment</h4>
+              <template id="card-template">
+                <li class="card"><span class="title"></span></li>
+              </template>
+              <button id="tpl-generate" class="btn">
+                Generate 100 items fast
+              </button>
+              <ul id="tpl-list" class="demo-list" style="margin-top: 10px"></ul>
+              <pre><code>// DocumentFragment batches DOM insertions for performance.</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Dimensions Demo</h4>
+              <div class="measure-area">
+                <div id="dim-box" class="measure-box">
+                  <div class="measure-content">
+                    Resize the window and click Measure. This box has padding,
+                    border and scrollable content to demonstrate client/offset/
+                    scroll metrics.
+                  </div>
+                </div>
+                <div class="measure-controls">
+                  <button id="dim-measure" class="btn">Measure</button>
+                  <button id="dim-scroll" class="btn">Scroll Box</button>
+                </div>
+                <pre
+                  id="dim-output"
+                  class="measure-output"
+                  aria-live="polite"
+                ></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div
+      class="sidebar-overlay"
+      id="sidebarOverlay"
+      onclick="toggleSidebar()"
+    ></div>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2024 Tech Dev Guru. Empowering developers worldwide.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="lecture15.js"></script>
+  </body>
+</html>
