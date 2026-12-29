@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Dev Guru - JavaScript Tutorial Lecture 23</title>
+    <link rel="stylesheet" href="lectures-new.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <i class="fas fa-code"></i><span>Tech Dev Guru</span>
+        </div>
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>JavaScript Tutorial Series</h3>
+        <button class="close-sidebar" onclick="toggleSidebar()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h4>Getting Started</h4>
+          <a href="index.html" class="sidebar-link">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+          </a>
+        </div>
+        <div class="nav-section">
+          <h4>Core Concepts</h4>
+          <a href="lecture1.html" class="sidebar-link">
+            <i class="fas fa-play"></i>
+            <span>Lecture 1: JavaScript Introduction</span>
+            <div class="lecture-meta">
+              <small>What is JavaScript, Features, History</small>
+            </div>
+          </a>
+          <a href="lecture2.html" class="sidebar-link">
+            <i class="fas fa-play-circle"></i>
+            <span>Lecture 2: JavaScript Execution</span>
+            <div class="lecture-meta">
+              <small>Browser, HTML, Node.js</small>
+            </div>
+          </a>
+          <a href="lecture3.html" class="sidebar-link">
+            <i class="fas fa-server"></i>
+            <span>Lecture 3: Architecture & Rendering</span>
+            <div class="lecture-meta">
+              <small>Client-Server, Render Process</small>
+            </div>
+          </a>
+          <a href="lecture4.html" class="sidebar-link">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Lecture 4: Async Programming</span>
+            <div class="lecture-meta">
+              <small>Promises, Async/Await, Event Loop</small>
+            </div>
+          </a>
+          <a href="lecture5.html" class="sidebar-link">
+            <i class="fas fa-box"></i>
+            <span>Lecture 5: JavaScript Variables</span>
+            <div class="lecture-meta">
+              <small>Variables, Data Types, Dynamic Typing</small>
+            </div>
+          </a>
+          <a href="lecture6.html" class="sidebar-link">
+            <i class="fas fa-box"></i>
+            <span>Lecture 6: JavaScript Operators</span>
+            <div class="lecture-meta">
+              <small>Operators, Arithmetic, Comparison</small>
+            </div>
+          </a>
+          <a href="lecture7.html" class="sidebar-link">
+            <i class="fas fa-code-branch"></i>
+            <span>Lecture 7: Conditional Statements</span>
+            <div class="lecture-meta">
+              <small>if, else, switch, ternary, truthy/falsy</small>
+            </div>
+          </a>
+          <a href="lecture8.html" class="sidebar-link">
+            <i class="fas fa-arrows-rotate"></i>
+            <span>Lecture 8: Loops in JavaScript</span>
+            <div class="lecture-meta">
+              <small>for, while, do...while, for...of, for...in</small>
+            </div>
+          </a>
+          <a href="lecture9.html" class="sidebar-link">
+            <i class="fas fa-list-ul"></i>
+            <span>Lecture 9: Arrays in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, spread, rest, destructuring</small>
+            </div>
+          </a>
+          <a href="lecture10.html" class="sidebar-link">
+            <i class="fas fa-font"></i>
+            <span>Lecture 10: Strings in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration</small>
+            </div>
+          </a>
+          <a href="lecture11.html" class="sidebar-link">
+            <i class="fas fa-cube"></i>
+            <span>Lecture 11: Objects in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Structure, methods, traversal</small>
+            </div>
+          </a>
+          <a href="lecture12.html" class="sidebar-link">
+            <i class="fas fa-code"></i>
+            <span>Lecture 12: Functions in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Declarations, expressions, advanced</small>
+            </div>
+          </a>
+          <a href="lecture13.html" class="sidebar-link">
+            <i class="fas fa-function"></i>
+            <span>Lecture 13: Function Types & this</span>
+            <div class="lecture-meta">
+              <small>Normal vs Arrow, this binding</small>
+            </div>
+          </a>
+          <a href="lecture14.html" class="sidebar-link">
+            <i class="fas fa-bolt"></i>
+            <span>Lecture 14: Event Handling</span>
+            <div class="lecture-meta">
+              <small>Events, delegation, optimization</small>
+            </div>
+          </a>
+          <a href="lecture15.html" class="sidebar-link">
+            <i class="fas fa-sitemap"></i>
+            <span>Lecture 15: DOM - Document Object Model</span>
+            <div class="lecture-meta">
+              <small>Select, traverse, modify, events, performance</small>
+            </div>
+          </a>
+          <a href="lecture16.html" class="sidebar-link">
+            <i class="fas fa-cogs"></i>
+            <span>Lecture 16: JavaScript Engine & Execution Context</span>
+            <div class="lecture-meta">
+              <small>Execution context, call stack, event loop</small>
+            </div>
+          </a>
+          <a href="lecture17.html" class="sidebar-link">
+            <i class="fas fa-hourglass-half"></i>
+            <span>Lecture 17: Asynchronous JavaScript</span>
+            <div class="lecture-meta">
+              <small>Callbacks, promises, async/await</small>
+            </div>
+          </a>
+          <a href="lecture18.html" class="sidebar-link">
+            <i class="fas fa-cubes"></i>
+            <span>Lecture 18: ES6 Modules</span>
+            <div class="lecture-meta">
+              <small>import, export, named and default</small>
+            </div>
+          </a>
+          <a href="lecture19.html" class="sidebar-link">
+            <i class="fas fa-triangle-exclamation"></i>
+            <span>Lecture 19: Error Handling</span>
+            <div class="lecture-meta">
+              <small>try, catch, finally, throw</small>
+            </div>
+          </a>
+          <a href="lecture20.html" class="sidebar-link">
+            <i class="fas fa-file-code"></i>
+            <span>Lecture 20: JSON in JavaScript</span>
+            <div class="lecture-meta">
+              <small>JSON.parse and JSON.stringify</small>
+            </div>
+          </a>
+          <a href="lecture21.html" class="sidebar-link">
+            <i class="fas fa-database"></i>
+            <span>Lecture 21: Browser Storage</span>
+            <div class="lecture-meta">
+              <small>localStorage and sessionStorage</small>
+            </div>
+          </a>
+          <a href="lecture22.html" class="sidebar-link">
+            <i class="fas fa-layer-group"></i>
+            <span>Lecture 22: Map and Set</span>
+            <div class="lecture-meta">
+              <small>unique values and key-value collections</small>
+            </div>
+          </a>
+          <a href="lecture23.html" class="sidebar-link active" aria-current="page">
+            <i class="fas fa-sitemap"></i>
+            <span>Lecture 23: Classes and Inheritance</span>
+            <div class="lecture-meta">
+              <small>prototypes, constructors, class, extends, super</small>
+            </div>
+          </a>
+          <a href="lecture24.html" class="sidebar-link">
+            <i class="fas fa-calendar-days"></i>
+            <span>Lecture 24: Dates in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Date, timestamps, formatting</small>
+            </div>
+          </a>
+          <a href="lecture25.html" class="sidebar-link">
+            <i class="fas fa-rectangle-list"></i>
+            <span>Lecture 25: Forms and Validation</span>
+            <div class="lecture-meta">
+              <small>inputs, submit events, FormData</small>
+            </div>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              <span class="highlight">Lecture 23</span>
+              Classes and Inheritance
+            </h1>
+            <p class="hero-description">Learn prototypes first, then constructor functions, then ES6 classes and inheritance. Classes sit on top of the same prototype chain.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="content">
+        <div class="container">
+
+          <h2 class="section-title">Classes and Inheritance</h2>
+          <nav class="lesson-topics" aria-label="Lecture topics">
+            <a href="#proto-basics">Prototypes</a>
+            <a href="#ctor-functions">Constructor functions</a>
+            <a href="#ctor-inherit">Constructor inheritance</a>
+            <a href="#class-basics">ES6 classes</a>
+            <a href="#class-extends">extends and super</a>
+            <a href="#class-extra">Static, getters, private</a>
+            <a href="#class-demo">Live demo</a>
+            <a href="#class-practice">Practice</a>
+          </nav>
+
+          <section class="conditional-category lesson-anchor" id="proto-basics">
+            <h3 class="category-title">Prototypes: The Real Inheritance Model</h3>
+            <div class="concept-card">
+              <div class="concept-header">
+                <div class="concept-icon"><i class="fas fa-link"></i></div>
+                <div class="concept-info">
+                  <h3>Every object can point to another object</h3>
+                  <p>JavaScript objects inherit through a hidden link called <code>[[Prototype]]</code>. When you read <code>lavi.greet</code>, the engine looks on <code>lavi</code> first. If the name is missing, it follows <code>[[Prototype]]</code>, then that object's prototype, until it finds the name or reaches <code>null</code>. The first match wins. Classes and constructor functions both create this chain.</p>
+                </div>
+              </div>
+              <div class="code-example">
+                <pre><code>const personMethods = {
+  greet() {
+    return `Hi, ${this.name}`;
+  },
+};
+
+const lavi = Object.create(personMethods);
+lavi.name = "Lavi";
+
+console.log(lavi.greet()); // Hi, Lavi
+console.log(Object.getPrototypeOf(lavi) === personMethods); // true
+console.log(Object.hasOwn(lavi, "name")); // true
+console.log(Object.hasOwn(lavi, "greet")); // false
+console.log("greet" in lavi); // true</code></pre>
+              </div>
+            </div>
+
+            <figure class="proto-diagram">
+              <figcaption>Lookup for <code>lavi.greet</code></figcaption>
+              <ol class="proto-chain">
+                <li>
+                  <strong><code>lavi</code></strong>
+                  <span>Own property <code>name</code>. <code>greet</code> is not here, so lookup continues.</span>
+                </li>
+                <li class="proto-chain-match">
+                  <strong><code>personMethods</code></strong>
+                  <span>Found <code>greet()</code>. Lookup stops. <code>this</code> is still <code>lavi</code>.</span>
+                </li>
+                <li>
+                  <strong><code>Object.prototype</code></strong>
+                  <span>Shared methods such as <code>toString()</code> live here.</span>
+                </li>
+                <li>
+                  <strong><code>null</code></strong>
+                  <span>End of the chain. A missing name reads as <code>undefined</code>.</span>
+                </li>
+              </ol>
+            </figure>
+
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4><code>prototype</code> is not <code>[[Prototype]]</code></h4>
+                  <p>These two names look similar and mean different things. A function's <code>prototype</code> property is the object that <code>new</code> will use as the instance's <code>[[Prototype]]</code>. Read an object's hidden link with <code>Object.getPrototypeOf()</code>.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>function User(name) {
+  this.name = name;
+}
+
+const lavi = new User("Lavi");
+
+console.log(User.prototype); // { constructor: User }
+console.log(Object.getPrototypeOf(lavi) === User.prototype); // true
+console.log(lavi.prototype); // undefined, instances are not functions</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Own properties shadow inherited ones</h4>
+                  <p>Writing <code>lavi.greet = ...</code> creates an own property. Lookup then stops on the instance. Deleting that own property lets lookup reach the prototype again.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const personMethods = {
+  greet() {
+    return `Hi, ${this.name}`;
+  },
+};
+const lavi = Object.create(personMethods);
+lavi.name = "Lavi";
+
+lavi.greet = function () {
+  return "Own greet";
+};
+console.log(lavi.greet()); // Own greet
+
+delete lavi.greet;
+console.log(lavi.greet()); // Hi, Lavi</code></pre>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="conditional-category lesson-anchor" id="ctor-functions">
+            <h3 class="category-title">Constructor Functions, Before ES6</h3>
+            <div class="concept-card">
+              <div class="concept-header">
+                <div class="concept-icon"><i class="fas fa-industry"></i></div>
+                <div class="concept-info">
+                  <h3>A normal function called with <code>new</code></h3>
+                  <p>Before <code>class</code>, JavaScript used constructor functions. By convention the name starts with a capital letter. Calling the function with <code>new</code> creates an instance. Instance data goes on <code>this</code>. Shared methods go on <code>Constructor.prototype</code>, so every instance reuses one function instead of creating a new function per object.</p>
+                </div>
+              </div>
+              <div class="code-example">
+                <pre><code>function User(name) {
+  this.name = name;
+}
+
+User.prototype.greet = function () {
+  return `Hi, ${this.name}`;
+};
+
+const lavi = new User("Lavi");
+const asha = new User("Asha");
+
+console.log(lavi.greet()); // Hi, Lavi
+console.log(asha.greet()); // Hi, Asha
+console.log(lavi.greet === asha.greet); // true
+console.log(lavi instanceof User); // true</code></pre>
+              </div>
+            </div>
+
+            <figure class="proto-diagram">
+              <figcaption>What <code>new User("Lavi")</code> connects</figcaption>
+              <div class="proto-grid">
+                <div class="proto-box">
+                  <strong><code>User</code> function</strong>
+                  <span><code>User.prototype</code> points to the shared methods object.</span>
+                </div>
+                <div class="proto-box">
+                  <strong><code>User.prototype</code></strong>
+                  <span>Holds <code>greet()</code>. <code>constructor</code> points back to <code>User</code>.</span>
+                </div>
+                <div class="proto-box">
+                  <strong><code>lavi</code> instance</strong>
+                  <span>Own property <code>name: "Lavi"</code>. <code>[[Prototype]]</code> is <code>User.prototype</code>.</span>
+                </div>
+              </div>
+              <p class="proto-note"><code>lavi</code> → <code>User.prototype</code> → <code>Object.prototype</code> → <code>null</code></p>
+            </figure>
+
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>The four steps of <code>new</code></h4>
+                  <p><code>new</code> is the part that turns a constructor function into an object factory. If the constructor returns a different object, that object is used. A returned primitive is ignored.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>// new User("Lavi") does this:
+// 1. Create a new empty object
+// 2. Set its [[Prototype]] to User.prototype
+// 3. Call User with this bound to that object
+// 4. Return the object, unless User returns another object
+
+function User(name) {
+  this.name = name;
+}
+
+const lavi = new User("Lavi");
+console.log(lavi.name); // Lavi</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Why methods belong on the prototype</h4>
+                  <p>A method written inside the constructor is copied onto every instance. A method written on <code>User.prototype</code> is stored once and shared.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>function SlowUser(name) {
+  this.name = name;
+  this.greet = function () {
+    return `Hi, ${this.name}`;
+  };
+}
+
+const a = new SlowUser("Lavi");
+const b = new SlowUser("Asha");
+console.log(a.greet === b.greet); // false, two functions</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Forgetting <code>new</code></h4>
+                  <p>A constructor function called without <code>new</code> runs as a normal function. In sloppy mode, <code>this</code> becomes the global object. In strict mode, <code>this</code> is <code>undefined</code> and the assignment throws. ES6 classes refuse to run without <code>new</code>.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>function User(name) {
+  this.name = name;
+}
+
+const broken = User("Lavi");
+console.log(broken); // undefined</code></pre>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="conditional-category lesson-anchor" id="ctor-inherit">
+            <h3 class="category-title">Inheritance with Constructor Functions</h3>
+            <div class="concept-card">
+              <div class="concept-header">
+                <div class="concept-icon"><i class="fas fa-code-branch"></i></div>
+                <div class="concept-info">
+                  <h3>Call the parent, then link the prototypes</h3>
+                  <p>Constructor inheritance needs two links. The child constructor calls the parent with <code>Parent.call(this, ...)</code> so instance fields are created. Then <code>Child.prototype</code> is replaced with an object whose prototype is <code>Parent.prototype</code>, so methods are shared down the chain.</p>
+                </div>
+              </div>
+              <div class="code-example">
+                <pre><code>function User(name) {
+  this.name = name;
+}
+User.prototype.greet = function () {
+  return `Hi, ${this.name}`;
+};
+
+function Admin(name, role) {
+  User.call(this, name);
+  this.role = role;
+}
+
+Admin.prototype = Object.create(User.prototype);
+Admin.prototype.constructor = Admin;
+Admin.prototype.greet = function () {
+  return `${User.prototype.greet.call(this)} (${this.role})`;
+};
+
+const lavi = new Admin("Lavi", "editor");
+console.log(lavi.greet()); // Hi, Lavi (editor)
+console.log(lavi instanceof Admin); // true
+console.log(lavi instanceof User); // true</code></pre>
+              </div>
+            </div>
+
+            <figure class="proto-diagram">
+              <figcaption>Prototype chain for <code>new Admin("Lavi", "editor")</code></figcaption>
+              <ol class="proto-chain">
+                <li>
+                  <strong><code>lavi</code></strong>
+                  <span>Own properties: <code>name</code>, <code>role</code>.</span>
+                </li>
+                <li class="proto-chain-match">
+                  <strong><code>Admin.prototype</code></strong>
+                  <span>Own method: overridden <code>greet()</code>.</span>
+                </li>
+                <li>
+                  <strong><code>User.prototype</code></strong>
+                  <span>Original <code>greet()</code> lives here. The override calls it with <code>User.prototype.greet.call(this)</code>.</span>
+                </li>
+                <li>
+                  <strong><code>Object.prototype</code></strong>
+                  <span><code>toString()</code>, <code>hasOwnProperty()</code>, and the rest of the built-in object methods.</span>
+                </li>
+                <li>
+                  <strong><code>null</code></strong>
+                  <span>End of the chain.</span>
+                </li>
+              </ol>
+            </figure>
+
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Why <code>Object.create(User.prototype)</code></h4>
+                  <p><code>Admin.prototype = User.prototype</code> would make both constructors share one object, so adding an Admin method would also change User. <code>new User()</code> would run the parent constructor and put instance fields on the prototype. <code>Object.create(User.prototype)</code> makes a fresh object that only inherits from <code>User.prototype</code>.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>Admin.prototype = Object.create(User.prototype);
+Admin.prototype.constructor = Admin;
+
+console.log(Admin.prototype.constructor === Admin); // true
+console.log(Object.getPrototypeOf(Admin.prototype) === User.prototype); // true</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Why restore <code>constructor</code></h4>
+                  <p>Replacing <code>Admin.prototype</code> drops the original <code>constructor</code> property. Setting <code>Admin.prototype.constructor = Admin</code> keeps <code>lavi.constructor</code> pointing at <code>Admin</code>.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const lavi = new Admin("Lavi", "editor");
+console.log(lavi.constructor === Admin); // true</code></pre>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="conditional-category lesson-anchor" id="class-basics">
+            <h3 class="category-title">ES6 Classes: Clearer Syntax, Same Prototypes</h3>
+            <div class="concept-card">
+              <div class="concept-header">
+                <div class="concept-icon"><i class="fas fa-sitemap"></i></div>
+                <div class="concept-info">
+                  <h3>A class is a constructor plus a prototype</h3>
+                  <p><code>class</code> does not add a second inheritance system. <code>constructor</code> is the function that <code>new</code> calls. Methods written in the class body are placed on <code>User.prototype</code>. Instance fields become own properties. The class body always runs in strict mode, and a class cannot be called without <code>new</code>.</p>
+                </div>
+              </div>
+              <div class="code-example">
+                <pre><code>class User {
+  constructor(name) {
+    this.name = name;
+  }
+
+  greet() {
+    return `Hi, ${this.name}`;
+  }
+}
+
+const lavi = new User("Lavi");
+console.log(lavi.greet()); // Hi, Lavi
+console.log(Object.getPrototypeOf(lavi) === User.prototype); // true
+console.log(lavi.greet === User.prototype.greet); // true
+console.log(typeof User); // function</code></pre>
+              </div>
+            </div>
+
+            <figure class="proto-diagram">
+              <figcaption>The constructor function and the class create the same links</figcaption>
+              <div class="proto-grid">
+                <div class="proto-box">
+                  <strong>Constructor function</strong>
+                  <span><code>function User(name) { this.name = name; }</code></span>
+                  <span><code>User.prototype.greet = function () { ... }</code></span>
+                </div>
+                <div class="proto-box">
+                  <strong>ES6 class</strong>
+                  <span><code>class User { constructor(name) { ... } greet() { ... } }</code></span>
+                </div>
+                <div class="proto-box">
+                  <strong>Shared result</strong>
+                  <span><code>new User("Lavi")</code> creates <code>lavi</code>.</span>
+                  <span><code>lavi.[[Prototype]] === User.prototype</code></span>
+                </div>
+              </div>
+            </figure>
+
+            <table class="lesson-table">
+              <thead>
+                <tr>
+                  <th>Topic</th>
+                  <th>Constructor function</th>
+                  <th>ES6 class</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Create an instance</td>
+                  <td><code>new User("Lavi")</code></td>
+                  <td><code>new User("Lavi")</code></td>
+                </tr>
+                <tr>
+                  <td>Shared methods</td>
+                  <td><code>User.prototype.greet = ...</code></td>
+                  <td><code>greet() { ... }</code> in the class body</td>
+                </tr>
+                <tr>
+                  <td>Call without <code>new</code></td>
+                  <td>Runs as a normal function</td>
+                  <td>Throws a <code>TypeError</code></td>
+                </tr>
+                <tr>
+                  <td>Strict mode</td>
+                  <td>Depends on the surrounding code</td>
+                  <td>Always strict</td>
+                </tr>
+                <tr>
+                  <td>Hoisting</td>
+                  <td>Function declarations are hoisted</td>
+                  <td>Not usable before the class line</td>
+                </tr>
+                <tr>
+                  <td>Inheritance</td>
+                  <td><code>Parent.call(this)</code> and <code>Object.create</code></td>
+                  <td><code>extends</code> and <code>super</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="conditional-category lesson-anchor" id="class-extends">
+            <h3 class="category-title">Class Inheritance with <code>extends</code> and <code>super</code></h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4><code>extends</code> wires both prototype chains</h4>
+                  <p><code>class Admin extends User</code> sets <code>Admin.prototype</code> to inherit from <code>User.prototype</code>. It also sets the <code>Admin</code> function itself to inherit from <code>User</code>, so static methods are inherited too. Constructor inheritance did the instance chain by hand and usually skipped the static chain.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>class User {
+  constructor(name) {
+    this.name = name;
+  }
+  greet() {
+    return `Hi, ${this.name}`;
+  }
+  static kind() {
+    return "user";
+  }
+}
+
+class Admin extends User {
+  constructor(name, role) {
+    super(name);
+    this.role = role;
+  }
+
+  greet() {
+    return `${super.greet()} (${this.role})`;
+  }
+}
+
+const lavi = new Admin("Lavi", "editor");
+console.log(lavi.greet()); // Hi, Lavi (editor)
+console.log(Admin.kind()); // user
+console.log(Object.getPrototypeOf(Admin.prototype) === User.prototype); // true
+console.log(Object.getPrototypeOf(Admin) === User); // true</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4><code>super()</code> and <code>super.method()</code></h4>
+                  <p>In a child constructor, <code>super()</code> runs the parent constructor and creates <code>this</code>. Use <code>this</code> only after that call. <code>super.greet()</code> calls the parent method and still binds <code>this</code> to the current instance.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>class Admin extends User {
+  constructor(name, role) {
+    super(name); // same job as User.call(this, name)
+    this.role = role;
+  }
+}</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <figure class="proto-diagram">
+              <figcaption>Two chains after <code>class Admin extends User</code></figcaption>
+              <div class="proto-grid">
+                <div class="proto-box">
+                  <strong>Instance chain</strong>
+                  <span><code>lavi</code></span>
+                  <span>→ <code>Admin.prototype</code></span>
+                  <span>→ <code>User.prototype</code></span>
+                  <span>→ <code>Object.prototype</code></span>
+                  <span>→ <code>null</code></span>
+                </div>
+                <div class="proto-box">
+                  <strong>Static chain</strong>
+                  <span><code>Admin</code></span>
+                  <span>→ <code>User</code></span>
+                  <span>→ <code>Function.prototype</code></span>
+                  <span>→ <code>Object.prototype</code></span>
+                  <span>→ <code>null</code></span>
+                </div>
+              </div>
+              <p class="proto-note"><code>lavi.greet()</code> walks the instance chain. <code>Admin.kind()</code> walks the static chain.</p>
+            </figure>
+          </section>
+
+          <section class="conditional-category lesson-anchor" id="class-extra">
+            <h3 class="category-title">Static Methods, Getters, Setters, and Private Fields</h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Static methods and static fields</h4>
+                  <p>A static member belongs to the class function, not to instances. Call it as <code>BankAccount.fromJSON(data)</code>. Instances do not inherit static methods through <code>BankAccount.prototype</code>.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>class BankAccount {
+  static bankName = "Tech Bank";
+
+  static fromJSON(data) {
+    return new BankAccount(data.owner, data.balance);
+  }
+
+  constructor(owner, balance = 0) {
+    this.owner = owner;
+    this.balance = balance;
+  }
+}
+
+const account = BankAccount.fromJSON({ owner: "Lavi", balance: 1000 });
+console.log(BankAccount.bankName); // Tech Bank
+console.log(account.bankName); // undefined</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Getters and setters</h4>
+                  <p>A getter runs when the property is read. A setter runs when it is assigned. Both live on the prototype, like methods.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>class User {
+  constructor(first, last) {
+    this.first = first;
+    this.last = last;
+  }
+
+  get fullName() {
+    return `${this.first} ${this.last}`;
+  }
+
+  set fullName(value) {
+    [this.first, this.last] = value.split(" ");
+  }
+}
+
+const lavi = new User("Lavi", "Dev");
+console.log(lavi.fullName); // Lavi Dev
+lavi.fullName = "Asha Rao";
+console.log(lavi.first); // Asha</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Private fields</h4>
+                  <p>A name that starts with <code>#</code> is private. It is stored on the instance, not on the prototype, and code outside the class cannot read it. Use a getter or method when other code needs the value.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>class BankAccount {
+  #balance = 0;
+
+  constructor(owner, balance = 0) {
+    this.owner = owner;
+    this.#balance = balance;
+  }
+
+  deposit(amount) {
+    this.#balance += amount;
+  }
+
+  get balance() {
+    return this.#balance;
+  }
+}
+
+const account = new BankAccount("Lavi", 1000);
+account.deposit(250);
+console.log(account.balance); // 1250
+// account.#balance; // SyntaxError: private field</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4><code>instanceof</code> walks the prototype chain</h4>
+                  <p><code>lavi instanceof Admin</code> is true when <code>Admin.prototype</code> appears anywhere on <code>lavi</code>'s prototype chain. That is why an Admin is also an instance of User.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>class User {}
+class Admin extends User {}
+
+const lavi = new Admin();
+console.log(lavi instanceof Admin); // true
+console.log(lavi instanceof User); // true
+console.log(lavi instanceof Object); // true</code></pre>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="conditional-category lesson-anchor" id="class-demo">
+            <h3 class="category-title">Live Class Demo</h3>
+            <p class="concept-content"><code>SavingsAccount</code> extends <code>BankAccount</code>. The balance stays private. The buttons call instance methods, and the prototype button prints the chain that <code>extends</code> created.</p>
+            <div class="demo-panel">
+              <div class="demo-actions">
+                <button type="button" class="demo-button" id="class-deposit">Deposit 250</button>
+                <button type="button" class="demo-button secondary" id="class-interest">Add interest</button>
+                <button type="button" class="demo-button secondary" id="class-proto">Show prototype chain</button>
+              </div>
+              <pre class="demo-output" id="class-demo-output"></pre>
+            </div>
+          </section>
+
+          <section class="conditional-category lesson-anchor" id="class-practice">
+            <h3 class="category-title">Practice</h3>
+            <div class="conditional-cards">
+              <article class="conditional-card">
+                <h4>1. What does <code>new User("Lavi")</code> set as the instance prototype?</h4>
+                <details class="lesson-answer">
+                  <summary>Show answer</summary>
+                  <p><code>User.prototype</code>. The instance's <code>[[Prototype]]</code> points there, which is why <code>lavi.greet</code> can find a method that is not an own property.</p>
+                </details>
+              </article>
+              <article class="conditional-card">
+                <h4>2. Why call <code>User.call(this, name)</code> in a child constructor function?</h4>
+                <details class="lesson-answer">
+                  <summary>Show answer</summary>
+                  <p>The parent constructor creates the parent's instance fields on the same object. Without that call, <code>Admin</code> instances would miss <code>name</code>.</p>
+                </details>
+              </article>
+              <article class="conditional-card">
+                <h4>3. Why must a child class constructor call <code>super()</code>?</h4>
+                <details class="lesson-answer">
+                  <summary>Show answer</summary>
+                  <p>The parent constructor creates the instance state. The child cannot use <code>this</code> until <code>super()</code> has run. <code>super()</code> is the class form of <code>User.call(this, ...)</code>.</p>
+                </details>
+              </article>
+              <article class="conditional-card">
+                <h4>4. Where do class methods live?</h4>
+                <details class="lesson-answer">
+                  <summary>Show answer</summary>
+                  <p>On the prototype. Instances share one <code>greet</code> function instead of creating a new function per object. Private fields stay on the instance.</p>
+                </details>
+              </article>
+            </div>
+          </section>
+
+        </div>
+      </section>
+    </main>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2024 Tech Dev Guru. Empowering developers worldwide.</p>
+      </div>
+    </footer>
+
+    <script src="lectures-new.js"></script>
+    <script src="lecture23.js"></script>
+  </body>
+</html>

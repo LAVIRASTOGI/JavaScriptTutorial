@@ -106,7 +106,7 @@
             <i class="fas fa-list-ul"></i>
             <span>Lecture 9: Arrays in JavaScript</span>
             <div class="lecture-meta">
-              <small>Basics, methods, iteration patterns</small>
+              <small>Basics, methods, spread, rest, destructuring</small>
             </div>
           </a>
           <a href="lecture10.html" class="sidebar-link">
@@ -165,6 +165,62 @@
             <small>Callbacks, promises, async/await</small>
           </div>
         </a>
+          <a href="lecture18.html" class="sidebar-link">
+            <i class="fas fa-cubes"></i>
+            <span>Lecture 18: ES6 Modules</span>
+            <div class="lecture-meta">
+              <small>import, export, named and default</small>
+            </div>
+          </a>
+          <a href="lecture19.html" class="sidebar-link">
+            <i class="fas fa-triangle-exclamation"></i>
+            <span>Lecture 19: Error Handling</span>
+            <div class="lecture-meta">
+              <small>try, catch, finally, throw</small>
+            </div>
+          </a>
+          <a href="lecture20.html" class="sidebar-link">
+            <i class="fas fa-file-code"></i>
+            <span>Lecture 20: JSON in JavaScript</span>
+            <div class="lecture-meta">
+              <small>JSON.parse and JSON.stringify</small>
+            </div>
+          </a>
+          <a href="lecture21.html" class="sidebar-link">
+            <i class="fas fa-database"></i>
+            <span>Lecture 21: Browser Storage</span>
+            <div class="lecture-meta">
+              <small>localStorage and sessionStorage</small>
+            </div>
+          </a>
+          <a href="lecture22.html" class="sidebar-link">
+            <i class="fas fa-layer-group"></i>
+            <span>Lecture 22: Map and Set</span>
+            <div class="lecture-meta">
+              <small>unique values and key-value collections</small>
+            </div>
+          </a>
+          <a href="lecture23.html" class="sidebar-link">
+            <i class="fas fa-sitemap"></i>
+            <span>Lecture 23: Classes and Inheritance</span>
+            <div class="lecture-meta">
+              <small>class, extends, super, private fields</small>
+            </div>
+          </a>
+          <a href="lecture24.html" class="sidebar-link">
+            <i class="fas fa-calendar-days"></i>
+            <span>Lecture 24: Dates in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Date, timestamps, formatting</small>
+            </div>
+          </a>
+          <a href="lecture25.html" class="sidebar-link">
+            <i class="fas fa-rectangle-list"></i>
+            <span>Lecture 25: Forms and Validation</span>
+            <div class="lecture-meta">
+              <small>inputs, submit events, FormData</small>
+            </div>
+          </a>
         </div>
       </nav>
     </aside>
@@ -188,6 +244,7 @@
         <div class="container">
           <h2 class="section-title">Object Basics</h2>
           <nav class="object-topics" aria-label="Object lesson topics">
+            <a href="#object-unpack">Destructuring, spread, rest</a>
             <a href="#object-prototypes">Prototypes and methods</a>
             <a href="#object-assign"><code>Object.assign()</code></a>
             <a href="#object-descriptors"><code>Object.defineProperty()</code></a>
@@ -281,6 +338,49 @@ console.log(copy.name, copy[tag]); // Lavi student
 console.log(copy.role, copy.id); // undefined undefined</code></pre>
                 </div>
               </div>
+              <div class="conditional-card object object-topic-target" id="object-unpack">
+                <div class="conditional-header">
+                  <h4>Object Destructuring</h4>
+                  <p>
+                    Object destructuring copies properties into variables by
+                    name. The variable name matches the property name unless
+                    you rename it. Add a default when the property is missing.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const user = { name: 'Lavi', age: 25, city: 'Delhi' };
+
+const { name, age } = user;
+console.log(name, age); // Lavi 25
+
+const { city: hometown, role = 'student' } = user;
+console.log(hometown, role); // Delhi student</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Nested Destructuring</h4>
+                  <p>
+                    Nested patterns unpack properties inside another object.
+                    Guard missing parents with a default empty object when the
+                    nested value might not exist.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const account = {
+  id: 3,
+  profile: { email: 'lavi@example.com' },
+};
+
+const {
+  profile: { email },
+} = account;
+console.log(email); // lavi@example.com
+
+const { address: { pin } = {} } = account;
+console.log(pin); // undefined</code></pre>
+                </div>
+              </div>
               <div class="conditional-card">
                 <div class="conditional-header">
                   <h4>Object Rest in Destructuring</h4>
@@ -301,6 +401,26 @@ const { id, ...profile } = user;
 console.log(id); // 7
 console.log(profile);
 // { name: 'Lavi', role: 'editor' }</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Spread Copies and Updates Objects</h4>
+                  <p>
+                    Object spread copies own enumerable properties into a new
+                    object. Later properties overwrite earlier ones, which is
+                    useful for immutable updates.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const user = { name: 'Lavi', city: 'Delhi' };
+const copy = { ...user };
+const updated = { ...user, city: 'Pune', role: 'editor' };
+
+console.log(copy); // { name: 'Lavi', city: 'Delhi' }
+console.log(updated);
+// { name: 'Lavi', city: 'Pune', role: 'editor' }
+console.log(user.city); // Delhi</code></pre>
                 </div>
               </div>
               <div class="conditional-card">

@@ -107,7 +107,7 @@
             <i class="fas fa-list-ul"></i>
             <span>Lecture 9: Arrays in JavaScript</span>
             <div class="lecture-meta">
-              <small>Basics, methods, iteration patterns</small>
+              <small>Basics, methods, spread, rest, destructuring</small>
             </div>
           </a>
           <a href="lecture10.html" class="sidebar-link">
@@ -166,6 +166,62 @@
             <small>Callbacks, promises, async/await</small>
           </div>
         </a>
+          <a href="lecture18.html" class="sidebar-link">
+            <i class="fas fa-cubes"></i>
+            <span>Lecture 18: ES6 Modules</span>
+            <div class="lecture-meta">
+              <small>import, export, named and default</small>
+            </div>
+          </a>
+          <a href="lecture19.html" class="sidebar-link">
+            <i class="fas fa-triangle-exclamation"></i>
+            <span>Lecture 19: Error Handling</span>
+            <div class="lecture-meta">
+              <small>try, catch, finally, throw</small>
+            </div>
+          </a>
+          <a href="lecture20.html" class="sidebar-link">
+            <i class="fas fa-file-code"></i>
+            <span>Lecture 20: JSON in JavaScript</span>
+            <div class="lecture-meta">
+              <small>JSON.parse and JSON.stringify</small>
+            </div>
+          </a>
+          <a href="lecture21.html" class="sidebar-link">
+            <i class="fas fa-database"></i>
+            <span>Lecture 21: Browser Storage</span>
+            <div class="lecture-meta">
+              <small>localStorage and sessionStorage</small>
+            </div>
+          </a>
+          <a href="lecture22.html" class="sidebar-link">
+            <i class="fas fa-layer-group"></i>
+            <span>Lecture 22: Map and Set</span>
+            <div class="lecture-meta">
+              <small>unique values and key-value collections</small>
+            </div>
+          </a>
+          <a href="lecture23.html" class="sidebar-link">
+            <i class="fas fa-sitemap"></i>
+            <span>Lecture 23: Classes and Inheritance</span>
+            <div class="lecture-meta">
+              <small>class, extends, super, private fields</small>
+            </div>
+          </a>
+          <a href="lecture24.html" class="sidebar-link">
+            <i class="fas fa-calendar-days"></i>
+            <span>Lecture 24: Dates in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Date, timestamps, formatting</small>
+            </div>
+          </a>
+          <a href="lecture25.html" class="sidebar-link">
+            <i class="fas fa-rectangle-list"></i>
+            <span>Lecture 25: Forms and Validation</span>
+            <div class="lecture-meta">
+              <small>inputs, submit events, FormData</small>
+            </div>
+          </a>
         </div>
       </nav>
     </aside>
@@ -180,7 +236,8 @@
             </h1>
             <p class="hero-description">
               Learn how to add, transform, search, and summarize array values.
-              Study method implementations and try the practice questions.
+              Copy and unpack arrays with spread, rest, and destructuring, then
+              study method implementations and try the practice questions.
             </p>
           </div>
         </div>
@@ -190,6 +247,7 @@
         <div class="container">
           <h2 class="section-title">Array Basics</h2>
           <nav class="array-topics" aria-label="Array lesson topics">
+            <a href="#array-unpack">Spread, rest, destructuring</a>
             <a href="#array-callbacks">Callback methods</a>
             <a href="#array-methods">Method quick reference</a>
             <a href="#array-polyfills">Polyfills</a>
@@ -528,7 +586,10 @@ console.log([1, [2, [3]]].flat(2)); // [1, 2, 3]</code></pre>
               <div class="conditional-card">
                 <div class="conditional-header">
                   <h4>Copying and Combining</h4>
-                  <p>Spread, concat, from</p>
+                  <p>
+                    <code>concat()</code> and spread both make a new array.
+                    Spread is explained in the next section.
+                  </p>
                 </div>
                 <div class="code-example">
                   <pre><code>const a1 = [1,2], a2 = [3,4];
@@ -540,6 +601,185 @@ const fromSet = Array.from(new Set([1,1,2])); // [1,2]</code></pre>
               </div>
             </div>
           </div>
+
+          <section class="conditional-category array-topic-target" id="array-unpack" aria-labelledby="array-unpack-title">
+            <h3 class="category-title" id="array-unpack-title">
+              <i class="fas fa-ellipsis-h" aria-hidden="true"></i>
+              Spread, Rest, and Destructuring
+              <span class="category-subtitle">Copy, collect, and unpack arrays with ...</span>
+            </h3>
+            <p class="concept-content">
+              The three dots <code>...</code> have two jobs. Spread
+              <strong>expands</strong> an array into separate values. Rest
+              <strong>collects</strong> leftover values into a new array.
+              Destructuring unpacks array items into variables by position.
+            </p>
+            <div class="conditional-cards">
+              <div class="conditional-card array">
+                <div class="conditional-header">
+                  <h4>Spread expands an array</h4>
+                  <p>
+                    Write <code>...array</code> inside another array literal or
+                    a function call. JavaScript inserts each item at that spot.
+                    The original array stays unchanged.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const scores = [80, 95, 70];
+
+const copy = [...scores];
+const withBonus = [100, ...scores, 60];
+const highest = Math.max(...scores);
+
+console.log(copy); // [80, 95, 70]
+console.log(withBonus); // [100, 80, 95, 70, 60]
+console.log(highest); // 95
+console.log(scores); // [80, 95, 70]</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Combine and insert with spread</h4>
+                  <p>
+                    Spread is useful when you want a new array instead of
+                    editing the original with <code>push()</code> or
+                    <code>splice()</code>.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const morning = ["tea", "toast"];
+const evening = ["rice", "dal"];
+
+const meals = [...morning, "lunch", ...evening];
+console.log(meals);
+// ["tea", "toast", "lunch", "rice", "dal"]
+
+const colors = ["red", "blue"];
+const withGreen = [...colors.slice(0, 1), "green", ...colors.slice(1)];
+console.log(withGreen); // ["red", "green", "blue"]
+console.log(colors); // ["red", "blue"]</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Spread makes a shallow copy</h4>
+                  <p>
+                    A copied array is a new list, but nested arrays and objects
+                    are still shared. Changing a nested value also changes the
+                    original.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const original = [1, [2, 3]];
+const copy = [...original];
+
+copy[0] = 9;
+copy[1][0] = 8;
+
+console.log(original); // [1, [8, 3]]
+console.log(copy); // [9, [8, 3]]</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card array">
+                <div class="conditional-header">
+                  <h4>Array destructuring</h4>
+                  <p>
+                    Destructuring reads values by position and stores them in
+                    variables. Skip an item with an empty slot. Add a default
+                    when the position is missing.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const rgb = [255, 128, 0];
+
+const [red, green, blue] = rgb;
+console.log(red, green, blue); // 255 128 0
+
+const [first, , third] = rgb;
+console.log(first, third); // 255 0
+
+const [width = 100, height = 50] = [320];
+console.log(width, height); // 320 50</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Swap values without a temp variable</h4>
+                  <p>
+                    Destructuring can assign several variables in one step,
+                    which makes a swap short and clear.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>let a = 1;
+let b = 2;
+
+[a, b] = [b, a];
+console.log(a, b); // 2 1</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card array">
+                <div class="conditional-header">
+                  <h4>Rest collects the leftover items</h4>
+                  <p>
+                    In a destructuring pattern, rest uses the same
+                    <code>...</code> syntax and must come last. It stores every
+                    remaining item in a new array.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const ranks = ["gold", "silver", "bronze", "iron"];
+const [winner, runnerUp, ...others] = ranks;
+
+console.log(winner); // "gold"
+console.log(runnerUp); // "silver"
+console.log(others); // ["bronze", "iron"]
+console.log(ranks); // ["gold", "silver", "bronze", "iron"]</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Spread vs rest</h4>
+                  <p>
+                    Both use <code>...</code>. Look at the surrounding syntax
+                    to tell them apart.
+                  </p>
+                </div>
+                <table class="array-lesson-table" aria-label="Spread compared with rest">
+                  <thead>
+                    <tr>
+                      <th scope="col">Feature</th>
+                      <th scope="col">What it does</th>
+                      <th scope="col">Example</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Spread</th>
+                      <td>Expands an array into separate values</td>
+                      <td><code>[...nums, 4]</code></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Rest</th>
+                      <td>Collects leftover values into an array</td>
+                      <td><code>const [first, ...rest] = nums</code></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Destructuring</th>
+                      <td>Unpacks values into variables</td>
+                      <td><code>const [x, y] = point</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
 
           <div class="conditional-category">
             <h3 class="category-title">
@@ -1225,6 +1465,46 @@ console.log(0 in doubled, doubled[1], visited, match);</code></pre>
                   </p>
                 </details>
               </article>
+
+              <article class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Unpack the First Score and Keep the Rest</h4>
+                  <p>
+                    From <code>[91, 84, 77, 70]</code>, store the first score in
+                    <code>top</code> and the remaining scores in
+                    <code>others</code>.
+                  </p>
+                </div>
+                <details class="array-answer">
+                  <summary>Show answer</summary>
+                  <pre><code>const scores = [91, 84, 77, 70];
+const [top, ...others] = scores;
+
+console.log(top); // 91
+console.log(others); // [84, 77, 70]</code></pre>
+                </details>
+              </article>
+
+              <article class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Copy and Combine Without Changing the Originals</h4>
+                  <p>
+                    Create <code>all</code> from <code>[1, 2]</code> and
+                    <code>[3, 4]</code> using spread. Then confirm the original
+                    arrays are unchanged.
+                  </p>
+                </div>
+                <details class="array-answer">
+                  <summary>Show answer</summary>
+                  <pre><code>const left = [1, 2];
+const right = [3, 4];
+const all = [...left, ...right];
+
+console.log(all); // [1, 2, 3, 4]
+console.log(left); // [1, 2]
+console.log(right); // [3, 4]</code></pre>
+                </details>
+              </article>
             </div>
           </section>
 
@@ -1239,6 +1519,17 @@ console.log(0 in doubled, doubled[1], visited, match);</code></pre>
   return sorted.slice(start, start + size);
 }
 console.log(uniqueSortedPage(["b","a","a","c"], 1, 2)); // ["a","b"]</code></pre>
+            </div>
+
+            <div class="example-card">
+              <h4>Keep the Winner and Rank the Rest</h4>
+              <pre><code>function splitPodium(players) {
+  const [winner, ...rest] = players;
+  return { winner, rest };
+}
+
+console.log(splitPodium(["Asha", "Ravi", "Neha"]));
+// { winner: "Asha", rest: ["Ravi", "Neha"] }</code></pre>
             </div>
 
             <div class="example-card">

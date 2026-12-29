@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>  - JavaScript Tutorial Lecture 17 | Asynchronous JavaScript</title>
+    <title> JavaScript Tutorial Lecture 17 | Asynchronous JavaScript</title>
     <link rel="stylesheet" href="lecture17.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
@@ -165,6 +165,62 @@
               <small>Callbacks, promises, async/await</small>
             </div>
           </a>
+          <a href="lecture18.html" class="sidebar-link">
+            <i class="fas fa-cubes"></i>
+            <span>Lecture 18: ES6 Modules</span>
+            <div class="lecture-meta">
+              <small>import, export, named and default</small>
+            </div>
+          </a>
+          <a href="lecture19.html" class="sidebar-link">
+            <i class="fas fa-triangle-exclamation"></i>
+            <span>Lecture 19: Error Handling</span>
+            <div class="lecture-meta">
+              <small>try, catch, finally, throw</small>
+            </div>
+          </a>
+          <a href="lecture20.html" class="sidebar-link">
+            <i class="fas fa-file-code"></i>
+            <span>Lecture 20: JSON in JavaScript</span>
+            <div class="lecture-meta">
+              <small>JSON.parse and JSON.stringify</small>
+            </div>
+          </a>
+          <a href="lecture21.html" class="sidebar-link">
+            <i class="fas fa-database"></i>
+            <span>Lecture 21: Browser Storage</span>
+            <div class="lecture-meta">
+              <small>localStorage and sessionStorage</small>
+            </div>
+          </a>
+          <a href="lecture22.html" class="sidebar-link">
+            <i class="fas fa-layer-group"></i>
+            <span>Lecture 22: Map and Set</span>
+            <div class="lecture-meta">
+              <small>unique values and key-value collections</small>
+            </div>
+          </a>
+          <a href="lecture23.html" class="sidebar-link">
+            <i class="fas fa-sitemap"></i>
+            <span>Lecture 23: Classes and Inheritance</span>
+            <div class="lecture-meta">
+              <small>class, extends, super, private fields</small>
+            </div>
+          </a>
+          <a href="lecture24.html" class="sidebar-link">
+            <i class="fas fa-calendar-days"></i>
+            <span>Lecture 24: Dates in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Date, timestamps, formatting</small>
+            </div>
+          </a>
+          <a href="lecture25.html" class="sidebar-link">
+            <i class="fas fa-rectangle-list"></i>
+            <span>Lecture 25: Forms and Validation</span>
+            <div class="lecture-meta">
+              <small>inputs, submit events, FormData</small>
+            </div>
+          </a>
         </div>
       </nav>
     </aside>
@@ -188,6 +244,7 @@
           <h2 class="section-title">Asynchronous JavaScript</h2>
           <nav class="async-topics" aria-label="Lecture topics">
             <a href="#async-basics">Execution order</a>
+            <a href="#event-loop-detail">Event loop &amp; queues</a>
             <a href="#callback-hell">Callback hell</a>
             <a href="#promises">Promises</a>
             <a href="#promise-chains"><code>.then()</code> and <code>.catch()</code></a>
@@ -199,6 +256,29 @@
 
           <section class="conditional-category async-anchor" id="async-basics" aria-labelledby="async-basics-title">
             <h3 class="category-title" id="async-basics-title">What Runs First?</h3>
+<div class="conditional-card"><div class="conditional-header"><h4>1. Synchronous execution</h4><p>JavaScript executes ordinary statements one at a time, in order.</p></div><div class="code-example"><pre><code>console.log(&#x27;First&#x27;);
+console.log(&#x27;Second&#x27;);
+console.log(&#x27;Third&#x27;);</code></pre></div><div class="concept-content"><p><strong>Dry run:</strong> First → Second → Third. Each statement completes before the next starts.</p></div></div>
+<div class="conditional-card"><div class="conditional-header"><h4>2. Asynchronous execution</h4><p>Imagine ordering food: you can talk to friends while the kitchen prepares your order.</p></div><div class="code-example"><pre><code>console.log(&#x27;Order placed&#x27;);
+setTimeout(() =&gt; {
+  console.log(&#x27;Food ready&#x27;);
+}, 2000);
+console.log(&#x27;Talk to friends&#x27;);</code></pre></div><div class="concept-content"><p><strong>Dry run:</strong> Order placed → Talk to friends → Food ready (after at least about two seconds). The browser manages the timer; JavaScript does not wait for it.</p></div></div>
+<div class="conditional-card"><h4>3. Browser event loop</h4><div class="code-example"><pre><code>JavaScript → Call stack
+                |
+                v
+          Browser Web APIs (timer, network)
+                |
+                v
+          Task queue (timer callbacks)
+                |
+                v
+          Event loop → Call stack
+
+Promise reactions → Microtask queue
+                         |
+                         v
+              Drained before next task</code></pre></div><p>When the current task finishes and the stack is empty, the browser drains microtasks before running the next task. A zero-delay timer is not immediate. Ask students to predict the next example before clicking Run.</p></div>
             <div class="conditional-card async-order">
               <div class="conditional-header">
                 <h4>Current Code, Promise Handlers, and Timers</h4>
@@ -225,8 +305,79 @@ console.log('End');
             </div>
           </section>
 
+<section class="conditional-category async-anchor" id="event-loop-detail" aria-labelledby="event-loop-detail-title"><h3 class="category-title" id="event-loop-detail-title">Event Loop, Microtask Queue and Callback Queue</h3><div class="conditional-card"><div class="conditional-header"><h4>1. Browser runtime — the big picture</h4></div><p>Imagine a restaurant: one waiter (JavaScript main thread) takes orders while the kitchen (browser APIs) prepares food. The waiter can serve other customers instead of waiting. JavaScript runs one piece of code at a time on its main thread, but the browser can manage timers and network operations independently.</p>
+<figure class="el-architecture"><img class="el-diagram" src="event-loop.svg" alt="Browser runtime: call stack, Web APIs, promise settlement, microtask queue, task queue and event loop"><figcaption>Conceptual browser runtime: promise reactions are queued when a promise settles; ready timer and user-event tasks follow the task path. Microtasks are drained before the next task.</figcaption></figure><p>Promise reactions are queued when their promises settle; timers become eligible tasks after their delay. The diagram is a simplified browser model, not a literal implementation of a single queue.</p><table class="async-table"><thead><tr><th>Component</th><th>Responsibility</th></tr></thead><tbody><tr><td>Call Stack</td><td>Executes JavaScript functions</td></tr><tr><td>Web APIs</td><td>Manage timers, network and browser events</td></tr><tr><td>Microtask Queue</td><td>Holds scheduled microtasks</td></tr><tr><td>Callback Queue</td><td>Represents pending tasks</td></tr><tr><td>Event Loop</td><td>Coordinates tasks and microtask checkpoints</td></tr></tbody></table></div><div class="conditional-card"><div class="conditional-header"><h4>Three paths through the browser runtime</h4></div><p>Promises themselves do not enter the microtask queue. Their registered reactions are scheduled when they settle. A microtask never interrupts synchronous JavaScript.</p><h5>Timer — task queue</h5><div class="code-example"><pre><code>setTimeout(() =&gt; {
+  console.log(&quot;Hello&quot;);
+}, 1000);</code></pre></div><div class="el-path">Call Stack → Browser timer → Ready task → Event loop → Call Stack</div><p>The browser registers the timer. After the delay, the callback becomes eligible to run as a task.</p><h5>Already fulfilled promise — microtask queue</h5><div class="code-example"><pre><code>Promise.resolve().then(() =&gt; {
+  console.log(&quot;Hello&quot;);
+});</code></pre></div><div class="el-path">Call Stack → Fulfilled promise → Microtask Queue → Microtask checkpoint → Call Stack</div><p>No network or timer API is needed. The handler is queued, not executed immediately.</p><h5>Fetch — browser API and promise reactions</h5><div class="code-example"><pre><code>fetch(&quot;/api/users&quot;)
+  .then(response =&gt; console.log(response))
+  .catch(error =&gt; console.error(error));</code></pre></div><div class="el-path">Call Stack → Browser networking → Fetch promise settles → Microtask Queue → Microtask checkpoint → Call Stack</div><p>The browser processes networking and may use tasks internally to settle the promise. The registered reaction is then queued as a microtask. This illustrative URL requires an actual API endpoint.</p><h5>Try the three paths</h5><div class="el-buttons"><button type="button" class="async-copy" data-el-path="timer">Timer</button><button type="button" class="async-copy" data-el-path="promise">Promise</button><button type="button" class="async-copy" data-el-path="fetch">Fetch (simulated)</button></div><pre id="el-path-output" role="status">Choose a path to see its steps.</pre></div><div class="conditional-card"><div class="conditional-header"><h4>2. Callback Queue (Task Queue)</h4></div><p>Timer callbacks, interval callbacks, user-generated click events and MessageChannel tasks are examples. A timer delay is a minimum scheduling delay, not an exact execution time.</p><div class="code-example"><pre><code>console.log(&quot;Start&quot;);
+setTimeout(() =&gt; console.log(&quot;Timer completed&quot;), 2000);
+console.log(&quot;End&quot;);</code></pre></div><p><strong>Output:</strong> Start → End → Timer completed</p><p><strong>Dry run:</strong> Start runs on the stack. The browser registers the timer. End runs immediately. Once the timer is ready, its callback can run as a later task.</p></div><div class="conditional-card"><div class="conditional-header"><h4>3. Microtask Queue</h4></div><p>Promise then/catch/finally handlers, queueMicrotask(), await continuations and MutationObserver callbacks are examples. Even an already fulfilled promise schedules its handler asynchronously.</p><div class="code-example"><pre><code>console.log(&quot;Start&quot;);
+Promise.resolve(&quot;Promise completed&quot;).then(result =&gt; {
+  console.log(result);
+});
+console.log(&quot;End&quot;);</code></pre></div><p><strong>Output:</strong> Start → End → Promise completed</p><p><strong>Dry run:</strong> The promise is fulfilled immediately, but its handler is queued. End runs first. The microtask runs after synchronous code completes.</p></div><div class="conditional-card"><div class="conditional-header"><h4>4. Microtasks vs tasks</h4></div><table class="async-table"><thead><tr><th>Feature</th><th>Microtask Queue</th><th>Callback Queue</th></tr></thead><tbody><tr><td>Priority</td><td>Before next task</td><td>After microtask checkpoint</td></tr><tr><td>Examples</td><td>Promise handlers, queueMicrotask</td><td>Timers, browser events</td></tr><tr><td>Processing</td><td>Drain until empty</td><td>One task at a time</td></tr><tr><td>New work</td><td>May run in same checkpoint</td><td>Waits for a later task</td></tr></tbody></table><div class="el-flow"><span>Current synchronous code</span><b>↓</b><span>Call stack empty</span><b>↓</b><span>Drain all microtasks</span><b>↓</b><span>Browser may render</span><b>↓</b><span>Run next eligible task</span><b>↻ Repeat</b></div><p>Microtasks do not interrupt running synchronous code. Rendering is possible between tasks, not guaranteed after each task.</p></div><div class="conditional-card"><div class="conditional-header"><h4>5. Interactive event loop dry run</h4></div><p>Ask students to predict the output, then click Next step to see how the stack and queues change.</p><div class="code-example"><pre><code>console.log(&quot;Start&quot;);
+setTimeout(() =&gt; console.log(&quot;Timeout&quot;), 0);
+Promise.resolve().then(() =&gt; console.log(&quot;Promise&quot;));
+console.log(&quot;End&quot;);</code></pre></div><div id="el-simulator" class="el-simulator"><p id="el-step" aria-live="polite">Step 1</p><p id="el-description">Global execution begins.</p><div class="el-grid"><div class="el-panel"><strong>Call Stack (top first)</strong><div id="el-stack">Empty</div></div><div class="el-panel"><strong>Web APIs</strong><div id="el-web">Empty</div></div><div class="el-panel"><strong>Microtask Queue</strong><div id="el-micro">Empty</div></div><div class="el-panel"><strong>Callback Queue</strong><div id="el-task">Empty</div></div></div><pre id="el-console" aria-live="polite">Waiting for execution...</pre><div class="el-buttons"><button type="button" id="el-prev" class="async-copy">Previous</button><button type="button" id="el-reset" class="async-copy">Reset</button><button type="button" id="el-next" class="async-copy">Next step</button></div></div><p><strong>Final output:</strong> Start → End → Promise → Timeout.</p><p>The simulator shows one illustrative timer readiness timeline; the timer need not be ready at exactly the displayed step.</p></div><div class="conditional-card"><div class="conditional-header"><h4>6. A microtask creates another microtask</h4></div><p>New microtasks are appended to the queue, which is drained before the next task.</p><div class="code-example"><pre><code>console.log(&quot;Start&quot;);
+setTimeout(() =&gt; console.log(&quot;Timer&quot;), 0);
+Promise.resolve().then(() =&gt; {
+  console.log(&quot;Promise 1&quot;);
+  Promise.resolve().then(() =&gt; console.log(&quot;Promise 2&quot;));
+});
+console.log(&quot;End&quot;);</code></pre></div><p><strong>Output:</strong> Start → End → Promise 1 → Promise 2 → Timer</p><p><strong>Dry run:</strong> After synchronous code: microtask [Promise 1], timer pending or ready. Promise 1 runs and adds Promise 2. Promise 2 runs, then the timer can execute.</p></div><div class="conditional-card"><div class="conditional-header"><h4>7. Microtask starvation</h4></div><p>If microtasks keep scheduling more microtasks, the queue may never empty. Timers, user interactions and rendering may be delayed indefinitely.</p><div class="code-example"><pre><code>function repeat() {
+  queueMicrotask(repeat);
+}
+// Do not run: repeat();</code></pre></div><p><strong>Safe demonstration:</strong> limit the number of microtasks.</p><div class="code-example"><pre><code>let count = 0;
+function repeat() {
+  console.log(++count);
+  if (count &lt; 3) queueMicrotask(repeat);
+}
+setTimeout(() =&gt; console.log(&quot;Timer&quot;), 0);
+queueMicrotask(repeat);</code></pre></div><p>Output: 1 → 2 → 3 → Timer.</p></div><div class="conditional-card"><div class="conditional-header"><h4>8. Async/await and microtasks</h4></div><p>Code before await executes synchronously. After the awaited value settles, the continuation is scheduled as a microtask.</p><div class="code-example"><pre><code>async function getData() {
+  console.log(&quot;Inside function&quot;);
+  await Promise.resolve();
+  console.log(&quot;After await&quot;);
+}
+console.log(&quot;Start&quot;);
+getData();
+console.log(&quot;End&quot;);</code></pre></div><p><strong>Output:</strong> Start → Inside function → End → After await</p><p><strong>Dry run:</strong> await pauses getData, not the whole program. The caller continues to End, then the continuation runs.</p></div><div class="conditional-card"><div class="conditional-header"><h4>Practice 1: Basic execution order</h4></div><div class="code-example"><pre><code>console.log(&quot;A&quot;);
+setTimeout(() =&gt; console.log(&quot;B&quot;), 0);
+Promise.resolve().then(() =&gt; console.log(&quot;C&quot;));
+console.log(&quot;D&quot;);</code></pre></div><details class="async-answer"><summary>Show answer</summary><p><strong>A → D → C → B</strong></p><p>Synchronous code, then microtask, then timer.</p></details></div><div class="conditional-card"><div class="conditional-header"><h4>Practice 2: Promise executor vs handler</h4></div><div class="code-example"><pre><code>console.log(&quot;A&quot;);
+new Promise(resolve =&gt; {
+  console.log(&quot;B&quot;);
+  resolve();
+}).then(() =&gt; console.log(&quot;C&quot;));
+console.log(&quot;D&quot;);</code></pre></div><details class="async-answer"><summary>Show answer</summary><p><strong>A → B → D → C</strong></p><p>The executor runs synchronously; then is a microtask.</p></details></div><div class="conditional-card"><div class="conditional-header"><h4>Practice 3: Multiple microtasks</h4></div><div class="code-example"><pre><code>setTimeout(() =&gt; console.log(&quot;A&quot;), 0);
+Promise.resolve().then(() =&gt; console.log(&quot;B&quot;));
+queueMicrotask(() =&gt; console.log(&quot;C&quot;));
+console.log(&quot;D&quot;);</code></pre></div><details class="async-answer"><summary>Show answer</summary><p><strong>D → B → C → A</strong></p><p>B and C are queued in that order.</p></details></div><div class="conditional-card"><div class="conditional-header"><h4>Practice 4: Nested microtasks</h4></div><div class="code-example"><pre><code>Promise.resolve().then(() =&gt; {
+  console.log(&quot;A&quot;);
+  queueMicrotask(() =&gt; console.log(&quot;B&quot;));
+});
+Promise.resolve().then(() =&gt; console.log(&quot;C&quot;));
+setTimeout(() =&gt; console.log(&quot;D&quot;), 0);</code></pre></div><details class="async-answer"><summary>Show answer</summary><p><strong>A → C → B → D</strong></p><p>C is already queued when A adds B to the end.</p></details></div><div class="conditional-card"><div class="conditional-header"><h4>Practice 5: Microtask inside timer</h4></div><div class="code-example"><pre><code>setTimeout(() =&gt; {
+  console.log(&quot;A&quot;);
+  Promise.resolve().then(() =&gt; console.log(&quot;B&quot;));
+}, 0);
+setTimeout(() =&gt; console.log(&quot;C&quot;), 0);
+console.log(&quot;D&quot;);</code></pre></div><details class="async-answer"><summary>Show answer</summary><p><strong>D → A → B → C</strong></p><p>The microtask checkpoint after the first timer runs B before the second timer.</p></details></div><div class="conditional-card"><div class="conditional-header"><h4>9. Key takeaways</h4></div><ul><li>Synchronous code runs first; microtasks cannot interrupt it.</li><li>Web APIs are browser facilities, not the JavaScript engine itself.</li><li>Promise executors run synchronously; handlers are microtasks.</li><li>Drain microtasks before the next task.</li><li>Zero-delay timers are not immediate.</li><li>Not all callbacks are asynchronous: map and filter are synchronous.</li><li>Browsers may maintain multiple task queues; this is a simplified teaching model.</li><li>Node.js has additional event loop behavior.</li></ul></div></section>
           <section class="conditional-category async-anchor" id="callback-hell" aria-labelledby="callback-hell-title">
             <h3 class="category-title" id="callback-hell-title">Callbacks and Callback Hell</h3>
+<div class="conditional-card"><div class="conditional-header"><h4>A simple callback</h4><p>A callback is just a function passed as an argument. It is not necessarily asynchronous.</p></div><div class="code-example"><pre><code>function greet(name, callback) {
+  console.log(&#x27;Hello &#x27; + name);
+  callback();
+}
+greet(&#x27;Aman&#x27;, () =&gt; console.log(&#x27;Welcome&#x27;));</code></pre></div><div class="concept-content"><p><strong>Dry run:</strong> greet receives a function and calls it immediately. Output: Hello Aman, Welcome.</p></div></div>
+<div class="conditional-card"><div class="conditional-header"><h4>An asynchronous callback</h4><p>Now call the function after a timer finishes.</p></div><div class="code-example"><pre><code>function orderFood(callback) {
+  setTimeout(() =&gt; callback(&#x27;Pizza ready&#x27;), 1000);
+}
+orderFood(message =&gt; console.log(message));
+console.log(&#x27;Waiting for food&#x27;);</code></pre></div><div class="concept-content"><p><strong>Dry run:</strong> Waiting for food prints first. The callback receives Pizza ready later. Nested dependent callbacks can become callback hell.</p></div></div>
+
             <div class="concept-content">
               <p>
                 A callback is a function passed to another function. In this example,
@@ -284,6 +435,23 @@ later({ id: 7 })
 
           <section class="conditional-category async-anchor" id="promises" aria-labelledby="promises-title">
             <h3 class="category-title" id="promises-title">Promises and Their States</h3>
+<div class="conditional-card"><div class="conditional-header"><h4>Your first promise</h4><p>A food order is pending until the restaurant prepares it successfully or rejects it. resolve and reject are functions supplied by JavaScript.</p></div><div class="code-example"><pre><code>const order = new Promise((resolve, reject) =&gt; {
+  const available = true;
+  if (available) {
+    resolve(&#x27;Pizza ready&#x27;);
+  } else {
+    reject(new Error(&#x27;Pizza unavailable&#x27;));
+  }
+});
+order.then(value =&gt; console.log(value))
+     .catch(error =&gt; console.log(error.message));</code></pre></div><div class="concept-content"><p><strong>Dry run:</strong> The executor runs immediately. With true, the promise fulfills and then prints Pizza ready in a microtask. Change true to false to demonstrate rejection. A promise itself does not make synchronous work asynchronous.</p></div></div>
+<div class="conditional-card"><h4>Promise lifecycle</h4><div class="code-example"><pre><code>              Pending
+             /       \
+       resolve       reject
+          /             \
+    Fulfilled         Rejected
+          \             /
+              Settled</code></pre></div><p>This diagram assumes resolve receives a plain value. Resolving with another pending promise can leave the outer promise pending until that promise settles.</p></div>
             <div class="concept-content">
               <p>
                 A promise represents the eventual outcome of an operation. It starts
@@ -357,6 +525,11 @@ readNameAsync(7).then(console.log).catch(console.error);
 
           <section class="conditional-category async-anchor" id="promise-chains" aria-labelledby="promise-chains-title">
             <h3 class="category-title" id="promise-chains-title">Handling Promises with .then(), .catch(), and .finally()</h3>
+<div class="conditional-card"><div class="conditional-header"><h4>Start with a simple chain</h4><p>Every then returns a new promise. Return a value to pass it to the next handler.</p></div><div class="code-example"><pre><code>Promise.resolve(10)
+  .then(value =&gt; value * 2)
+  .then(value =&gt; value + 5)
+  .then(value =&gt; console.log(value));</code></pre></div><div class="concept-content"><p><strong>Dry run:</strong> 10 → 20 → 25. If you forget return inside a block body, the next handler receives undefined.</p></div></div>
+
             <div class="conditional-cards">
               <div class="conditional-card">
                 <div class="conditional-header">
@@ -415,6 +588,19 @@ Promise.reject(new Error('Request failed'))
 
           <section class="conditional-category async-anchor" id="async-await" aria-labelledby="async-await-title">
             <h3 class="category-title" id="async-await-title">Async and Await</h3>
+<div class="conditional-card"><div class="conditional-header"><h4>What does async return?</h4><p>Even returning an ordinary number from an async function gives the caller a promise.</p></div><div class="code-example"><pre><code>async function getNumber() {
+  return 10;
+}
+getNumber().then(console.log); // 10</code></pre></div><div class="concept-content"><p><strong>Dry run:</strong> The returned promise fulfills with 10.</p></div></div>
+<div class="conditional-card"><div class="conditional-header"><h4>What does await pause?</h4><p>Await suspends the surrounding async function, not the whole JavaScript program.</p></div><div class="code-example"><pre><code>async function demo() {
+  console.log(&#x27;Inside start&#x27;);
+  const value = await Promise.resolve(10);
+  console.log(value);
+}
+console.log(&#x27;Start&#x27;);
+demo();
+console.log(&#x27;End&#x27;);</code></pre></div><div class="concept-content"><p><strong>Dry run:</strong> Start → Inside start → End → 10. Even an already fulfilled promise causes the continuation after await to run later.</p></div></div>
+
             <div class="concept-content">
               <p>
                 An <code>async</code> function always returns a promise. Inside it,
@@ -478,6 +664,17 @@ loadProfile().then(profile => {
 
           <section class="conditional-category async-anchor" id="promise-combinations" aria-labelledby="promise-combinations-title">
             <h3 class="category-title" id="promise-combinations-title">Working with Multiple Promises</h3>
+<div class="conditional-card"><div class="conditional-header"><h4>Promise.all(): all must succeed</h4><p>Useful for loading independent dashboard data.</p></div><div class="code-example"><pre><code>Promise.all([Promise.resolve(&#x27;Profile&#x27;), Promise.resolve(&#x27;Orders&#x27;)])
+  .then(console.log);
+// [&#x27;Profile&#x27;, &#x27;Orders&#x27;]</code></pre></div><div class="concept-content"><p><strong>Dry run:</strong> Both results are required. One rejection rejects the combined promise, but does not cancel the other operations.</p></div></div>
+<div class="conditional-card"><div class="conditional-header"><h4>Promise.allSettled(): inspect every result</h4><p>Useful when one failed request should not hide other results.</p></div><div class="code-example"><pre><code>Promise.allSettled([Promise.resolve(&#x27;Profile&#x27;), Promise.reject(&#x27;Offline&#x27;)])
+  .then(console.log);</code></pre></div><div class="concept-content"><p><strong>Dry run:</strong> Returns [{status: "fulfilled", value: "Profile"}, {status: "rejected", reason: "Offline"}].</p></div></div>
+<div class="conditional-card"><div class="conditional-header"><h4>Promise.race(): first settlement</h4><p>The fastest settlement wins, whether success or failure.</p></div><div class="code-example"><pre><code>const slow = new Promise(r =&gt; setTimeout(() =&gt; r(&#x27;Slow&#x27;), 1000));
+const fast = Promise.resolve(&#x27;Fast&#x27;);
+Promise.race([slow, fast]).then(console.log);</code></pre></div><div class="concept-content"><p><strong>Dry run:</strong> Fast prints. The slow timer still runs.</p></div></div>
+<div class="conditional-card"><div class="conditional-header"><h4>Promise.any(): first success</h4><p>Ignore failures as long as at least one operation succeeds.</p></div><div class="code-example"><pre><code>Promise.any([Promise.reject(&#x27;Server 1 failed&#x27;), Promise.resolve(&#x27;Server 2 ready&#x27;)])
+  .then(console.log);</code></pre></div><div class="concept-content"><p><strong>Dry run:</strong> Server 2 ready prints. If all inputs reject, the combined promise rejects with AggregateError.</p></div></div>
+
             <table class="async-table" aria-labelledby="promise-combinations-title">
               <thead><tr><th scope="col">Method</th><th scope="col">Use it when</th></tr></thead>
               <tbody>
@@ -556,6 +753,18 @@ Promise.any([cache, server])
 
           <section class="conditional-category async-anchor" id="practical-examples" aria-labelledby="practical-examples-title">
             <h3 class="category-title" id="practical-examples-title">Practical Examples</h3>
+<div class="conditional-card"><div class="conditional-header"><h4>Fetch a real API</h4><p>This example requires internet access. fetch returns a promise for the response; response.json also returns a promise.</p></div><div class="code-example"><pre><code>async function getUser() {
+  try {
+    const response = await fetch(&#x27;https://jsonplaceholder.typicode.com/users/1&#x27;);
+    if (!response.ok) throw new Error(&#x27;HTTP &#x27; + response.status);
+    const user = await response.json();
+    console.log(user.name);
+  } catch (error) {
+    console.log(error.message);
+  }
+}
+getUser();</code></pre></div><div class="concept-content"><p><strong>Dry run:</strong> Request → Response → Check status → Parse JSON → Display name. The original offline example below can be used if internet access fails.</p></div></div>
+
             <div class="conditional-cards">
               <div class="conditional-card">
                 <div class="conditional-header">
@@ -775,7 +984,7 @@ getScore().then(console.log); // 42</code></pre>
 
     <footer class="footer">
       <div class="container">
-        <p>  ? JavaScript Tutorial Series</p>
+        <p>&copy; JavaScript Tutorial Series</p>
       </div>
     </footer>
 

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Dev Guru - JavaScript Tutorial Lecture 25</title>
+    <link rel="stylesheet" href="lectures-new.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <i class="fas fa-code"></i><span>Tech Dev Guru</span>
+        </div>
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>JavaScript Tutorial Series</h3>
+        <button class="close-sidebar" onclick="toggleSidebar()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h4>Getting Started</h4>
+          <a href="index.html" class="sidebar-link">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+          </a>
+        </div>
+        <div class="nav-section">
+          <h4>Core Concepts</h4>
+          <a href="lecture1.html" class="sidebar-link">
+            <i class="fas fa-play"></i>
+            <span>Lecture 1: JavaScript Introduction</span>
+            <div class="lecture-meta">
+              <small>What is JavaScript, Features, History</small>
+            </div>
+          </a>
+          <a href="lecture2.html" class="sidebar-link">
+            <i class="fas fa-play-circle"></i>
+            <span>Lecture 2: JavaScript Execution</span>
+            <div class="lecture-meta">
+              <small>Browser, HTML, Node.js</small>
+            </div>
+          </a>
+          <a href="lecture3.html" class="sidebar-link">
+            <i class="fas fa-server"></i>
+            <span>Lecture 3: Architecture & Rendering</span>
+            <div class="lecture-meta">
+              <small>Client-Server, Render Process</small>
+            </div>
+          </a>
+          <a href="lecture4.html" class="sidebar-link">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Lecture 4: Async Programming</span>
+            <div class="lecture-meta">
+              <small>Promises, Async/Await, Event Loop</small>
+            </div>
+          </a>
+          <a href="lecture5.html" class="sidebar-link">
+            <i class="fas fa-box"></i>
+            <span>Lecture 5: JavaScript Variables</span>
+            <div class="lecture-meta">
+              <small>Variables, Data Types, Dynamic Typing</small>
+            </div>
+          </a>
+          <a href="lecture6.html" class="sidebar-link">
+            <i class="fas fa-box"></i>
+            <span>Lecture 6: JavaScript Operators</span>
+            <div class="lecture-meta">
+              <small>Operators, Arithmetic, Comparison</small>
+            </div>
+          </a>
+          <a href="lecture7.html" class="sidebar-link">
+            <i class="fas fa-code-branch"></i>
+            <span>Lecture 7: Conditional Statements</span>
+            <div class="lecture-meta">
+              <small>if, else, switch, ternary, truthy/falsy</small>
+            </div>
+          </a>
+          <a href="lecture8.html" class="sidebar-link">
+            <i class="fas fa-arrows-rotate"></i>
+            <span>Lecture 8: Loops in JavaScript</span>
+            <div class="lecture-meta">
+              <small>for, while, do...while, for...of, for...in</small>
+            </div>
+          </a>
+          <a href="lecture9.html" class="sidebar-link">
+            <i class="fas fa-list-ul"></i>
+            <span>Lecture 9: Arrays in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, spread, rest, destructuring</small>
+            </div>
+          </a>
+          <a href="lecture10.html" class="sidebar-link">
+            <i class="fas fa-font"></i>
+            <span>Lecture 10: Strings in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration</small>
+            </div>
+          </a>
+          <a href="lecture11.html" class="sidebar-link">
+            <i class="fas fa-cube"></i>
+            <span>Lecture 11: Objects in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Structure, methods, traversal</small>
+            </div>
+          </a>
+          <a href="lecture12.html" class="sidebar-link">
+            <i class="fas fa-code"></i>
+            <span>Lecture 12: Functions in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Declarations, expressions, advanced</small>
+            </div>
+          </a>
+          <a href="lecture13.html" class="sidebar-link">
+            <i class="fas fa-function"></i>
+            <span>Lecture 13: Function Types & this</span>
+            <div class="lecture-meta">
+              <small>Normal vs Arrow, this binding</small>
+            </div>
+          </a>
+          <a href="lecture14.html" class="sidebar-link">
+            <i class="fas fa-bolt"></i>
+            <span>Lecture 14: Event Handling</span>
+            <div class="lecture-meta">
+              <small>Events, delegation, optimization</small>
+            </div>
+          </a>
+          <a href="lecture15.html" class="sidebar-link">
+            <i class="fas fa-sitemap"></i>
+            <span>Lecture 15: DOM - Document Object Model</span>
+            <div class="lecture-meta">
+              <small>Select, traverse, modify, events, performance</small>
+            </div>
+          </a>
+          <a href="lecture16.html" class="sidebar-link">
+            <i class="fas fa-cogs"></i>
+            <span>Lecture 16: JavaScript Engine & Execution Context</span>
+            <div class="lecture-meta">
+              <small>Execution context, call stack, event loop</small>
+            </div>
+          </a>
+          <a href="lecture17.html" class="sidebar-link">
+            <i class="fas fa-hourglass-half"></i>
+            <span>Lecture 17: Asynchronous JavaScript</span>
+            <div class="lecture-meta">
+              <small>Callbacks, promises, async/await</small>
+            </div>
+          </a>
+          <a href="lecture18.html" class="sidebar-link">
+            <i class="fas fa-cubes"></i>
+            <span>Lecture 18: ES6 Modules</span>
+            <div class="lecture-meta">
+              <small>import, export, named and default</small>
+            </div>
+          </a>
+          <a href="lecture19.html" class="sidebar-link">
+            <i class="fas fa-triangle-exclamation"></i>
+            <span>Lecture 19: Error Handling</span>
+            <div class="lecture-meta">
+              <small>try, catch, finally, throw</small>
+            </div>
+          </a>
+          <a href="lecture20.html" class="sidebar-link">
+            <i class="fas fa-file-code"></i>
+            <span>Lecture 20: JSON in JavaScript</span>
+            <div class="lecture-meta">
+              <small>JSON.parse and JSON.stringify</small>
+            </div>
+          </a>
+          <a href="lecture21.html" class="sidebar-link">
+            <i class="fas fa-database"></i>
+            <span>Lecture 21: Browser Storage</span>
+            <div class="lecture-meta">
+              <small>localStorage and sessionStorage</small>
+            </div>
+          </a>
+          <a href="lecture22.html" class="sidebar-link">
+            <i class="fas fa-layer-group"></i>
+            <span>Lecture 22: Map and Set</span>
+            <div class="lecture-meta">
+              <small>unique values and key-value collections</small>
+            </div>
+          </a>
+          <a href="lecture23.html" class="sidebar-link">
+            <i class="fas fa-sitemap"></i>
+            <span>Lecture 23: Classes and Inheritance</span>
+            <div class="lecture-meta">
+              <small>class, extends, super, private fields</small>
+            </div>
+          </a>
+          <a href="lecture24.html" class="sidebar-link">
+            <i class="fas fa-calendar-days"></i>
+            <span>Lecture 24: Dates in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Date, timestamps, formatting</small>
+            </div>
+          </a>
+          <a href="lecture25.html" class="sidebar-link active" aria-current="page">
+            <i class="fas fa-rectangle-list"></i>
+            <span>Lecture 25: Forms and Validation</span>
+            <div class="lecture-meta">
+              <small>inputs, submit events, FormData</small>
+            </div>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              <span class="highlight">Lecture 25</span>
+              Forms and Validation
+            </h1>
+            <p class="hero-description">Read form fields, handle submit events, and validate user input with the DOM.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="content">
+        <div class="container">
+
+          <h2 class="section-title">Forms and Validation</h2>
+          <nav class="lesson-topics" aria-label="Lecture topics">
+            <a href="#form-read">Reading inputs</a>
+            <a href="#form-submit">Submit and validate</a>
+            <a href="#form-demo">Live demo</a>
+            <a href="#form-practice">Practice</a>
+          </nav>
+
+          <section class="conditional-category lesson-anchor" id="form-read">
+            <h3 class="category-title">Reading Form Values</h3>
+            <div class="concept-card">
+              <div class="concept-header">
+                <div class="concept-icon"><i class="fas fa-rectangle-list"></i></div>
+                <div class="concept-info">
+                  <h3>Inputs store their current value as a string</h3>
+                  <p>Read text, email, and password fields with <code>input.value</code>. Checkboxes use <code>checked</code>. <code>FormData</code> collects every named field from a form.</p>
+                </div>
+              </div>
+              <div class="code-example">
+                <pre><code>const name = document.querySelector("#name").value.trim();
+const agreed = document.querySelector("#terms").checked;
+
+const form = document.querySelector("form");
+const data = new FormData(form);
+console.log(data.get("email"));</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <section class="conditional-category lesson-anchor" id="form-submit">
+            <h3 class="category-title">Submit Events and Validation</h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Handle submit, not only click</h4>
+                  <p>Listen for <code>submit</code> so Enter also works. Call <code>event.preventDefault()</code> when JavaScript should handle the form without reloading the page.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const email = form.email.value.trim();
+  if (!email.includes("@")) {
+    message.textContent = "Enter a valid email";
+    return;
+  }
+  message.textContent = "Saved";
+});</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Validate before using the data</h4>
+                  <p>Trim text, check required fields, and test formats. Show the error next to the form and move focus to the first invalid field.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>if (name.length &lt; 2) {
+  showError("Name is too short");
+  nameInput.focus();
+  return;
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="conditional-category lesson-anchor" id="form-demo">
+            <h3 class="category-title">Live Signup Form</h3>
+            <form class="demo-panel demo-form" id="signup-form" novalidate>
+              <label class="demo-label">Name
+                <input class="demo-input" id="signup-name" name="name" autocomplete="name" />
+              </label>
+              <label class="demo-label">Email
+                <input class="demo-input" id="signup-email" name="email" type="email" autocomplete="email" />
+              </label>
+              <label class="demo-label">Password
+                <input class="demo-input" id="signup-password" name="password" type="password" autocomplete="new-password" />
+              </label>
+              <div class="demo-actions">
+                <button type="submit" class="demo-button">Create account</button>
+              </div>
+              <p id="signup-message" role="status"></p>
+              <pre class="demo-output" id="form-demo-output">Submitted values will appear here.</pre>
+            </form>
+          </section>
+
+          <section class="conditional-category lesson-anchor" id="form-practice">
+            <h3 class="category-title">Practice</h3>
+            <div class="conditional-cards">
+              <article class="conditional-card">
+                <h4>1. Why listen for submit instead of the button click?</h4>
+                <details class="lesson-answer">
+                  <summary>Show answer</summary>
+                  <p>Submit also fires when the user presses Enter in a field. A click handler on the button misses that path.</p>
+                </details>
+              </article>
+              <article class="conditional-card">
+                <h4>2. Why call preventDefault()?</h4>
+                <details class="lesson-answer">
+                  <summary>Show answer</summary>
+                  <p>The browser would otherwise send the form and reload the page. JavaScript validation needs the page to stay in place.</p>
+                </details>
+              </article>
+            </div>
+          </section>
+
+        </div>
+      </section>
+    </main>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2024 Tech Dev Guru. Empowering developers worldwide.</p>
+      </div>
+    </footer>
+
+    <script src="lectures-new.js"></script>
+    <script src="lecture25.js"></script>
+  </body>
+</html>

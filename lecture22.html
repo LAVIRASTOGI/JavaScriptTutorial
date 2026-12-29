@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Dev Guru - JavaScript Tutorial Lecture 22</title>
+    <link rel="stylesheet" href="lectures-new.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <i class="fas fa-code"></i><span>Tech Dev Guru</span>
+        </div>
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>JavaScript Tutorial Series</h3>
+        <button class="close-sidebar" onclick="toggleSidebar()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h4>Getting Started</h4>
+          <a href="index.html" class="sidebar-link">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+          </a>
+        </div>
+        <div class="nav-section">
+          <h4>Core Concepts</h4>
+          <a href="lecture1.html" class="sidebar-link">
+            <i class="fas fa-play"></i>
+            <span>Lecture 1: JavaScript Introduction</span>
+            <div class="lecture-meta">
+              <small>What is JavaScript, Features, History</small>
+            </div>
+          </a>
+          <a href="lecture2.html" class="sidebar-link">
+            <i class="fas fa-play-circle"></i>
+            <span>Lecture 2: JavaScript Execution</span>
+            <div class="lecture-meta">
+              <small>Browser, HTML, Node.js</small>
+            </div>
+          </a>
+          <a href="lecture3.html" class="sidebar-link">
+            <i class="fas fa-server"></i>
+            <span>Lecture 3: Architecture & Rendering</span>
+            <div class="lecture-meta">
+              <small>Client-Server, Render Process</small>
+            </div>
+          </a>
+          <a href="lecture4.html" class="sidebar-link">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Lecture 4: Async Programming</span>
+            <div class="lecture-meta">
+              <small>Promises, Async/Await, Event Loop</small>
+            </div>
+          </a>
+          <a href="lecture5.html" class="sidebar-link">
+            <i class="fas fa-box"></i>
+            <span>Lecture 5: JavaScript Variables</span>
+            <div class="lecture-meta">
+              <small>Variables, Data Types, Dynamic Typing</small>
+            </div>
+          </a>
+          <a href="lecture6.html" class="sidebar-link">
+            <i class="fas fa-box"></i>
+            <span>Lecture 6: JavaScript Operators</span>
+            <div class="lecture-meta">
+              <small>Operators, Arithmetic, Comparison</small>
+            </div>
+          </a>
+          <a href="lecture7.html" class="sidebar-link">
+            <i class="fas fa-code-branch"></i>
+            <span>Lecture 7: Conditional Statements</span>
+            <div class="lecture-meta">
+              <small>if, else, switch, ternary, truthy/falsy</small>
+            </div>
+          </a>
+          <a href="lecture8.html" class="sidebar-link">
+            <i class="fas fa-arrows-rotate"></i>
+            <span>Lecture 8: Loops in JavaScript</span>
+            <div class="lecture-meta">
+              <small>for, while, do...while, for...of, for...in</small>
+            </div>
+          </a>
+          <a href="lecture9.html" class="sidebar-link">
+            <i class="fas fa-list-ul"></i>
+            <span>Lecture 9: Arrays in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, spread, rest, destructuring</small>
+            </div>
+          </a>
+          <a href="lecture10.html" class="sidebar-link">
+            <i class="fas fa-font"></i>
+            <span>Lecture 10: Strings in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration</small>
+            </div>
+          </a>
+          <a href="lecture11.html" class="sidebar-link">
+            <i class="fas fa-cube"></i>
+            <span>Lecture 11: Objects in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Structure, methods, traversal</small>
+            </div>
+          </a>
+          <a href="lecture12.html" class="sidebar-link">
+            <i class="fas fa-code"></i>
+            <span>Lecture 12: Functions in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Declarations, expressions, advanced</small>
+            </div>
+          </a>
+          <a href="lecture13.html" class="sidebar-link">
+            <i class="fas fa-function"></i>
+            <span>Lecture 13: Function Types & this</span>
+            <div class="lecture-meta">
+              <small>Normal vs Arrow, this binding</small>
+            </div>
+          </a>
+          <a href="lecture14.html" class="sidebar-link">
+            <i class="fas fa-bolt"></i>
+            <span>Lecture 14: Event Handling</span>
+            <div class="lecture-meta">
+              <small>Events, delegation, optimization</small>
+            </div>
+          </a>
+          <a href="lecture15.html" class="sidebar-link">
+            <i class="fas fa-sitemap"></i>
+            <span>Lecture 15: DOM - Document Object Model</span>
+            <div class="lecture-meta">
+              <small>Select, traverse, modify, events, performance</small>
+            </div>
+          </a>
+          <a href="lecture16.html" class="sidebar-link">
+            <i class="fas fa-cogs"></i>
+            <span>Lecture 16: JavaScript Engine & Execution Context</span>
+            <div class="lecture-meta">
+              <small>Execution context, call stack, event loop</small>
+            </div>
+          </a>
+          <a href="lecture17.html" class="sidebar-link">
+            <i class="fas fa-hourglass-half"></i>
+            <span>Lecture 17: Asynchronous JavaScript</span>
+            <div class="lecture-meta">
+              <small>Callbacks, promises, async/await</small>
+            </div>
+          </a>
+          <a href="lecture18.html" class="sidebar-link">
+            <i class="fas fa-cubes"></i>
+            <span>Lecture 18: ES6 Modules</span>
+            <div class="lecture-meta">
+              <small>import, export, named and default</small>
+            </div>
+          </a>
+          <a href="lecture19.html" class="sidebar-link">
+            <i class="fas fa-triangle-exclamation"></i>
+            <span>Lecture 19: Error Handling</span>
+            <div class="lecture-meta">
+              <small>try, catch, finally, throw</small>
+            </div>
+          </a>
+          <a href="lecture20.html" class="sidebar-link">
+            <i class="fas fa-file-code"></i>
+            <span>Lecture 20: JSON in JavaScript</span>
+            <div class="lecture-meta">
+              <small>JSON.parse and JSON.stringify</small>
+            </div>
+          </a>
+          <a href="lecture21.html" class="sidebar-link">
+            <i class="fas fa-database"></i>
+            <span>Lecture 21: Browser Storage</span>
+            <div class="lecture-meta">
+              <small>localStorage and sessionStorage</small>
+            </div>
+          </a>
+          <a href="lecture22.html" class="sidebar-link active" aria-current="page">
+            <i class="fas fa-layer-group"></i>
+            <span>Lecture 22: Map and Set</span>
+            <div class="lecture-meta">
+              <small>Set and Map methods, unique values, key-value collections</small>
+            </div>
+          </a>
+          <a href="lecture23.html" class="sidebar-link">
+            <i class="fas fa-sitemap"></i>
+            <span>Lecture 23: Classes and Inheritance</span>
+            <div class="lecture-meta">
+              <small>class, extends, super, private fields</small>
+            </div>
+          </a>
+          <a href="lecture24.html" class="sidebar-link">
+            <i class="fas fa-calendar-days"></i>
+            <span>Lecture 24: Dates in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Date, timestamps, formatting</small>
+            </div>
+          </a>
+          <a href="lecture25.html" class="sidebar-link">
+            <i class="fas fa-rectangle-list"></i>
+            <span>Lecture 25: Forms and Validation</span>
+            <div class="lecture-meta">
+              <small>inputs, submit events, FormData</small>
+            </div>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              <span class="highlight">Lecture 22</span>
+              Map and Set
+            </h1>
+            <p class="hero-description">Use Set for unique values and Map for key-value collections. This lecture covers every Set and Map method with examples.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="content">
+        <div class="container">
+
+          <h2 class="section-title">Map and Set</h2>
+          <nav class="lesson-topics" aria-label="Lecture topics">
+            <a href="#set-basics">Set</a>
+            <a href="#set-methods">Set methods</a>
+            <a href="#set-composition">Set composition</a>
+            <a href="#map-basics">Map</a>
+            <a href="#map-methods">Map methods</a>
+            <a href="#map-demo">Live demo</a>
+            <a href="#map-practice">Practice</a>
+          </nav>
+
+          <section class="conditional-category lesson-anchor" id="set-basics">
+            <h3 class="category-title">Set: Unique Values</h3>
+            <div class="concept-card">
+              <div class="concept-header">
+                <div class="concept-icon"><i class="fas fa-layer-group"></i></div>
+                <div class="concept-info">
+                  <h3>A collection with no duplicates</h3>
+                  <p>A <code>Set</code> stores unique values. Adding the same value twice keeps one copy. Use it for tags, visited ids, and removing duplicates from an array.</p>
+                </div>
+              </div>
+              <div class="code-example">
+                <pre><code>const tags = new Set(["js", "dom", "js"]);
+tags.add("css");
+tags.delete("dom");
+
+console.log(tags.has("js")); // true
+console.log(tags.size); // 2
+console.log([...tags]); // ["js", "css"]
+
+const unique = [...new Set([1, 1, 2, 3])]; // [1, 2, 3]</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <section class="conditional-category lesson-anchor" id="set-methods">
+            <h3 class="category-title">All Set Methods</h3>
+            <p class="concept-content">A <code>Set</code> keeps insertion order. <code>add()</code> returns the same Set, so you can chain calls. <code>keys()</code> and <code>values()</code> both return the values, because a Set has no separate keys.</p>
+            <table class="lesson-table">
+              <thead>
+                <tr>
+                  <th>Method or property</th>
+                  <th>What it does</th>
+                  <th>Returns</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>new Set(iterable)</code></td><td>Creates a Set from an array, string, or other iterable</td><td>Set</td></tr>
+                <tr><td><code>add(value)</code></td><td>Adds a value if it is not already present</td><td>the same Set</td></tr>
+                <tr><td><code>has(value)</code></td><td>Checks whether the value is in the Set</td><td>boolean</td></tr>
+                <tr><td><code>delete(value)</code></td><td>Removes a value</td><td>boolean, true if it existed</td></tr>
+                <tr><td><code>clear()</code></td><td>Removes every value</td><td>undefined</td></tr>
+                <tr><td><code>size</code></td><td>Counts the values</td><td>number</td></tr>
+                <tr><td><code>forEach(callback)</code></td><td>Runs a function for each value</td><td>undefined</td></tr>
+                <tr><td><code>keys()</code></td><td>Iterates the values</td><td>iterator</td></tr>
+                <tr><td><code>values()</code></td><td>Iterates the values</td><td>iterator</td></tr>
+                <tr><td><code>entries()</code></td><td>Iterates <code>[value, value]</code> pairs</td><td>iterator</td></tr>
+                <tr><td><code>union(other)</code></td><td>Values in this Set, the other Set, or both</td><td>new Set</td></tr>
+                <tr><td><code>intersection(other)</code></td><td>Values that appear in both Sets</td><td>new Set</td></tr>
+                <tr><td><code>difference(other)</code></td><td>Values in this Set that are missing from the other</td><td>new Set</td></tr>
+                <tr><td><code>symmetricDifference(other)</code></td><td>Values in either Set, but not in both</td><td>new Set</td></tr>
+                <tr><td><code>isSubsetOf(other)</code></td><td>True when every value of this Set is in the other</td><td>boolean</td></tr>
+                <tr><td><code>isSupersetOf(other)</code></td><td>True when this Set contains every value of the other</td><td>boolean</td></tr>
+                <tr><td><code>isDisjointFrom(other)</code></td><td>True when the two Sets share no values</td><td>boolean</td></tr>
+              </tbody>
+            </table>
+
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>add(), has(), delete(), clear(), size</h4>
+                  <p>Use these to change and inspect one Set. <code>delete()</code> and <code>has()</code> tell you whether the value was present.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const tags = new Set();
+tags.add("js").add("dom").add("js");
+
+console.log(tags.has("js")); // true
+console.log(tags.delete("dom")); // true
+console.log(tags.delete("css")); // false
+console.log(tags.size); // 1
+
+tags.clear();
+console.log(tags.size); // 0</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>forEach(), keys(), values(), entries()</h4>
+                  <p>A Set callback receives <code>(value, value, set)</code>. The first two arguments are the same because a Set stores values only.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const tags = new Set(["js", "dom"]);
+
+tags.forEach((value) => {
+  console.log(value);
+});
+// js
+// dom
+
+console.log([...tags.keys()]); // ["js", "dom"]
+console.log([...tags.values()]); // ["js", "dom"]
+console.log([...tags.entries()]);
+// [["js", "js"], ["dom", "dom"]]
+
+for (const tag of tags) {
+  console.log(tag);
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="conditional-category lesson-anchor" id="set-composition">
+            <h3 class="category-title">Set Composition Methods</h3>
+            <div class="concept-card">
+              <div class="concept-header">
+                <div class="concept-icon"><i class="fas fa-object-group"></i></div>
+                <div class="concept-info">
+                  <h3>Compare two Sets without changing them</h3>
+                  <p><code>union()</code>, <code>intersection()</code>, <code>difference()</code>, and <code>symmetricDifference()</code> return a new Set. The three <code>is...Of()</code> methods return a boolean. The other argument should be a Set, or another set-like object such as a Map of keys.</p>
+                </div>
+              </div>
+              <div class="code-example">
+                <pre><code>const frontend = new Set(["html", "css", "js"]);
+const backend = new Set(["js", "node", "sql"]);
+
+console.log([...frontend.union(backend)]);
+// ["html", "css", "js", "node", "sql"]
+
+console.log([...frontend.intersection(backend)]);
+// ["js"]
+
+console.log([...frontend.difference(backend)]);
+// ["html", "css"]
+
+console.log([...frontend.symmetricDifference(backend)]);
+// ["html", "css", "node", "sql"]
+
+const basics = new Set(["html", "css"]);
+console.log(basics.isSubsetOf(frontend)); // true
+console.log(frontend.isSupersetOf(basics)); // true
+console.log(basics.isDisjointFrom(backend)); // true</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <section class="conditional-category lesson-anchor" id="map-basics">
+            <h3 class="category-title">Map: Any Value as a Key</h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Map vs object</h4>
+                  <p>A <code>Map</code> remembers insertion order and accepts any key, including objects. An object key is always a string or symbol.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const visits = new Map();
+visits.set("js", 2);
+visits.set("dom", 1);
+
+console.log(visits.get("js")); // 2
+console.log(visits.has("css")); // false
+
+for (const [topic, count] of visits) {
+  console.log(topic, count);
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="conditional-category lesson-anchor" id="map-methods">
+            <h3 class="category-title">All Map Methods</h3>
+            <p class="concept-content">A <code>Map</code> also keeps insertion order. Keys can be any value, including objects. <code>set()</code> returns the same Map, so you can chain calls. Object keys are compared by reference.</p>
+            <table class="lesson-table">
+              <thead>
+                <tr>
+                  <th>Method or property</th>
+                  <th>What it does</th>
+                  <th>Returns</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>new Map(iterable)</code></td><td>Creates a Map from <code>[key, value]</code> pairs</td><td>Map</td></tr>
+                <tr><td><code>Map.groupBy(items, callback)</code></td><td>Groups array items into a Map of arrays</td><td>Map</td></tr>
+                <tr><td><code>set(key, value)</code></td><td>Adds or updates a key</td><td>the same Map</td></tr>
+                <tr><td><code>get(key)</code></td><td>Reads the value for a key</td><td>value, or undefined</td></tr>
+                <tr><td><code>has(key)</code></td><td>Checks whether the key exists</td><td>boolean</td></tr>
+                <tr><td><code>delete(key)</code></td><td>Removes a key</td><td>boolean, true if it existed</td></tr>
+                <tr><td><code>clear()</code></td><td>Removes every entry</td><td>undefined</td></tr>
+                <tr><td><code>size</code></td><td>Counts the entries</td><td>number</td></tr>
+                <tr><td><code>getOrInsert(key, defaultValue)</code></td><td>Returns the value, or inserts and returns the default</td><td>value</td></tr>
+                <tr><td><code>getOrInsertComputed(key, callback)</code></td><td>Same idea, but computes the default only when needed</td><td>value</td></tr>
+                <tr><td><code>forEach(callback)</code></td><td>Runs a function for each entry</td><td>undefined</td></tr>
+                <tr><td><code>keys()</code></td><td>Iterates the keys</td><td>iterator</td></tr>
+                <tr><td><code>values()</code></td><td>Iterates the values</td><td>iterator</td></tr>
+                <tr><td><code>entries()</code></td><td>Iterates <code>[key, value]</code> pairs</td><td>iterator</td></tr>
+              </tbody>
+            </table>
+
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>set(), get(), has(), delete(), clear(), size</h4>
+                  <p>These are the everyday Map methods. <code>get()</code> returns <code>undefined</code> when the key is missing, so use <code>has()</code> if you need to tell a missing key from a stored <code>undefined</code>.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const roles = new Map();
+roles.set("lavi", "editor").set("asha", "admin");
+
+console.log(roles.get("asha")); // "admin"
+console.log(roles.get("ben")); // undefined
+console.log(roles.has("lavi")); // true
+console.log(roles.delete("lavi")); // true
+console.log(roles.size); // 1
+
+roles.clear();
+console.log(roles.size); // 0</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>forEach(), keys(), values(), entries()</h4>
+                  <p>A Map callback receives <code>(value, key, map)</code>. Spreading a Map gives the same pairs as <code>entries()</code>.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const roles = new Map([
+  ["lavi", "editor"],
+  ["asha", "admin"],
+]);
+
+roles.forEach((role, name) => {
+  console.log(name, role);
+});
+// lavi editor
+// asha admin
+
+console.log([...roles.keys()]); // ["lavi", "asha"]
+console.log([...roles.values()]); // ["editor", "admin"]
+console.log([...roles.entries()]);
+// [["lavi", "editor"], ["asha", "admin"]]
+
+for (const [name, role] of roles) {
+  console.log(name, role);
+}</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>getOrInsert() and getOrInsertComputed()</h4>
+                  <p>Use these when a missing key should get a default value. <code>getOrInsertComputed()</code> runs the callback only if the key is missing, which is better for expensive defaults such as a new array or Set.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const counts = new Map([["js", 2]]);
+console.log(counts.getOrInsert("js", 0)); // 2
+console.log(counts.getOrInsert("css", 0)); // 0
+console.log(counts.get("css")); // 0
+
+const groups = new Map();
+groups.getOrInsertComputed("js", () => []).push("arrays");
+groups.getOrInsertComputed("js", () => []).push("loops");
+console.log(groups.get("js")); // ["arrays", "loops"]</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Map.groupBy()</h4>
+                  <p><code>Map.groupBy()</code> is a static method. The callback returns the group key. Unlike <code>Object.groupBy()</code>, the key can be any value, including a number or object.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const students = [
+  { name: "Asha", track: "frontend" },
+  { name: "Ben", track: "backend" },
+  { name: "Lavi", track: "frontend" },
+];
+
+const byTrack = Map.groupBy(students, (student) => student.track);
+console.log(byTrack.get("frontend").map((student) => student.name));
+// ["Asha", "Lavi"]</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Object keys vs Map keys</h4>
+                  <p>Two different objects are two different Map keys, even if they look the same. An object used as a Map key is stored as that object, not as the string <code>"[object Object]"</code>.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const userA = { id: 1 };
+const userB = { id: 1 };
+const scores = new Map();
+
+scores.set(userA, 90);
+console.log(scores.get(userA)); // 90
+console.log(scores.get(userB)); // undefined
+console.log(scores.has(userA)); // true</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>WeakMap and WeakSet</h4>
+                  <p><code>WeakMap</code> has <code>set()</code>, <code>get()</code>, <code>has()</code>, and <code>delete()</code>. <code>WeakSet</code> has <code>add()</code>, <code>has()</code>, and <code>delete()</code>. They hold objects weakly, so they do not prevent garbage collection. They have no <code>size</code>, <code>clear()</code>, or iteration.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const visits = new WeakMap();
+const seen = new WeakSet();
+const button = document.querySelector("button");
+
+visits.set(button, 1);
+seen.add(button);
+console.log(visits.get(button)); // 1
+console.log(seen.has(button)); // true</code></pre>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="conditional-category lesson-anchor" id="map-demo">
+            <h3 class="category-title">Live Set and Map Demo</h3>
+            <p class="concept-content">Add a tag to grow the Set and Map. Then use <code>has()</code>, <code>delete()</code>, and <code>clear()</code> on the same collections.</p>
+            <div class="demo-panel">
+              <label class="demo-label">Tag
+                <input class="demo-input" id="set-demo-input" placeholder="css" />
+              </label>
+              <div class="demo-actions">
+                <button type="button" class="demo-button" id="set-demo-add">Add tag</button>
+                <button type="button" class="demo-button secondary" id="set-demo-has">Has tag</button>
+                <button type="button" class="demo-button secondary" id="set-demo-delete">Delete tag</button>
+                <button type="button" class="demo-button secondary" id="set-demo-clear">Clear all</button>
+              </div>
+              <pre class="demo-output" id="set-demo-output"></pre>
+            </div>
+          </section>
+
+          <section class="conditional-category lesson-anchor" id="map-practice">
+            <h3 class="category-title">Practice</h3>
+            <div class="conditional-cards">
+              <article class="conditional-card">
+                <h4>1. How do you unique an array?</h4>
+                <details class="lesson-answer">
+                  <summary>Show answer</summary>
+                  <p><code>[...new Set(items)]</code></p>
+                </details>
+              </article>
+              <article class="conditional-card">
+                <h4>2. Why use Map instead of an object for counts?</h4>
+                <details class="lesson-answer">
+                  <summary>Show answer</summary>
+                  <p>A Map keeps insertion order, has a reliable <code>size</code>, and does not mix count keys with object prototype names.</p>
+                </details>
+              </article>
+              <article class="conditional-card">
+                <h4>3. What does <code>frontend.intersection(backend)</code> return?</h4>
+                <details class="lesson-answer">
+                  <summary>Show answer</summary>
+                  <p>A new Set with the values that appear in both Sets. The original Sets stay unchanged.</p>
+                </details>
+              </article>
+              <article class="conditional-card">
+                <h4>4. When should you use <code>getOrInsertComputed()</code>?</h4>
+                <details class="lesson-answer">
+                  <summary>Show answer</summary>
+                  <p>When a missing key needs a default, and creating that default is expensive. The callback runs only if the key is missing.</p>
+                </details>
+              </article>
+            </div>
+          </section>
+
+        </div>
+      </section>
+    </main>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2024 Tech Dev Guru. Empowering developers worldwide.</p>
+      </div>
+    </footer>
+
+    <script src="lectures-new.js"></script>
+    <script src="lecture22.js"></script>
+  </body>
+</html>

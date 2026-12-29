@@ -1,0 +1,227 @@
+@import url("lecture7.css");
+
+.lesson-topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.lesson-topics a {
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.5rem;
+  background: #ecefff;
+  color: #353b87;
+  text-underline-offset: 0.18em;
+}
+
+.lesson-topics a:hover {
+  background: #dfe5ff;
+}
+
+.lesson-anchor {
+  scroll-margin-top: 6rem;
+}
+
+.lesson-table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.lesson-table th,
+.lesson-table td {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #dce1f0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.lesson-table thead {
+  background: #eef0ff;
+}
+
+.lesson-answer {
+  margin-top: 0.75rem;
+}
+
+.lesson-answer summary {
+  width: fit-content;
+  color: #353b87;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.lesson-answer[open] summary {
+  margin-bottom: 0.5rem;
+}
+
+.lesson-topics a:focus-visible,
+.lesson-answer summary:focus-visible,
+.demo-button:focus-visible,
+.demo-input:focus-visible,
+.demo-select:focus-visible,
+.demo-textarea:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 3px;
+}
+
+.demo-panel {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #dce1f0;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.demo-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.demo-label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+
+.demo-input,
+.demo-select,
+.demo-textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #c7cbea;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+.demo-textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.demo-button {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #c7cbea;
+  border-radius: 0.5rem;
+  background: #ecefff;
+  color: #353b87;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.demo-button.secondary {
+  background: #fff;
+}
+
+.demo-output {
+  min-height: 3.5rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: #1a202c;
+  color: #e2e8f0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.demo-error {
+  color: #c53030;
+  font-weight: 600;
+}
+
+.demo-ok {
+  color: #276749;
+  font-weight: 600;
+}
+
+.demo-list {
+  display: grid;
+  gap: 0.4rem;
+  padding-left: 1.1rem;
+}
+
+.proto-diagram {
+  margin: 1rem 0 1.5rem;
+  padding: 1rem;
+  border: 1px solid #dce1f0;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.proto-diagram figcaption {
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.proto-chain {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proto-chain li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #dce1f0;
+  border-radius: 0.5rem;
+  background: #f7f8ff;
+}
+
+.proto-chain li + li {
+  position: relative;
+  margin-top: 0.85rem;
+}
+
+.proto-chain li + li::before {
+  content: "[[Prototype]]";
+  position: absolute;
+  top: -1.15rem;
+  left: 0.85rem;
+  color: #353b87;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.proto-chain-match {
+  border-color: #667eea;
+  background: #ecefff;
+}
+
+.proto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.proto-box {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.75rem;
+  border: 1px solid #dce1f0;
+  border-radius: 0.5rem;
+  background: #f7f8ff;
+}
+
+.proto-box strong {
+  color: #353b87;
+}
+
+.proto-note {
+  margin-top: 0.75rem;
+  color: #4a5568;
+}
