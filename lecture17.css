@@ -1,0 +1,107 @@
+@import url("lecture7.css");
+
+.async-topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.async-topics a {
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.5rem;
+  background: #ecefff;
+  color: #353b87;
+  text-underline-offset: 0.18em;
+}
+
+.async-topics a:hover {
+  background: #dfe5ff;
+}
+
+.async-anchor {
+  scroll-margin-top: 6rem;
+}
+
+.async-table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.async-table th,
+.async-table td {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #dce1f0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.async-table thead {
+  background: #eef0ff;
+}
+
+.async-answer {
+  margin-top: 0.75rem;
+}
+
+.async-answer summary {
+  width: fit-content;
+  color: #353b87;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.async-answer[open] summary {
+  margin-bottom: 0.5rem;
+}
+
+.async-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.async-controls[hidden] {
+  display: none;
+}
+
+#async-order-output {
+  width: 100%;
+  min-height: 6.5rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.5rem;
+  background: #1a202c;
+  color: #e2e8f0;
+  white-space: pre-wrap;
+}
+
+#run-async-order,
+.async-copy {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #c7cbea;
+  border-radius: 0.5rem;
+  background: #ecefff;
+  color: #353b87;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.async-copy {
+  margin-bottom: 0.65rem;
+  font-size: 0.85rem;
+}
+
+.async-topics a:focus-visible,
+.async-answer summary:focus-visible,
+.async-copy:focus-visible,
+#run-async-order:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 3px;
+}

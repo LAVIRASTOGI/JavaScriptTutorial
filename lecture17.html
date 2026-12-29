@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>  - JavaScript Tutorial Lecture 17 | Asynchronous JavaScript</title>
+    <link rel="stylesheet" href="lecture17.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+         <i class="fas fa-code"></i><span>Tech Dev Guru</span>
+        </div>
+        <button type="button" class="sidebar-toggle" aria-label="Open lectures" aria-controls="sidebar" aria-expanded="false">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>JavaScript Tutorial Series</h3>
+        <button type="button" class="close-sidebar" aria-label="Close lectures">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h4>Getting Started</h4>
+          <a href="index.html" class="sidebar-link">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <h4>Core Concepts</h4>
+          <a href="lecture1.html" class="sidebar-link ">
+            <i class="fas fa-play"></i>
+            <span>Lecture 1: JavaScript Introduction</span>
+            <div class="lecture-meta">
+              <small>What is JavaScript, Features, History</small>
+            </div>
+          </a>
+          <a href="lecture2.html" class="sidebar-link">
+            <i class="fas fa-play-circle"></i>
+            <span>Lecture 2: JavaScript Execution</span>
+            <div class="lecture-meta">
+              <small>Browser, HTML, Node.js</small>
+            </div>
+          </a>
+          <a href="lecture3.html" class="sidebar-link">
+            <i class="fas fa-server"></i>
+            <span>Lecture 3: Architecture & Rendering</span>
+            <div class="lecture-meta">
+              <small>Client-Server, Render Process</small>
+            </div>
+          </a>
+          <a href="lecture4.html" class="sidebar-link">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Lecture 4: Async Programming</span>
+            <div class="lecture-meta">
+              <small>Promises, Async/Await, Event Loop</small>
+            </div>
+          </a>
+          <a href="lecture5.html" class="sidebar-link">
+            <i class="fas fa-box"></i>
+            <span>Lecture 5: JavaScript Variables</span>
+            <div class="lecture-meta">
+              <small>Variables, Data Types, Dynamic Typing</small>
+            </div>
+          </a>
+          <a href="lecture6.html" class="sidebar-link">
+            <i class="fas fa-box"></i>
+            <span>Lecture 6: JavaScript Operators</span>
+            <div class="lecture-meta">
+              <small>Operators, Arithmetic, Comparison</small>
+            </div>
+          </a>
+          <a href="lecture7.html" class="sidebar-link">
+            <i class="fas fa-code-branch"></i>
+            <span>Lecture 7: Conditional Statements</span>
+            <div class="lecture-meta">
+              <small>if, else, switch, ternary, truthy/falsy</small>
+            </div>
+          </a>
+          <a href="lecture8.html" class="sidebar-link">
+            <i class="fas fa-arrows-rotate"></i>
+            <span>Lecture 8: Loops in JavaScript</span>
+            <div class="lecture-meta">
+              <small>for, while, do...while, for...of, for...in</small>
+            </div>
+          </a>
+          <a href="lecture9.html" class="sidebar-link">
+            <i class="fas fa-list-ul"></i>
+            <span>Lecture 9: Arrays in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration patterns</small>
+            </div>
+          </a>
+          <a href="lecture10.html" class="sidebar-link">
+            <i class="fas fa-font"></i>
+            <span>Lecture 10: Strings in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration</small>
+            </div>
+          </a>
+          <a href="lecture11.html" class="sidebar-link">
+            <i class="fas fa-cube"></i>
+            <span>Lecture 11: Objects in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Structure, methods, traversal</small>
+            </div>
+          </a>
+          <a href="lecture12.html" class="sidebar-link">
+            <i class="fas fa-code"></i>
+            <span>Lecture 12: Functions in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Declarations, expressions, advanced</small>
+            </div>
+          </a>
+          <a href="lecture13.html" class="sidebar-link">
+            <i class="fas fa-function"></i>
+            <span>Lecture 13: Function Types & this</span>
+            <div class="lecture-meta">
+              <small>Normal vs Arrow, this binding</small>
+            </div>
+          </a>
+          <a href="lecture14.html" class="sidebar-link">
+            <i class="fas fa-bolt"></i>
+            <span>Lecture 14: Event Handling</span>
+            <div class="lecture-meta">
+              <small>Events, delegation, optimization</small>
+            </div>
+          </a>
+          <a href="lecture15.html" class="sidebar-link">
+            <i class="fas fa-sitemap"></i>
+            <span>Lecture 15: DOM - Document Object Model</span>
+            <div class="lecture-meta">
+              <small>Select, traverse, modify, events, performance</small>
+            </div>
+          </a>
+          <a href="lecture16.html" class="sidebar-link">
+            <i class="fas fa-cogs"></i>
+            <span>Lecture 16: JavaScript Engine & Execution Context</span>
+            <div class="lecture-meta">
+              <small>Execution context, call stack, event loop</small>
+            </div>
+          </a>
+          <a href="lecture17.html" class="sidebar-link active" aria-current="page">
+            <i class="fas fa-hourglass-half" aria-hidden="true"></i>
+            <span>Lecture 17: Asynchronous JavaScript</span>
+            <div class="lecture-meta">
+              <small>Callbacks, promises, async/await</small>
+            </div>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="hero-content">
+            <h1 class="hero-title"><span class="highlight">Lecture 17</span> Asynchronous JavaScript</h1>
+            <p class="hero-description">
+              Follow a task from nested callbacks to a promise chain and then to
+              <code>async</code>/<code>await</code>. Practice handling errors,
+              coordinating requests, and predicting what runs first.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="content">
+        <div class="container">
+          <h2 class="section-title">Asynchronous JavaScript</h2>
+          <nav class="async-topics" aria-label="Lecture topics">
+            <a href="#async-basics">Execution order</a>
+            <a href="#callback-hell">Callback hell</a>
+            <a href="#promises">Promises</a>
+            <a href="#promise-chains"><code>.then()</code> and <code>.catch()</code></a>
+            <a href="#async-await">Async/await</a>
+            <a href="#promise-combinations">Promise methods</a>
+            <a href="#practical-examples">Practical examples</a>
+            <a href="#interview-questions">Interview questions</a>
+          </nav>
+
+          <section class="conditional-category async-anchor" id="async-basics" aria-labelledby="async-basics-title">
+            <h3 class="category-title" id="async-basics-title">What Runs First?</h3>
+            <div class="conditional-card async-order">
+              <div class="conditional-header">
+                <h4>Current Code, Promise Handlers, and Timers</h4>
+                <p>
+                  While an operation such as a network request is pending,
+                  JavaScript can run other code.
+                  Synchronous statements finish first. The handler of the
+                  already fulfilled promise runs as a microtask. The timer
+                  callback runs in a later task, even with a delay of zero.
+                </p>
+              </div>
+              <div class="code-example">
+                <pre><code>console.log('Start');
+setTimeout(() => console.log('Timer'), 0);
+Promise.resolve().then(() => console.log('Promise handler'));
+console.log('End');
+
+// Start → End → Promise handler → Timer</code></pre>
+              </div>
+              <div class="async-controls" id="async-order-demo" hidden>
+                <button type="button" id="run-async-order">Run example</button>
+                <pre id="async-order-output" role="status" aria-label="Example output">Output appears here.</pre>
+              </div>
+            </div>
+          </section>
+
+          <section class="conditional-category async-anchor" id="callback-hell" aria-labelledby="callback-hell-title">
+            <h3 class="category-title" id="callback-hell-title">Callbacks and Callback Hell</h3>
+            <div class="concept-content">
+              <p>
+                A callback is a function passed to another function. In this example,
+                each asynchronous step calls its callback with an error or a result.
+                Checkout depends on loading the user, then the cart, then the payment.
+              </p>
+            </div>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Nested Callbacks</h4>
+                  <p>As dependent steps accumulate, the nesting and error checks make the flow harder to follow.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>function later(value, done) {
+  setTimeout(() => done(null, value), 20);
+}
+
+later({ id: 7 }, (userError, user) => {
+  if (userError) return console.error(userError.message);
+
+  later({ userId: user.id, total: 30 }, (cartError, cart) => {
+    if (cartError) return console.error(cartError.message);
+
+    later({ paid: cart.total }, (paymentError, receipt) => {
+      if (paymentError) return console.error(paymentError.message);
+      console.log('Paid:', receipt.paid); // Paid: 30
+    });
+  });
+});</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>The Same Checkout as a Promise Chain</h4>
+                  <p>Return each promise so the next step waits for its result. One final handler catches failures from the chain.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>function later(value) {
+  return new Promise(resolve => {
+    setTimeout(() => resolve(value), 20);
+  });
+}
+
+later({ id: 7 })
+  .then(user => later({ userId: user.id, total: 30 }))
+  .then(cart => later({ paid: cart.total }))
+  .then(receipt => console.log('Paid:', receipt.paid))
+  .catch(error => console.error(error.message));
+// Paid: 30</code></pre>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="conditional-category async-anchor" id="promises" aria-labelledby="promises-title">
+            <h3 class="category-title" id="promises-title">Promises and Their States</h3>
+            <div class="concept-content">
+              <p>
+                A promise represents the eventual outcome of an operation. It starts
+                pending and can settle once, either fulfilled with a value or rejected
+                with a reason. Use an <code>Error</code> object to describe a failure.
+              </p>
+            </div>
+            <table class="async-table" aria-labelledby="promises-title">
+              <thead><tr><th scope="col">State</th><th scope="col">Meaning</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Pending</th><td>The promise has yet to settle.</td></tr>
+                <tr><th scope="row">Fulfilled</th><td>The result is available to a fulfillment handler.</td></tr>
+                <tr><th scope="row">Rejected</th><td>The failure reason is available to a rejection handler.</td></tr>
+              </tbody>
+            </table>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Create and Settle a Promise</h4>
+                  <p>The executor passed to <code>new Promise()</code> runs immediately. This executor schedules a stock check to finish later.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>function checkStock(inStock) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (inStock) {
+        resolve('Item available');
+      } else {
+        reject(new Error('Out of stock'));
+      }
+    }, 30);
+  });
+}
+
+checkStock(true).then(console.log).catch(console.error);
+checkStock(false)
+  .then(console.log)
+  .catch(error => console.log(error.message));
+// Item available
+// Out of stock</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Turn a Callback API Into a Promise</h4>
+                  <p>Wrap the error-first callback and route its error to <code>reject()</code> or its value to <code>resolve()</code>.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>function readName(id, done) {
+  setTimeout(() => {
+    if (id !== 7) return done(new Error('User missing'));
+    done(null, 'Lavi');
+  }, 20);
+}
+
+function readNameAsync(id) {
+  return new Promise((resolve, reject) => {
+    readName(id, (error, name) => {
+      if (error) return reject(error);
+      resolve(name);
+    });
+  });
+}
+
+readNameAsync(7).then(console.log).catch(console.error);
+// Lavi</code></pre>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="conditional-category async-anchor" id="promise-chains" aria-labelledby="promise-chains-title">
+            <h3 class="category-title" id="promise-chains-title">Handling Promises with .then(), .catch(), and .finally()</h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>.then() Passes a Result Forward</h4>
+                  <p>Each <code>.then()</code> returns a new promise. A returned value becomes its fulfillment value. A returned promise controls when it settles.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>function doubleLater(number) {
+  return new Promise(resolve => {
+    setTimeout(() => resolve(number * 2), 20);
+  });
+}
+
+Promise.resolve(5)
+  .then(number => {
+    return doubleLater(number);
+  })
+  .then(number => number + 1)
+  .then(console.log);
+// 11</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>.catch() Can Recover</h4>
+                  <p>A thrown error in a handler rejects the next promise. If a catch handler returns a fallback, the chain continues with that value.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>Promise.resolve('invalid JSON')
+  .then(text => JSON.parse(text))
+  .catch(error => {
+    console.log(error.name); // SyntaxError
+    return { name: 'Guest' };
+  })
+  .then(user => console.log(user.name)); // Guest</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>.finally() Runs After Either Outcome</h4>
+                  <p>Use it for cleanup, such as ending a loading state. The original outcome passes through unless the cleanup throws or returns a rejected promise.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>let loading = true;
+
+Promise.reject(new Error('Request failed'))
+  .finally(() => {
+    loading = false;
+    console.log('Loading:', loading); // Loading: false
+  })
+  .catch(error => console.log(error.message)); // Request failed</code></pre>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="conditional-category async-anchor" id="async-await" aria-labelledby="async-await-title">
+            <h3 class="category-title" id="async-await-title">Async and Await</h3>
+            <div class="concept-content">
+              <p>
+                An <code>async</code> function always returns a promise. Inside it,
+                <code>await</code> pauses that function until the awaited result is
+                ready. The rest of the program can keep running. An awaited rejection
+                throws at the <code>await</code> line, where <code>try</code>/<code>catch</code>
+                can handle it.
+              </p>
+            </div>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Checkout with async/await</h4>
+                  <p>Await each dependent step before reading its result.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>function later(value) {
+  return new Promise(resolve => setTimeout(() => resolve(value), 20));
+}
+
+async function checkout() {
+  const user = await later({ id: 7 });
+  const cart = await later({ userId: user.id, total: 30 });
+  const receipt = await later({ paid: cart.total });
+  return receipt.paid;
+}
+
+checkout()
+  .then(total => console.log('Paid:', total))
+  .catch(error => console.error(error.message));
+// Paid: 30</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Handle Failure and Clean Up</h4>
+                  <p>This function returns a fallback on failure and clears the loading flag in either case.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>let loading = false;
+
+async function loadProfile() {
+  loading = true;
+  try {
+    return await Promise.reject(new Error('Profile unavailable'));
+  } catch (error) {
+    console.log(error.message); // Profile unavailable
+    return { name: 'Guest' };
+  } finally {
+    loading = false;
+  }
+}
+
+loadProfile().then(profile => {
+  console.log(profile.name, loading); // Guest false
+});</code></pre>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="conditional-category async-anchor" id="promise-combinations" aria-labelledby="promise-combinations-title">
+            <h3 class="category-title" id="promise-combinations-title">Working with Multiple Promises</h3>
+            <table class="async-table" aria-labelledby="promise-combinations-title">
+              <thead><tr><th scope="col">Method</th><th scope="col">Use it when</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>Promise.all()</code></th><td>You need every result. Results keep input order, and the combined promise rejects when an input rejects.</td></tr>
+                <tr><th scope="row"><code>Promise.allSettled()</code></th><td>You want the status and result or reason for each input in input order.</td></tr>
+                <tr><th scope="row"><code>Promise.race()</code></th><td>You want the outcome of the first input to settle, whether it fulfills or rejects.</td></tr>
+                <tr><th scope="row"><code>Promise.any()</code></th><td>You want the first successful value. If every input rejects, it rejects with an <code>AggregateError</code>.</td></tr>
+              </tbody>
+            </table>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Load Two Independent Results Together</h4>
+                  <p>Start both operations before waiting. Even though the cart finishes first, <code>Promise.all()</code> puts the user result first.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>function load(value, delay) {
+  return new Promise(resolve => setTimeout(() => resolve(value), delay));
+}
+
+async function loadDashboard() {
+  const [user, cart] = await Promise.all([
+    load('Lavi', 40),
+    load('2 items', 10),
+  ]);
+  console.log(user, cart); // Lavi 2 items
+}
+
+loadDashboard().catch(console.error);</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Keep Partial Results</h4>
+                  <p>When the profile succeeds and suggestions fail, <code>allSettled()</code> lets you inspect both outcomes.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const profile = Promise.resolve('Profile loaded');
+const suggestions = Promise.reject(new Error('Suggestions unavailable'));
+
+Promise.allSettled([profile, suggestions]).then(results => {
+  for (const result of results) {
+    if (result.status === 'fulfilled') {
+      console.log(result.value);
+    } else {
+      console.log(result.reason.message);
+    }
+  }
+});
+// Profile loaded
+// Suggestions unavailable</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>First Settlement and First Success</h4>
+                  <p>The cache misses before the server responds. Compare how <code>race()</code> and <code>any()</code> handle that early rejection.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const cache = Promise.reject(new Error('Cache miss'));
+const server = new Promise(resolve => {
+  setTimeout(() => resolve('Server data'), 20);
+});
+
+Promise.race([cache, server])
+  .then(console.log)
+  .catch(error => console.log(error.message)); // Cache miss
+
+Promise.any([cache, server])
+  .then(console.log)
+  .catch(console.error); // Server data on fulfillment</code></pre>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="conditional-category async-anchor" id="practical-examples" aria-labelledby="practical-examples-title">
+            <h3 class="category-title" id="practical-examples-title">Practical Examples</h3>
+            <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Fetch JSON and Check the HTTP Status</h4>
+                  <p>
+                    Check <code>response.ok</code> before reading the body. This
+                    example uses a data URL for JSON and a simulated 404 so both
+                    paths can run without an external API.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>async function getJson(url, request = fetch) {
+  const response = await request(url);
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+  return response.json();
+}
+
+async function demo() {
+  const user = await getJson('data:application/json,%7B%22name%22%3A%22Lavi%22%7D');
+  console.log(user.name); // Lavi
+
+  const missing = async () => new Response(null, { status: 404 });
+  try {
+    await getJson('/missing', missing);
+  } catch (error) {
+    console.log(error.message); // HTTP 404
+  }
+}
+
+demo().catch(console.error);</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Load Several Records with map()</h4>
+                  <p><code>map()</code> creates the array of promises. <code>Promise.all()</code> waits for the results together.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>function loadUser(id) {
+  return new Promise(resolve => {
+    setTimeout(() => resolve({ id, name: `User ${id}` }), 20);
+  });
+}
+
+async function loadUsers(ids) {
+  const users = await Promise.all(ids.map(loadUser));
+  console.log(users.map(user => user.name));
+}
+
+loadUsers([2, 5]).catch(console.error);
+// ['User 2', 'User 5']</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Run Jobs One at a Time</h4>
+                  <p>Use <code>for...of</code> with <code>await</code> when each job should finish before the next one starts.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>function saveDraft(id) {
+  console.log('Saving:', id);
+  return new Promise(resolve => {
+    setTimeout(() => resolve(`Saved: ${id}`), 20);
+  });
+}
+
+async function saveDrafts(ids) {
+  for (const id of ids) {
+    console.log(await saveDraft(id));
+  }
+}
+
+saveDrafts([1, 2]).catch(console.error);
+// Saving: 1 → Saved: 1 → Saving: 2 → Saved: 2</code></pre>
+                </div>
+              </div>
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Retry a Failed Read Once</h4>
+                  <p>Pass a function so each attempt starts a fresh operation. If the second attempt fails, that error reaches the caller.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>async function readWithRetry(read) {
+  try {
+    return await read();
+  } catch (error) {
+    console.log(error.message);
+    return read();
+  }
+}
+
+let attempts = 0;
+async function readProfile() {
+  attempts++;
+  if (attempts === 1) throw new Error('Temporary failure');
+  return 'Profile loaded';
+}
+
+readWithRetry(readProfile).then(console.log).catch(console.error);
+// Temporary failure
+// Profile loaded</code></pre>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="conditional-category async-anchor" id="interview-questions" aria-labelledby="interview-title">
+            <h3 class="category-title" id="interview-title">Practice and Interview Questions</h3>
+            <div class="conditional-cards">
+              <article class="conditional-card">
+                <h4>1. What Is Callback Hell?</h4>
+                <details class="async-answer">
+                  <summary>Show answer</summary>
+                  <p>It is deeply nested callback code, often caused by steps that depend on previous results. A promise chain expresses those steps in sequence and allows one final rejection handler.</p>
+                </details>
+              </article>
+              <article class="conditional-card">
+                <h4>2. What Are the Three Promise States?</h4>
+                <details class="async-answer">
+                  <summary>Show answer</summary>
+                  <p>Pending, fulfilled, and rejected. A fulfilled or rejected promise is settled. Later calls to its executor's resolve or reject functions have no effect.</p>
+                </details>
+              </article>
+              <article class="conditional-card">
+                <h4>3. Predict the Console Order</h4>
+                <div class="code-example">
+                  <pre><code>console.log('A');
+setTimeout(() => console.log('B'), 0);
+Promise.resolve().then(() => console.log('C'));
+console.log('D');</code></pre>
+                </div>
+                <details class="async-answer">
+                  <summary>Show answer</summary>
+                  <p><code>A, D, C, B</code>. The current code runs first, followed by the promise microtask and then the timer task.</p>
+                </details>
+              </article>
+              <article class="conditional-card">
+                <h4>4. What Happens When .then() Forgets to Return?</h4>
+                <div class="code-example">
+                  <pre><code>Promise.resolve(2)
+  .then(n => { Promise.resolve(n * 3); })
+  .then(console.log);</code></pre>
+                </div>
+                <details class="async-answer">
+                  <summary>Show answer</summary>
+                  <p>It prints <code>undefined</code>. Return <code>Promise.resolve(n * 3)</code>, or use the expression body <code>n =&gt; Promise.resolve(n * 3)</code>, to pass <code>6</code> to the next handler.</p>
+                </details>
+              </article>
+              <article class="conditional-card">
+                <h4>5. Can .catch() Turn a Rejection Into Success?</h4>
+                <details class="async-answer">
+                  <summary>Show answer</summary>
+                  <p>Yes. Returning a value fulfills the promise returned by <code>.catch()</code>. Throw an error from the handler to keep the chain rejected.</p>
+                  <div class="code-example">
+                    <pre><code>Promise.reject(new Error('Offline'))
+  .catch(() => 'Cached data')
+  .then(console.log); // Cached data</code></pre>
+                  </div>
+                </details>
+              </article>
+              <article class="conditional-card">
+                <h4>6. What Does an async Function Return?</h4>
+                <details class="async-answer">
+                  <summary>Show answer</summary>
+                  <p>It returns a promise. A returned value fulfills that promise, and an uncaught error rejects it.</p>
+                  <div class="code-example">
+                    <pre><code>async function getScore() {
+  return 42;
+}
+getScore().then(console.log); // 42</code></pre>
+                  </div>
+                </details>
+              </article>
+              <article class="conditional-card">
+                <h4>7. How Do You Wait for Async Work on Every Item?</h4>
+                <details class="async-answer">
+                  <summary>Show answer</summary>
+                  <p>Use <code>for...of</code> with <code>await</code> for sequential work, or <code>await Promise.all(items.map(task))</code> for independent work. <code>forEach()</code> returns <code>undefined</code> and ignores the promises returned by its callbacks.</p>
+                </details>
+              </article>
+              <article class="conditional-card">
+                <h4>8. Does Promise.all() Cancel the Other Tasks?</h4>
+                <details class="async-answer">
+                  <summary>Show answer</summary>
+                  <p>The combined promise rejects if an input rejects. The other operations can continue. Cancellation requires support from the operations themselves, such as passing an <code>AbortSignal</code> to <code>fetch()</code>.</p>
+                </details>
+              </article>
+              <article class="conditional-card">
+                <h4>9. Does fetch() Reject on a 404?</h4>
+                <details class="async-answer">
+                  <summary>Show answer</summary>
+                  <p>An HTTP 404 normally fulfills the fetch promise with a response. Check <code>response.ok</code> or <code>response.status</code> to handle it. A network failure can reject the promise.</p>
+                </details>
+              </article>
+              <article class="conditional-card">
+                <h4>10. When Do You Choose any() or race()?</h4>
+                <details class="async-answer">
+                  <summary>Show answer</summary>
+                  <p>Use <code>any()</code> when you want the first successful result. Use <code>race()</code> when the first outcome matters, even if it is a rejection.</p>
+                </details>
+              </article>
+            </div>
+          </section>
+
+          <p class="concept-content">
+            Further reading on <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises">using promises</a>,
+            <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise">Promise methods</a>,
+            and <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function">async functions</a>.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <footer class="footer">
+      <div class="container">
+        <p>  ? JavaScript Tutorial Series</p>
+      </div>
+    </footer>
+
+    <script src="lecture17.js"></script>
+  </body>
+</html>

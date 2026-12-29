@@ -1,4 +1,4 @@
-/* Lecture 16 | Tech Dev Guru
+/* Lecture 16 |  
    All demos are local, dependency-free and run in the browser. */
 "use strict";
 
