@@ -27,6 +27,7 @@
       </div>
     </header>
 
+    <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <h3>JavaScript Tutorial Series</h3>
@@ -46,7 +47,7 @@
 
         <div class="nav-section">
           <h4>Core Concepts</h4>
-          <a href="lecture1.html" class="sidebar-link">
+          <a href="lecture1.html" class="sidebar-link ">
             <i class="fas fa-play"></i>
             <span>Lecture 1: JavaScript Introduction</span>
             <div class="lecture-meta">
@@ -82,10 +83,10 @@
             </div>
           </a>
           <a href="lecture6.html" class="sidebar-link">
-            <i class="fas fa-calculator"></i>
+            <i class="fas fa-box"></i>
             <span>Lecture 6: JavaScript Operators</span>
             <div class="lecture-meta">
-              <small>Arithmetic, Comparison, Logical, Assignment</small>
+              <small>Operators, Arithmetic, Comparison</small>
             </div>
           </a>
           <a href="lecture7.html" class="sidebar-link">
@@ -151,6 +152,13 @@
               <small>Select, traverse, modify, events, performance</small>
             </div>
           </a>
+          <a href="lecture16.html" class="sidebar-link">
+            <i class="fas fa-cogs"></i>
+            <span>Lecture 16: JavaScript Engine & Execution Context</span>
+            <div class="lecture-meta">
+              <small>Execution context, call stack, event loop</small>
+            </div>
+          </a>
         </div>
       </nav>
     </aside>
@@ -164,8 +172,8 @@
               Arrays in JavaScript
             </h1>
             <p class="hero-description">
-              Learn array creation, mutation vs non-mutation methods, iteration
-              techniques, and practical patterns.
+              Learn how to add, transform, search, and summarize array values.
+              Study method implementations and try the practice questions.
             </p>
           </div>
         </div>
@@ -174,6 +182,12 @@
       <section class="content" id="content">
         <div class="container">
           <h2 class="section-title">Array Basics</h2>
+          <nav class="array-topics" aria-label="Array lesson topics">
+            <a href="#array-callbacks">Callback methods</a>
+            <a href="#array-methods">Method quick reference</a>
+            <a href="#array-polyfills">Polyfills</a>
+            <a href="#array-practice">Practice questions</a>
+          </nav>
 
           <div class="concept-card">
             <div class="concept-header">
@@ -191,50 +205,316 @@ const b = ["a", "b", "c"];
 // Constructor (less common)
 const c = new Array(3); // [empty x 3]
 const d = Array.of(1, 2, 3);
-const e = Array.from("hello"); // ["h","e","l","l","o"]</code></pre>
+const e = Array.from("hello"); // ["h","e","l","l","o"]
+
+// Check whether a value is an array
+console.log(Array.isArray(d)); // true
+console.log(Array.isArray("hello")); // false</code></pre>
             </div>
           </div>
+
+          <section class="conditional-category array-topic-target" id="array-callbacks" aria-labelledby="array-callbacks-title">
+            <h3 class="category-title" id="array-callbacks-title">
+              <i class="fas fa-code" aria-hidden="true"></i> Array Callback Methods
+            </h3>
+            <div class="concept-content">
+              <p>
+                A callback is a function you pass to another function. Most of
+                these methods pass <code>(value, index, array)</code> to the
+                callback. <code>reduce()</code> passes the accumulator first.
+              </p>
+            </div>
+            <div class="conditional-cards">
+              <div class="conditional-card array">
+                <div class="conditional-header">
+                  <h4>forEach()</h4>
+                  <p>
+                    Runs an action for each present element. Use it for work
+                    such as logging. The method returns <code>undefined</code>
+                    and ignores the callback's return value.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const names = ['Asha', 'Ben'];
+const result = names.forEach((name, index) => {
+  console.log(`${index + 1}. ${name}`);
+});
+// 1. Asha
+// 2. Ben
+console.log(result); // undefined</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card array">
+                <div class="conditional-header">
+                  <h4>map()</h4>
+                  <p>
+                    Builds a new array from the values returned by the callback.
+                    Each present input element has a corresponding output at
+                    the same index.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const prices = [10, 15, 20];
+const doubled = prices.map(price => price * 2);
+console.log(doubled); // [20, 30, 40]
+console.log(prices); // [10, 15, 20]</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card array">
+                <div class="conditional-header">
+                  <h4>filter()</h4>
+                  <p>
+                    Builds a new array containing the elements whose callback
+                    result is truthy. When no elements pass, it returns an
+                    empty array.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const scores = [85, 42, 91, 70];
+const passing = scores.filter(score => score >= 75);
+console.log(passing); // [85, 91]</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card array">
+                <div class="conditional-header">
+                  <h4>reduce() and reduceRight()</h4>
+                  <p>
+                    Combines elements into one result. Each callback returns the
+                    accumulator for the next call. Use an initial value such as
+                    <code>0</code> for sums. Without one, the first present
+                    element seeds the accumulator. An array with no present
+                    elements throws a <code>TypeError</code> if no seed is supplied.
+                    <code>reduceRight()</code> starts from the end of the array.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const prices = [5, 10, 3];
+const sum = (total, price) => total + price;
+
+console.log(prices.reduce(sum, 0)); // 18
+console.log([].reduce(sum, 0)); // 0
+
+const letters = ['a', 'b', 'c'];
+const reverse = letters.reduceRight((text, letter) => text + letter, '');
+console.log(reverse); // 'cba'</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card array">
+                <div class="conditional-header">
+                  <h4>find()</h4>
+                  <p>
+                    Returns the first element that passes the test and stops
+                    searching. It returns <code>undefined</code> when nothing
+                    matches. Use <code>findIndex()</code> to get the position.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const users = [
+  { id: 1, name: 'Asha' },
+  { id: 2, name: 'Ben' },
+];
+const user = users.find(item => item.id === 2);
+console.log(user.name); // 'Ben'
+console.log(users.find(item => item.id === 3)); // undefined</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card array">
+                <div class="conditional-header">
+                  <h4>some()</h4>
+                  <p>
+                    Returns <code>true</code> as soon as one element passes the
+                    test. It returns <code>false</code> if nothing passes,
+                    including when the array is empty.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const marks = [81, 42, 95];
+console.log(marks.some(mark => mark &lt; 50)); // true
+console.log(marks.some(mark => mark > 100)); // false</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card array">
+                <div class="conditional-header">
+                  <h4>every()</h4>
+                  <p>
+                    Checks that all present elements pass. It stops at the first
+                    failure. On an empty array it returns <code>true</code>
+                    because no element failed the test.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const marks = [81, 42, 95];
+console.log(marks.every(mark => mark >= 50)); // false
+console.log(marks.every(mark => mark >= 0)); // true</code></pre>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="conditional-category array-topic-target" id="array-methods" aria-labelledby="array-methods-title">
+            <h3 class="category-title" id="array-methods-title">
+              <i class="fas fa-list-ul" aria-hidden="true"></i> Array Method Quick Reference
+            </h3>
+            <table class="array-lesson-table" aria-labelledby="array-methods-title">
+              <thead>
+                <tr><th scope="col">Task</th><th scope="col">Methods</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Run an action for each element</th>
+                  <td><code>forEach()</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Transform, select, or combine values</th>
+                  <td><code>map()</code>, <code>filter()</code>, <code>reduce()</code>, <code>reduceRight()</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Find a matching value or index</th>
+                  <td><code>find()</code>, <code>findIndex()</code>, <code>findLast()</code>, <code>findLastIndex()</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Test whether any or all values pass</th>
+                  <td><code>some()</code>, <code>every()</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Read an index or look up a value</th>
+                  <td><code>at()</code>, <code>includes()</code>, <code>indexOf()</code>, <code>lastIndexOf()</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Add, remove, or replace elements in place</th>
+                  <td><code>push()</code>, <code>pop()</code>, <code>shift()</code>, <code>unshift()</code>, <code>splice()</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Copy a range or combine arrays</th>
+                  <td><code>slice()</code>, <code>concat()</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Sort, reverse, or fill in place</th>
+                  <td><code>sort()</code>, <code>reverse()</code>, <code>fill()</code>, <code>copyWithin()</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Reorder or edit a copy</th>
+                  <td><code>toSorted()</code>, <code>toReversed()</code>, <code>toSpliced()</code>, <code>with()</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Flatten arrays or build a string</th>
+                  <td><code>flat()</code>, <code>flatMap()</code>, <code>join()</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Create or check an array</th>
+                  <td><code>Array.from()</code>, <code>Array.of()</code>, <code>Array.isArray()</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
           <div class="conditional-category">
             <h3 class="category-title">
               <i class="fas fa-wrench"></i> Core Methods
-              <span class="category-subtitle">Mutating vs Non-mutating</span>
+              <span class="category-subtitle">Add, remove, and copy elements</span>
             </h3>
             <div class="conditional-cards">
               <div class="conditional-card array">
                 <div class="conditional-header">
-                  <h4>Mutating</h4>
-                  <p>Change the original array</p>
+                  <h4>push() and pop()</h4>
+                  <p>
+                    Both change the original array. <code>push()</code> adds
+                    elements at the end and returns the new length.
+                    <code>pop()</code> removes and returns the last element.
+                    On an empty array, <code>pop()</code> returns
+                    <code>undefined</code>.
+                  </p>
                 </div>
                 <div class="code-example">
-                  <pre><code>const nums = [1,2,3];
-nums.push(4);       // [1,2,3,4]
-nums.pop();         // [1,2,3]
-nums.unshift(0);    // [0,1,2,3]
-nums.shift();       // [1,2,3]
-nums.splice(1, 1);  // remove at index 1 → [1,3]
-nums.reverse();     // reverse in place
-nums.sort();        // sort in place (lexicographic by default)</code></pre>
+                  <pre><code>const fruits = ["apple", "pear"];
+
+console.log(fruits.push("banana")); // 3
+// fruits is now ["apple", "pear", "banana"]
+
+console.log(fruits.pop()); // "banana"
+console.log(fruits); // ["apple", "pear"]</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card array">
+                <div class="conditional-header">
+                  <h4>unshift() and shift()</h4>
+                  <p>
+                    Both change the original array. <code>unshift()</code>
+                    adds elements at the start and returns the new length.
+                    <code>shift()</code> removes and returns the first element,
+                    or <code>undefined</code> when the array is empty.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const queue = ["Ben", "Cara"];
+
+console.log(queue.unshift("Asha")); // 3
+// queue is now ["Asha", "Ben", "Cara"]
+
+console.log(queue.shift()); // "Asha"
+console.log(queue); // ["Ben", "Cara"]</code></pre>
                 </div>
               </div>
 
               <div class="conditional-card">
                 <div class="conditional-header">
-                  <h4>Non-mutating</h4>
-                  <p>Return new arrays or values</p>
+                  <h4>slice()</h4>
+                  <p>
+                    <code>slice(start, end)</code> returns a shallow copy of
+                    part of the array. It includes <code>start</code> and
+                    stops before <code>end</code>. Negative indices count
+                    from the end. The original array stays the same.
+                  </p>
                 </div>
                 <div class="code-example">
-                  <pre><code>const arr = [1,2,3,4];
-const doubled = arr.map(x => x * 2);     // [2,4,6,8]
-const evens = arr.filter(x => x % 2 === 0); // [2,4]
-const sum = arr.reduce((a,b) => a + b, 0);  // 10
-const firstEven = arr.find(x => x % 2 === 0); // 2
-const idx = arr.findIndex(x => x === 3);     // 2
-const sliced = arr.slice(1,3); // [2,3]
-const joined = arr.join("-"); // "1-2-3-4"
-const hasEven = arr.some(x => x % 2 === 0); // true
-const allPositive = arr.every(x => x > 0);  // true
-const flat = [1, [2, [3]]].flat(2); // [1,2,3]</code></pre>
+                  <pre><code>const scores = [10, 20, 30, 40];
+
+console.log(scores.slice(1, 3)); // [20, 30]
+console.log(scores.slice(-2)); // [30, 40]
+console.log(scores); // [10, 20, 30, 40]</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card array">
+                <div class="conditional-header">
+                  <h4>splice()</h4>
+                  <p>
+                    <code>splice(start, deleteCount, ...items)</code> edits
+                    the original array and returns the removed elements in an
+                    array. <code>deleteCount</code> is how many to remove.
+                    Use <code>0</code> to insert without removing anything.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const colors = ["red", "green", "blue"];
+
+const removed = colors.splice(1, 1);
+console.log(removed); // ["green"]
+
+colors.splice(1, 0, "yellow"); // insert
+colors.splice(1, 1, "orange"); // replace
+console.log(colors); // ["red", "orange", "blue"]</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>join() and flat()</h4>
+                  <p>
+                    <code>join()</code> combines elements into a string.
+                    <code>flat()</code> unwraps nested arrays up to the specified depth.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>console.log([1, 2, 3, 4].join('-')); // '1-2-3-4'
+console.log([1, [2, [3]]].flat(2)); // [1, 2, 3]</code></pre>
                 </div>
               </div>
 
@@ -290,9 +570,51 @@ for (const [i,v] of arr.entries()) console.log(i, v);</code></pre>
             <h3 class="category-title">
               <i class="fas fa-toolbox"></i>
               More Array Methods
-              <span class="category-subtitle">Less obvious but powerful</span>
             </h3>
             <div class="conditional-cards">
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>at(), includes(), and Index Lookups</h4>
+                  <p>
+                    Use <code>at(-1)</code> for the last element and
+                    <code>includes()</code> to check whether a value is
+                    present. <code>indexOf()</code> and <code>lastIndexOf()</code>
+                    return the first or last matching index, or <code>-1</code>
+                    if the value is missing.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const colors = ["red", "blue", "red"];
+
+console.log(colors.at(-1)); // "red"
+console.log(colors.includes("blue")); // true
+console.log(colors.indexOf("red")); // 0
+console.log(colors.lastIndexOf("red")); // 2
+console.log(colors.indexOf("green")); // -1</code></pre>
+                </div>
+              </div>
+
+              <div class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Sort, Reverse, and Edit a Copy</h4>
+                  <p>
+                    <code>toSorted()</code>, <code>toReversed()</code>,
+                    <code>toSpliced()</code>, and <code>with()</code> each
+                    return a new array and preserve the original. Use
+                    <code>with(index, value)</code> to replace one element.
+                  </p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const nums = [10, 2, 5];
+
+console.log(nums.toSorted((a, b) => a - b)); // [2, 5, 10]
+console.log(nums.toReversed()); // [5, 2, 10]
+console.log(nums.toSpliced(1, 1, 8)); // [10, 8, 5]
+console.log(nums.with(0, 42)); // [42, 2, 5]
+console.log(nums); // [10, 2, 5]</code></pre>
+                </div>
+              </div>
+
               <div class="conditional-card">
                 <div class="conditional-header">
                   <h4>fill, copyWithin</h4>
@@ -301,7 +623,7 @@ for (const [i,v] of arr.entries()) console.log(i, v);</code></pre>
                 <div class="code-example">
                   <pre><code>const a = [1,2,3,4,5];
 a.fill(0, 1, 4);        // [1,0,0,0,5]
-a.copyWithin(0, 3);     // copy from index 3 to start → [0,0,5,0,5]</code></pre>
+a.copyWithin(0, 3);     // copy from index 3 to start → [0,5,0,0,5]</code></pre>
                 </div>
               </div>
 
@@ -319,15 +641,19 @@ const chars = words.flatMap(w => w.split(""));
 
               <div class="conditional-card">
                 <div class="conditional-header">
-                  <h4>sort with comparator</h4>
-                  <p>Always provide a comparator for numbers</p>
+                  <h4>sort() and reverse()</h4>
+                  <p>
+                    Both reorder the original array. Use a comparator to
+                    sort numbers by value.
+                  </p>
                 </div>
                 <div class="code-example">
                   <pre><code>const nums = [10, 2, 5];
 nums.sort();           // [10,2,5] (lexicographic)
 nums.sort((a,b)=>a-b); // [2,5,10] (numeric)
+nums.reverse();        // [10,5,2]
 
-// stable sort with key
+// Sort objects by a numeric property
 const items = [{n:2},{n:10},{n:5}];
 items.sort((a,b)=>a.n-b.n);</code></pre>
                 </div>
@@ -544,16 +870,356 @@ const allAdmins = users.filter(u => u.role === 'admin');
 const janeIndex = users.findIndex(u => u.name === 'Jane');
 // 1
 
+// Find the last match and its index
+const lastAdmin = users.findLast(u => u.role === 'admin');
+console.log(lastAdmin.name); // 'Bob'
+const lastIndex = users.findLastIndex(u => u.role === 'admin');
+console.log(lastIndex); // 2
+
 // Check existence
 const hasAdmin = users.some(u => u.role === 'admin');
 // true
 
-const allAdmins = users.every(u => u.role === 'admin');
+const allAreAdmins = users.every(u => u.role === 'admin');
 // false</code></pre>
                 </div>
               </div>
             </div>
           </div>
+
+          <section class="conditional-category array-topic-target" id="array-polyfills" aria-labelledby="array-polyfills-title">
+            <h3 class="category-title" id="array-polyfills-title">
+              <i class="fas fa-code" aria-hidden="true"></i> Polyfills for Array Callback Methods
+            </h3>
+            <div class="conditional-card array-polyfill">
+              <div class="conditional-header">
+                <h4>Implement the Seven Methods with Loops</h4>
+                <p>
+                  These teaching implementations cover ordinary arrays and
+                  array-like objects. Run the whole example to compare the
+                  results. In <code>arrayPolyfills.map.call(scores, callback)</code>,
+                  <code>scores</code> becomes the array the method reads.
+                </p>
+              </div>
+              <p>
+                Each loop reads the starting length once. For most methods,
+                <code>index in source</code> skips a missing slot.
+                <code>find()</code> reads every index up to the first match,
+                including empty slots. <code>map()</code> preserves those gaps
+                in its result.
+              </p>
+              <details class="array-answer">
+                <summary>Show all seven implementations</summary>
+                <pre><code>"use strict";
+
+// Shared setup for array and array-like receivers.
+function prepareIteration(receiver, callback) {
+  if (receiver === null || receiver === undefined) {
+    throw new TypeError("An array-like receiver is required");
+  }
+
+  const source = Object(receiver);
+  const size = +source.length;
+  const length = size &gt; 0
+    ? Math.min(Math.floor(size), Number.MAX_SAFE_INTEGER)
+    : 0;
+
+  if (typeof callback !== "function") {
+    throw new TypeError("The callback must be a function");
+  }
+
+  return { source, length };
+}
+
+const arrayPolyfills = {
+  forEach(callback, thisArg) {
+    const { source, length } = prepareIteration(this, callback);
+    for (let index = 0; index &lt; length; index++) {
+      if (index in source) {
+        Reflect.apply(callback, thisArg, [source[index], index, source]);
+      }
+    }
+  },
+
+  map(callback, thisArg) {
+    const { source, length } = prepareIteration(this, callback);
+    const result = new Array(length);
+    for (let index = 0; index &lt; length; index++) {
+      if (index in source) {
+        result[index] = Reflect.apply(callback, thisArg, [
+          source[index], index, source,
+        ]);
+      }
+    }
+    return result;
+  },
+
+  filter(callback, thisArg) {
+    const { source, length } = prepareIteration(this, callback);
+    const result = [];
+    for (let index = 0; index &lt; length; index++) {
+      if (!(index in source)) continue;
+      const value = source[index];
+      if (Reflect.apply(callback, thisArg, [value, index, source])) {
+        result.push(value);
+      }
+    }
+    return result;
+  },
+
+  reduce(callback, initialValue) {
+    const { source, length } = prepareIteration(this, callback);
+    let index = 0;
+    let accumulator = initialValue;
+
+    // An omitted initial value uses the first present element.
+    if (arguments.length &lt; 2) {
+      while (index &lt; length &amp;&amp; !(index in source)) index++;
+      if (index === length) {
+        throw new TypeError("Reduce needs an initial value for an empty array");
+      }
+      accumulator = source[index];
+      index++;
+    }
+
+    for (; index &lt; length; index++) {
+      if (index in source) {
+        accumulator = callback(accumulator, source[index], index, source);
+      }
+    }
+    return accumulator;
+  },
+
+  find(callback, thisArg) {
+    const { source, length } = prepareIteration(this, callback);
+    for (let index = 0; index &lt; length; index++) {
+      // Read each index, including empty slots.
+      const value = source[index];
+      if (Reflect.apply(callback, thisArg, [value, index, source])) {
+        return value;
+      }
+    }
+    return undefined;
+  },
+
+  some(callback, thisArg) {
+    const { source, length } = prepareIteration(this, callback);
+    for (let index = 0; index &lt; length; index++) {
+      if (index in source &amp;&amp;
+          Reflect.apply(callback, thisArg, [source[index], index, source])) {
+        return true;
+      }
+    }
+    return false;
+  },
+
+  every(callback, thisArg) {
+    const { source, length } = prepareIteration(this, callback);
+    for (let index = 0; index &lt; length; index++) {
+      if (index in source &amp;&amp;
+          !Reflect.apply(callback, thisArg, [source[index], index, source])) {
+        return false;
+      }
+    }
+    return true;
+  },
+};
+
+const scores = [10, 20, 30];
+const visits = [];
+const forEachResult = arrayPolyfills.forEach.call(scores, n =&gt; visits.push(n));
+console.log(visits, forEachResult); // [10, 20, 30] undefined
+console.log(arrayPolyfills.map.call(scores, n =&gt; n * 2)); // [20, 40, 60]
+console.log(arrayPolyfills.filter.call(scores, n =&gt; n &gt;= 20)); // [20, 30]
+console.log(arrayPolyfills.reduce.call(scores, (sum, n) =&gt; sum + n, 0)); // 60
+console.log(arrayPolyfills.find.call(scores, n =&gt; n &gt;= 20)); // 20
+console.log(arrayPolyfills.some.call(scores, n =&gt; n &gt; 20)); // true
+console.log(arrayPolyfills.every.call(scores, n =&gt; n &gt; 20)); // false
+
+// Call this helper to install a method only when it is missing.
+function installArrayPolyfills() {
+  for (const [name, implementation] of Object.entries(arrayPolyfills)) {
+    if (!(name in Array.prototype)) {
+      Object.defineProperty(Array.prototype, name, {
+        value: implementation,
+        configurable: true,
+        writable: true,
+      });
+    }
+  }
+}</code></pre>
+              </details>
+            </div>
+            <p class="concept-content">
+              For callback arguments and sparse array behavior, see the
+              <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#iterative_methods">MDN reference for array callback methods</a>.
+            </p>
+          </section>
+
+          <section class="conditional-category array-topic-target" id="array-practice" aria-labelledby="array-practice-title">
+            <h3 class="category-title" id="array-practice-title">
+              <i class="fas fa-question-circle" aria-hidden="true"></i> Array Practice Questions
+            </h3>
+            <div class="conditional-cards">
+              <article class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Does return Stop forEach()?</h4>
+                  <p>Predict the value of <code>seen</code> and the return value of <code>forEach()</code>.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const seen = [];
+const result = [1, 2, 3].forEach(n => {
+  if (n === 2) return;
+  seen.push(n);
+});
+console.log(seen, result);</code></pre>
+                </div>
+                <details class="array-answer">
+                  <summary>Show answer</summary>
+                  <p>
+                    The output is <code>[1, 3] undefined</code>. The return
+                    finishes the callback for <code>2</code>. The next callback
+                    still runs.
+                  </p>
+                </details>
+              </article>
+
+              <article class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Sum the Squares of the Even Numbers</h4>
+                  <p>Use <code>filter()</code>, <code>map()</code>, and <code>reduce()</code> on <code>[1, 2, 3, 4, 5]</code>.</p>
+                </div>
+                <details class="array-answer">
+                  <summary>Show answer</summary>
+                  <pre><code>const sum = [1, 2, 3, 4, 5]
+  .filter(n => n % 2 === 0)
+  .map(n => n * n)
+  .reduce((total, n) => total + n, 0);
+
+console.log(sum); // 20</code></pre>
+                </details>
+              </article>
+
+              <article class="conditional-card">
+                <div class="conditional-header">
+                  <h4>First Match, All Matches, and No Match</h4>
+                  <p>
+                    Given <code>[3, 6, 8]</code>, get the first even number, all
+                    even numbers, and the index of a number greater than 10.
+                  </p>
+                </div>
+                <details class="array-answer">
+                  <summary>Show answer</summary>
+                  <pre><code>const numbers = [3, 6, 8];
+const isEven = n => n % 2 === 0;
+console.log(numbers.find(isEven)); // 6
+console.log(numbers.filter(isEven)); // [6, 8]
+console.log(numbers.findIndex(n => n > 10)); // -1</code></pre>
+                </details>
+              </article>
+
+              <article class="conditional-card">
+                <div class="conditional-header">
+                  <h4>some() and every() on an Empty Array</h4>
+                  <p>Predict both results and how many times the callbacks run.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>let calls = 0;
+console.log([].some(() => { calls++; return true; }));
+console.log([].every(() => { calls++; return false; }));
+console.log(calls);</code></pre>
+                </div>
+                <details class="array-answer">
+                  <summary>Show answer</summary>
+                  <p>
+                    The output is <code>false</code>, <code>true</code>,
+                    <code>0</code>. An empty array has no passing element and
+                    no failing element, so neither callback runs.
+                  </p>
+                </details>
+              </article>
+
+              <article class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Count How Often Each Value Appears</h4>
+                  <p>Use <code>reduce()</code> to count the items in <code>['red', 'blue', 'red']</code>.</p>
+                </div>
+                <details class="array-answer">
+                  <summary>Show answer</summary>
+                  <pre><code>const colors = ['red', 'blue', 'red'];
+const counts = colors.reduce((map, color) => {
+  map.set(color, (map.get(color) ?? 0) + 1);
+  return map;
+}, new Map());
+
+console.log([...counts]); // [['red', 2], ['blue', 1]]</code></pre>
+                </details>
+              </article>
+
+              <article class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Compare slice() and splice()</h4>
+                  <p>Predict what the two methods return and what remains in <code>letters</code>.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const letters = ['a', 'b', 'c', 'd'];
+console.log(letters.slice(1, 3));
+console.log(letters.splice(1, 2, 'x'));
+console.log(letters);</code></pre>
+                </div>
+                <details class="array-answer">
+                  <summary>Show answer</summary>
+                  <p>
+                    Both calls return <code>['b', 'c']</code>.
+                    <code>slice()</code> copies that range, and <code>splice()</code>
+                    removes it and inserts <code>'x'</code>. The last line prints
+                    <code>['a', 'x', 'd']</code>.
+                  </p>
+                </details>
+              </article>
+
+              <article class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Sort Numbers in a New Array</h4>
+                  <p>Make a sorted copy of <code>[10, 2, 5]</code> in ascending numeric order.</p>
+                </div>
+                <details class="array-answer">
+                  <summary>Show answer</summary>
+                  <pre><code>const numbers = [10, 2, 5];
+const sorted = numbers.toSorted((a, b) => a - b);
+console.log(sorted); // [2, 5, 10]
+console.log(numbers); // [10, 2, 5]</code></pre>
+                  <p><code>[...numbers].sort((a, b) => a - b)</code> also sorts a copy.</p>
+                </details>
+              </article>
+
+              <article class="conditional-card">
+                <div class="conditional-header">
+                  <h4>Which Callbacks See an Empty Slot?</h4>
+                  <p>Predict the values in the final log. Index <code>0</code> of the input is empty.</p>
+                </div>
+                <div class="code-example">
+                  <pre><code>const values = [, 8];
+const doubled = values.map(n => n * 2);
+const visited = [];
+const match = values.find((n, i) => {
+  visited.push(i);
+  return n === 8;
+});
+console.log(0 in doubled, doubled[1], visited, match);</code></pre>
+                </div>
+                <details class="array-answer">
+                  <summary>Show answer</summary>
+                  <p>
+                    The output is <code>false 16 [0, 1] 8</code>.
+                    <code>map()</code> preserves the empty slot.
+                    <code>find()</code> passes <code>undefined</code> for that
+                    slot and then finds <code>8</code> at index <code>1</code>.
+                  </p>
+                </details>
+              </article>
+            </div>
+          </section>
 
           <div class="examples-section">
             <h3 class="section-title">Practical Examples</h3>

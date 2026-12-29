@@ -5,3 +5,59 @@
 .conditional-card.string::before {
   background: linear-gradient(45deg, #3b82f6, #8b5cf6);
 }
+
+.string-topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.string-topics a {
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  background: #ecefff;
+  color: #353b87;
+  text-underline-offset: 0.18em;
+}
+
+.string-topics a:hover {
+  background: #dfe5ff;
+}
+
+.string-topics a:focus-visible {
+  outline: 2px solid #353b87;
+  outline-offset: 2px;
+}
+
+.string-topic-target {
+  scroll-margin-top: 6rem;
+}
+
+.string-lesson-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.string-lesson-table caption {
+  padding-bottom: 0.4rem;
+  color: #4a5568;
+  font-weight: 600;
+  text-align: left;
+}
+
+.string-lesson-table th,
+.string-lesson-table td {
+  border: 1px solid #dce1f0;
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.string-lesson-table thead {
+  background: #eef0ff;
+}

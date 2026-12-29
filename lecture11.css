@@ -5,3 +5,132 @@
 .conditional-card.object::before {
   background: linear-gradient(45deg, #f59e0b, #eab308);
 }
+
+.object-topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.object-topics a {
+  padding: 0.45rem 0.75rem;
+  color: #353b87;
+  background: #ecefff;
+  border-radius: 0.5rem;
+  text-underline-offset: 0.18em;
+}
+
+.object-topics a:hover {
+  background: #dfe5ff;
+}
+
+.object-topics a:focus-visible,
+.object-answer summary:focus-visible {
+  outline: 2px solid #353b87;
+  outline-offset: 2px;
+}
+
+.object-topic-target {
+  scroll-margin-top: 6rem;
+}
+
+.object-chain {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border: 1px solid #dce1f0;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.object-chain figcaption {
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+
+.object-chain ol {
+  display: grid;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.object-chain li {
+  position: relative;
+  padding: 0.75rem;
+  border: 1px solid #dce1f0;
+  border-radius: 0.5rem;
+  background: #f6f7ff;
+  overflow-wrap: anywhere;
+}
+
+.object-chain li:not(:last-child)::after {
+  position: absolute;
+  inset-inline-start: calc(50% - 0.25rem);
+  bottom: -1rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid #4c51a8;
+  border-bottom: 2px solid #4c51a8;
+  transform: rotate(45deg);
+  content: "";
+}
+
+.object-chain .object-chain-match {
+  border-color: #676dcb;
+  background: #e9ecff;
+}
+
+.object-chain li span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 1100px) {
+  .object-chain ol {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .object-chain li:not(:last-child)::after {
+    inset-inline-start: auto;
+    right: -1rem;
+    bottom: calc(50% - 0.25rem);
+    transform: rotate(-45deg);
+  }
+}
+
+.object-descriptor-table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.object-descriptor-table th,
+.object-descriptor-table td {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #dce1f0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.object-descriptor-table thead {
+  background: #eef0ff;
+}
+
+.object-answer {
+  margin-top: 0.75rem;
+}
+
+.object-answer summary {
+  width: fit-content;
+  color: #353b87;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.object-answer[open] summary {
+  margin-bottom: 0.5rem;
+}

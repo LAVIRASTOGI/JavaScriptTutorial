@@ -5,3 +5,174 @@
 .conditional-card.func::before {
   background: linear-gradient(45deg, #06b6d4, #0ea5e9);
 }
+
+.scope-visualizer {
+  margin-top: 1.5rem;
+  transition: none;
+}
+
+.scope-visualizer:hover {
+  transform: none;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.scope-visualizer h4 {
+  font-size: 1.2rem;
+}
+
+.scope-visualizer > p {
+  margin-top: 0.25rem;
+  color: #4a5568;
+}
+
+.scope-scenarios,
+.scope-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.scope-visualizer button {
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid #c7cbea;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #373c8e;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.scope-visualizer button:hover {
+  background: #f0f2ff;
+}
+
+.scope-scenarios button[aria-pressed="true"],
+.scope-controls [data-scope-next] {
+  border-color: #4c51a8;
+  background: #4c51a8;
+  color: #fff;
+}
+
+.scope-visualizer button:disabled,
+.scope-visualizer button[aria-disabled="true"] {
+  border-color: #d9dce8;
+  background: #f5f6fb;
+  color: #687387;
+  cursor: default;
+}
+
+.scope-visualizer button:focus-visible,
+.scope-code:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.scope-grid,
+.scope-readout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.scope-visualizer h5,
+.scope-map figcaption {
+  margin-bottom: 0.4rem;
+  font-size: 0.925rem;
+  font-weight: 700;
+}
+
+.scope-code,
+.scope-output {
+  min-width: 0;
+  overflow: auto;
+  border-radius: 0.5rem;
+  background: #1a202c;
+  color: #e2e8f0;
+  font: 0.875rem/1.55 ui-monospace, Consolas, "Liberation Mono", monospace;
+}
+
+.scope-code {
+  padding-block: 0.65rem;
+}
+
+.scope-code-line {
+  display: block;
+  min-width: max-content;
+  min-height: 1.55em;
+  padding-inline: 0.65rem;
+  border-inline-start: 3px solid transparent;
+}
+
+.scope-code-line.is-current {
+  border-inline-start-color: #93c5fd;
+  background: #303b60;
+  color: #fff;
+}
+
+.scope-nodes {
+  display: grid;
+  gap: 1.4rem;
+  list-style: none;
+}
+
+.scope-node {
+  position: relative;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #d8dcf7;
+  border-radius: 0.5rem;
+  background: #f7f8ff;
+}
+
+.scope-node.is-current {
+  border-color: #6e76c6;
+  background: #e9edff;
+}
+
+.scope-node:not(:last-child)::after {
+  position: absolute;
+  inset-inline-start: calc(50% - 0.25rem);
+  bottom: -0.9rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid #6e76c6;
+  border-bottom: 2px solid #6e76c6;
+  transform: rotate(45deg);
+  content: "";
+}
+
+.scope-node strong,
+.scope-node code {
+  display: block;
+}
+
+.scope-node code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #373c8e;
+  font-size: 0.85rem;
+}
+
+.scope-caption {
+  padding: 0.75rem 0.9rem;
+  border-inline-start: 3px solid #6e76c6;
+  border-radius: 0.5rem;
+  background: #f3f5ff;
+}
+
+.scope-output {
+  min-height: 2.5rem;
+  padding: 0.6rem 0.75rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+[data-scope-position] {
+  color: #4a5568;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}

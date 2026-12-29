@@ -8,3 +8,84 @@
 .conditional-card.array::before {
   background: linear-gradient(45deg, #22c55e, #16a34a);
 }
+
+.array-topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.array-topics a {
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  background: #ecefff;
+  color: #353b87;
+  text-underline-offset: 0.18em;
+}
+
+.array-topics a:hover {
+  background: #dfe5ff;
+}
+
+.array-topics a:focus-visible,
+.array-answer summary:focus-visible {
+  outline: 2px solid #353b87;
+  outline-offset: 2px;
+}
+
+.array-topic-target {
+  scroll-margin-top: 6rem;
+}
+
+.array-lesson-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.array-lesson-table th,
+.array-lesson-table td {
+  border: 1px solid #dce1f0;
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.array-lesson-table thead {
+  background: #eef0ff;
+}
+
+.array-answer {
+  margin-top: 0.75rem;
+}
+
+.array-answer summary {
+  width: fit-content;
+  color: #353b87;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.array-answer[open] summary {
+  margin-bottom: 0.5rem;
+}
+
+.array-polyfill {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.array-answer > pre,
+.array-polyfill > pre {
+  margin-top: 0.75rem;
+  padding: 1rem;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: #1a202c;
+  color: #e2e8f0;
+  font: 0.9rem/1.6 "Courier New", monospace;
+}

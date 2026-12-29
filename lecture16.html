@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Learn how JavaScript engines run code. Follow execution contexts, the call stack, and the browser event loop in Lecture 16 of the Tech Dev Guru tutorial.">
+  <title>Tech Dev Guru | Lecture 16: JavaScript Engine &amp; Execution Context</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="lecture16.css">
+  <script src="lecture16.js" defer></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+      <span>Tech Dev Guru</span>
+    </a>
+    <span class="lecture-label">JavaScript Tutorial Series</span>
+    <div class="header-actions">
+      <button type="button" class="button quiet theme-toggle" id="theme-toggle">Dark mode</button>
+      <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-label="Open sidebar" aria-controls="sidebar"
+        aria-expanded="false">
+        <span aria-hidden="true">☰</span>
+      </button>
+    </div>
+  </header>
+  <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+  <div class="layout ">
+   <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-labelledby="sidebar-title">
+      <div class="sidebar-header">
+        <h3 id="sidebar-title">JavaScript Tutorial Series</h3>
+        <button type="button" class="close-sidebar" id="close-sidebar" aria-label="Close sidebar">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h4>Getting Started</h4>
+          <a href="index.html" class="sidebar-link">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <h4>Core Concepts</h4>
+          <a href="lecture1.html" class="sidebar-link ">
+            <i class="fas fa-play"></i>
+            <span>Lecture 1: JavaScript Introduction</span>
+            <div class="lecture-meta">
+              <small>What is JavaScript, Features, History</small>
+            </div>
+          </a>
+          <a href="lecture2.html" class="sidebar-link">
+            <i class="fas fa-play-circle"></i>
+            <span>Lecture 2: JavaScript Execution</span>
+            <div class="lecture-meta">
+              <small>Browser, HTML, Node.js</small>
+            </div>
+          </a>
+          <a href="lecture3.html" class="sidebar-link">
+            <i class="fas fa-server"></i>
+            <span>Lecture 3: Architecture & Rendering</span>
+            <div class="lecture-meta">
+              <small>Client-Server, Render Process</small>
+            </div>
+          </a>
+          <a href="lecture4.html" class="sidebar-link">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Lecture 4: Async Programming</span>
+            <div class="lecture-meta">
+              <small>Promises, Async/Await, Event Loop</small>
+            </div>
+          </a>
+          <a href="lecture5.html" class="sidebar-link">
+            <i class="fas fa-box"></i>
+            <span>Lecture 5: JavaScript Variables</span>
+            <div class="lecture-meta">
+              <small>Variables, Data Types, Dynamic Typing</small>
+            </div>
+          </a>
+          <a href="lecture6.html" class="sidebar-link">
+            <i class="fas fa-box"></i>
+            <span>Lecture 6: JavaScript Operators</span>
+            <div class="lecture-meta">
+              <small>Operators, Arithmetic, Comparison</small>
+            </div>
+          </a>
+          <a href="lecture7.html" class="sidebar-link">
+            <i class="fas fa-code-branch"></i>
+            <span>Lecture 7: Conditional Statements</span>
+            <div class="lecture-meta">
+              <small>if, else, switch, ternary, truthy/falsy</small>
+            </div>
+          </a>
+          <a href="lecture8.html" class="sidebar-link">
+            <i class="fas fa-arrows-rotate"></i>
+            <span>Lecture 8: Loops in JavaScript</span>
+            <div class="lecture-meta">
+              <small>for, while, do...while, for...of, for...in</small>
+            </div>
+          </a>
+          <a href="lecture9.html" class="sidebar-link">
+            <i class="fas fa-list-ul"></i>
+            <span>Lecture 9: Arrays in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration patterns</small>
+            </div>
+          </a>
+          <a href="lecture10.html" class="sidebar-link">
+            <i class="fas fa-font"></i>
+            <span>Lecture 10: Strings in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Basics, methods, iteration</small>
+            </div>
+          </a>
+          <a href="lecture11.html" class="sidebar-link">
+            <i class="fas fa-cube"></i>
+            <span>Lecture 11: Objects in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Structure, methods, traversal</small>
+            </div>
+          </a>
+          <a href="lecture12.html" class="sidebar-link">
+            <i class="fas fa-code"></i>
+            <span>Lecture 12: Functions in JavaScript</span>
+            <div class="lecture-meta">
+              <small>Declarations, expressions, advanced</small>
+            </div>
+          </a>
+          <a href="lecture13.html" class="sidebar-link">
+            <i class="fas fa-function"></i>
+            <span>Lecture 13: Function Types & this</span>
+            <div class="lecture-meta">
+              <small>Normal vs Arrow, this binding</small>
+            </div>
+          </a>
+          <a href="lecture14.html" class="sidebar-link">
+            <i class="fas fa-bolt"></i>
+            <span>Lecture 14: Event Handling</span>
+            <div class="lecture-meta">
+              <small>Events, delegation, optimization</small>
+            </div>
+          </a>
+          <a href="lecture15.html" class="sidebar-link">
+            <i class="fas fa-sitemap"></i>
+            <span>Lecture 15: DOM - Document Object Model</span>
+            <div class="lecture-meta">
+              <small>Select, traverse, modify, events, performance</small>
+            </div>
+          </a>
+          <a href="lecture16.html" class="sidebar-link active" aria-current="page">
+            <i class="fas fa-cogs"></i>
+            <span>Lecture 16: JavaScript Engine & Execution Context</span>
+            <div class="lecture-meta">
+              <small>Execution context, call stack, event loop</small>
+            </div>
+          </a>
+        </div>
+      </nav>
+    </aside>
+    <main>
+      <section id="intro" class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Lecture 16</p>
+          <h1>JavaScript Engine &amp; <span>Execution Context</span></h1>
+          <p class="lead">Follow JavaScript from source code to console output. See how engines prepare variables, run
+            functions, and work with the browser to schedule callbacks.</p>
+          <a class="button primary" href="#engine">Start lecture <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-visual" role="group" aria-label="From JavaScript source to execution context">
+          <div class="code-node"><strong>source.js</strong><code>var a = 41;<br>myFunction(a);</code></div>
+          <span class="connector" aria-hidden="true">↓</span>
+          <div class="engine-node">JavaScript Engine <small>Parser · Interpreter · Compiler</small></div>
+          <span class="connector" aria-hidden="true">↓</span>
+          <div class="context-node"><strong>Execution Context</strong>
+            <div><span>Bindings</span><span>Execution state</span></div>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" id="engine">
+        <h2 class="section-heading">What is a JavaScript engine?</h2>
+        <p>A JavaScript engine parses and executes JavaScript, compiles code when needed, and manages memory. On a given
+          JavaScript thread, one piece of code runs at a time. The runtime can coordinate other work through
+          asynchronous APIs and workers.</p>
+        <div class="cards three">
+          <article class="card">
+            <h3>V8</h3>
+            <p>Google Chrome, Edge and Node.js</p>
+          </article>
+          <article class="card">
+            <h3>SpiderMonkey</h3>
+            <p>Mozilla Firefox</p>
+          </article>
+          <article class="card">
+            <h3>JavaScriptCore</h3>
+            <p>Safari and Bun</p>
+          </article>
+        </div>
+        <div class="note"><strong>Teaching analogy</strong>
+          <p>Think of the engine as a translator and an executor: it understands our instructions and performs them
+            efficiently. A runtime provides the surrounding environment and APIs.</p>
+        </div>
+      </section>
+      <section class="lesson" id="pipeline">
+        <h2 class="section-heading">How JavaScript code runs</h2>
+        <div class="panel pipeline-panel">
+          <div class="pipeline" id="pipeline-steps" role="group" aria-label="Engine stages">
+            <button type="button" class="pipeline-step active" data-engine-step="0" aria-pressed="true"><b>Source
+                code</b><small>JavaScript text</small></button>
+            <span class="arrow" aria-hidden="true">→</span>
+            <button type="button" class="pipeline-step" data-engine-step="1" aria-pressed="false"><b>Lexer /
+                parser</b><small>Tokens → AST</small></button>
+            <span class="arrow" aria-hidden="true">→</span>
+            <button type="button" class="pipeline-step" data-engine-step="2"
+              aria-pressed="false"><b>Interpreter</b><small>Bytecode</small></button>
+            <span class="arrow" aria-hidden="true">→</span>
+            <button type="button" class="pipeline-step" data-engine-step="3" aria-pressed="false"><b>Execution &amp;
+                JIT</b><small>Run / optimize</small></button>
+          </div>
+          <div class="pipeline-detail" aria-live="polite">
+            <h3 id="engine-stage-title">Source code</h3>
+            <p id="engine-stage-text"></p>
+            <pre><code id="engine-stage-code"></code></pre>
+          </div>
+          <div class="engine-resources">
+            <div><strong>Call stack</strong><small>Tracks active execution</small></div>
+            <div><strong>Memory management</strong><small>Allocations and garbage collection</small></div>
+          </div>
+        </div>
+        <p class="muted">This diagram is a simplified engine model. Real engines use multiple tiers, and not every
+          function is optimized.</p>
+      </section>
+      <section class="lesson" id="ast">
+        <h2 class="section-heading">Tokenization and the Abstract Syntax Tree</h2>
+        <p>The lexer (or scanner) identifies tokens. The parser checks grammar and builds an AST — a tree representing
+          the program's structure.</p>
+        <div class="panel">
+          <h3>Tokenization</h3>
+          <pre><code>var a = 10;</code></pre>
+          <div class="tokens">
+            <div><code>var</code><small>Keyword</small></div>
+            <div><code>a</code><small>Identifier</small></div>
+            <div><code>=</code><small>Operator</small></div>
+            <div><code>10</code><small>Literal</small></div>
+            <div><code>;</code><small>Punctuator</small></div>
+          </div>
+          <h3>AST example</h3>
+          <pre><code>var result = a + b;</code></pre>
+          <div class="tree"
+            aria-label="Variable declaration contains identifier result and a binary addition expression">
+            <ul>
+              <li><span>VariableDeclaration: var</span>
+                <ul>
+                  <li><span>VariableDeclarator</span>
+                    <ul>
+                      <li><span class="tree-leaf">Identifier: result</span></li>
+                      <li><span>BinaryExpression: +</span>
+                        <ul>
+                          <li><span class="tree-leaf">Identifier: a</span></li>
+                          <li><span class="tree-leaf">Identifier: b</span></li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="note"><strong>Live demo</strong>
+          <p>Try <a href="https://astexplorer.net/" target="_blank" rel="noopener">AST Explorer</a> with the example.
+            Change <code>+</code> to <code>*</code> and observe the AST.</p>
+        </div>
+      </section>
+      <section class="lesson" id="jit">
+        <h2 class="section-heading">Interpreter and just-in-time compilation</h2>
+        <p>In V8, Ignition interprets bytecode. The engine collects runtime feedback and may use compilation tiers such
+          as Sparkplug, Maglev or TurboFan to produce machine code. Optimizations can be discarded if their assumptions
+          stop holding.</p>
+        <div class="panel jit-diagram">
+          <div class="diagram-box blue">Bytecode</div><span class="connector">↓</span>
+          <div class="diagram-box blue">Interpreter (Ignition)</div><span class="connector">↓</span>
+          <div class="branch">
+            <div><small>Regular code</small>
+              <div class="diagram-box">Interpret / execute</div>
+            </div>
+            <div><small>Eligible code</small>
+              <div class="diagram-box green">JIT compilation</div><span class="connector">↓</span>
+              <div class="diagram-box green">Machine code</div>
+            </div>
+          </div>
+        </div>
+        <pre><code>function add(a, b) {
+  return a + b;
+}
+
+for (let i = 0; i &lt; 10000; i++) {
+  add(10, 20);
+}</code></pre>
+        <p><strong>Interview takeaway:</strong> Modern JavaScript engines combine interpretation and compilation.
+          Frequently executed code may be optimized, but a fixed number of calls does not guarantee optimization.</p>
+      </section>
+      <section class="lesson" id="memory">
+        <h2 class="section-heading">Call stack, heap and garbage collection</h2>
+        <div class="panel memory-visual">
+          <div class="memory-column">
+            <h3>Call stack</h3><small>Last in, first out</small>
+            <div class="stack-demo"><span>greet() context</span><span>Global context</span></div>
+          </div>
+          <div class="memory-column">
+            <h3>Memory heap</h3><small>Dynamically allocated values</small>
+            <div class="heap-demo"><span>Object</span><span>Array</span><span>Function</span></div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Call stack</th>
+                <th>Memory heap</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Manages active function calls and execution frames</td>
+                <td>Provides storage for dynamically allocated objects</td>
+              </tr>
+              <tr>
+                <td>Frames are pushed and popped</td>
+                <td>Unreachable objects can be garbage collected</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">Memory placement is implementation-dependent; do not memorize a rule that all primitive values
+          must be on the stack.</p>
+        <h3>Garbage collection</h3>
+        <p>The engine automatically reclaims memory that is no longer reachable. Try removing the last reference to the
+          object.</p>
+        <div class="panel">
+          <div class="gc-code"><code>let user = { name: "Lavi" };</code><code id="gc-line"></code></div>
+          <div class="gc-diagram">
+            <div class="diagram-box blue" id="gc-ref">user</div><span id="gc-arrow" class="connector">↓</span>
+            <div class="diagram-box green" id="gc-object">{ name: "Lavi" }</div>
+            <p id="gc-status" aria-live="polite">Object is reachable.</p>
+          </div><button class="button secondary" id="gc-toggle">Set user = null</button>
+        </div>
+        <p>Garbage collection is not necessarily immediate after assigning <code>null</code>.</p>
+      </section>
+      <section class="lesson" id="context">
+        <h2 class="section-heading">Where JavaScript executes</h2>
+        <p>An execution context is an internal record of the information needed to evaluate code, including bindings,
+          lexical environments and execution state. The JavaScript engine uses execution contexts to manage the
+          currently running code.</p>
+        <figure class="panel nested-diagram">
+          <div class="nested-engine">
+            <strong>JavaScript engine</strong>
+            <div class="nested-stack">
+              <strong>Call stack</strong>
+              <div class="nested-context">
+                <strong>Execution context</strong>
+                <div class="context-split">
+                  <div><b>Bindings</b><small>Variables and functions in scope</small></div>
+                  <div><b>Execution state</b><small>Code currently being evaluated</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="muted">Conceptual view of an engine's active execution state.</figcaption>
+        </figure>
+        <div class="cards two">
+          <article class="card phase creation">
+            <h3>Creation phase</h3>
+            <ul>
+              <li><code>var</code> bindings initialized with <code>undefined</code>.</li>
+              <li>Function declarations initialized with function objects.</li>
+              <li><code>let</code> and <code>const</code> bindings remain uninitialized.</li>
+            </ul>
+          </article>
+          <article class="card phase execution">
+            <h3>Execution phase</h3>
+            <ul>
+              <li>Evaluate statements and expressions.</li>
+              <li>Assign values to bindings.</li>
+              <li>Invoke functions and process return values.</li>
+            </ul>
+          </article>
+        </div>
+        <figure class="panel lesson-diagram">
+          <figcaption>Bindings before and after evaluating the declarations</figcaption>
+          <pre><code>var count = 1;
+let total = 2;</code></pre>
+          <div class="binding-diagram">
+            <div class="diagram-stage">
+              <h3>Creation phase</h3>
+              <dl>
+                <dt><code>count</code></dt>
+                <dd><code>undefined</code></dd>
+                <dt><code>total</code></dt>
+                <dd>Uninitialized</dd>
+              </dl>
+            </div>
+            <span class="diagram-arrow" aria-hidden="true">→</span>
+            <div class="diagram-stage">
+              <h3>After both lines run</h3>
+              <dl>
+                <dt><code>count</code></dt>
+                <dd><code>1</code></dd>
+                <dt><code>total</code></dt>
+                <dd><code>2</code></dd>
+              </dl>
+            </div>
+          </div>
+        </figure>
+        <h3>Types of execution context</h3>
+        <div class="cards three">
+          <article class="card">
+            <h4>Global (GEC)</h4>
+            <p>Global script evaluation.</p>
+          </article>
+          <article class="card">
+            <h4>Function (FEC)</h4>
+            <p>A new context for each function call.</p>
+          </article>
+          <article class="card">
+            <h4>Eval</h4>
+            <p>Evaluation of code through <code>eval()</code>.</p>
+          </article>
+        </div>
+        <p class="muted">Module evaluation also has its own execution context; the three categories above are an
+          introductory classification.</p>
+      </section>
+      <section class="lesson" id="walkthrough">
+        <h2 class="section-heading">Execution context, step by step</h2>
+        <p>Use Next to follow the highlighted line, track global and local bindings, and see how the call stack and
+          console output change. The example comes from the <a
+            href="https://www.youtube.com/watch?v=g4hH9z96S4A&amp;t=106s" target="_blank" rel="noopener">Tech Dev Guru
+            execution context video</a>.</p>
+        <div class="panel simulator">
+          <div class="sim-top">
+            <div><small id="step-count"></small>
+              <h3 id="step-title"></h3>
+            </div><span class="step-phase" id="step-phase"></span>
+          </div>
+          <div class="progress sim-progress"><span id="step-progress"></span></div>
+          <p id="step-description" aria-live="polite"></p>
+          <div class="sim-grid">
+            <div class="code-window">
+              <div class="window-head"><span><i></i><i></i><i></i></span><small>example.js</small></div>
+              <div id="code-lines" class="code-lines"></div>
+            </div>
+            <div class="state-panels">
+              <div class="state">
+                <h4>Global bindings</h4>
+                <dl id="global-memory"></dl>
+              </div>
+              <div class="state">
+                <h4>Function bindings</h4>
+                <dl id="local-memory"></dl>
+              </div>
+            </div>
+          </div>
+          <div class="sim-grid bottom-grid">
+            <div class="state stack-state">
+              <h4>Call stack <small>TOP ↑</small></h4>
+              <div id="call-stack"></div>
+            </div>
+            <div class="console">
+              <h4>Console output</h4>
+              <pre id="console-output" aria-live="polite"></pre>
+            </div>
+          </div>
+          <div class="controls"><button class="button secondary" id="previous">← Previous</button>
+            <div><button class="button quiet" id="reset">Reset</button><button class="button secondary"
+                id="autoplay">Auto play</button></div><button class="button primary" id="next">Next →</button>
+          </div>
+        </div>
+        <h3>What happens when a function returns?</h3>
+        <div class="stack-sequence">
+          <div class="mini-stage"><small>Script begins</small>
+            <div class="mini-stack"><span>Global context</span></div>
+          </div><span class="arrow">→</span>
+          <div class="mini-stage"><small>Function called</small>
+            <div class="mini-stack"><span class="fn">Function context</span><span>Global context</span></div>
+          </div><span class="arrow">→</span>
+          <div class="mini-stage"><small>Function returns</small>
+            <div class="mini-stack"><span>Global context</span></div>
+          </div>
+        </div>
+        <div class="note"><strong>Important:</strong>
+          <p>The function context is removed from the active call stack after the return. Objects and captured bindings
+            can remain alive when referenced elsewhere, as in closures.</p>
+        </div>
+      </section>
+      <section class="lesson" id="hoisting">
+        <h2 class="section-heading">Hoisting and the temporal dead zone</h2>
+        <p>Hoisting describes observable behavior when declarations are processed before their textual position
+          executes. JavaScript does not literally move lines of source code.</p>
+        <div class="cards two">
+          <div class="card">
+            <h3><code>var</code></h3>
+            <pre><code>console.log(x);
+var x = 10;</code></pre>
+            <p class="result">Output: undefined</p>
+          </div>
+          <div class="card">
+            <h3><code>let</code> / <code>const</code></h3>
+            <pre><code>console.log(y);
+let y = 10;</code></pre>
+            <p class="result error">ReferenceError</p>
+          </div>
+          <div class="card">
+            <h3>Function declaration</h3>
+            <pre><code>greet();
+
+function greet() {
+  console.log("Hello");
+}</code></pre>
+            <p class="result">Output: Hello</p>
+          </div>
+          <div class="card">
+            <h3>Function expression</h3>
+            <pre><code>greet();
+
+var greet = function () {
+  console.log("Hello");
+};</code></pre>
+            <p class="result error">TypeError: greet is not a function</p>
+          </div>
+        </div>
+        <p>The Temporal Dead Zone is the time from entering the lexical scope until the binding is initialized.
+          Accessing an uninitialized binding throws a <code>ReferenceError</code>.</p>
+        <figure class="panel lesson-diagram">
+          <figcaption>The lifetime of a <code>let</code> binding</figcaption>
+          <ol class="diagram-flow" role="list">
+            <li class="diagram-stage">
+              <strong>Enter the block</strong>
+              <small>The binding for <code>score</code> is created.</small>
+            </li>
+            <li class="diagram-stage">
+              <strong>Temporal dead zone</strong>
+              <small>Reading <code>score</code> here would throw a <code>ReferenceError</code>.</small>
+            </li>
+            <li class="diagram-stage">
+              <strong>Run the declaration</strong>
+              <small><code>let score = 10;</code> initializes the binding.</small>
+            </li>
+            <li class="diagram-stage">
+              <strong>Read the value</strong>
+              <small><code>console.log(score)</code> prints <code>10</code>.</small>
+            </li>
+          </ol>
+        </figure>
+      </section>
+      <section class="lesson" id="runtime">
+        <h2 class="section-heading">JavaScript runtime and event loop</h2>
+        <p>The JavaScript engine is one component of a runtime. Browsers add Web APIs, event loop and queues. Node.js
+          has a different host environment and APIs.</p>
+        <div class="panel runtime-diagram">
+          <div class="runtime-inner">
+            <h3>Browser runtime</h3>
+            <div class="runtime-top">
+              <div class="diagram-box blue"><strong>JavaScript engine</strong><span>Call stack &amp; heap</span></div>
+              <div class="diagram-box green"><strong>Web APIs</strong><span>Timers, DOM, fetch</span></div>
+            </div>
+            <div class="runtime-middle">Event loop <span>↺</span></div>
+            <div class="runtime-bottom">
+              <div class="diagram-box amber"><strong>Microtask queue</strong><small>Promise reactions</small></div>
+              <div class="diagram-box amber"><strong>Task queue</strong><small>Timer callbacks, events</small></div>
+            </div>
+          </div>
+        </div>
+        <h3>Predict the output</h3>
+        <div class="panel">
+          <pre><code>console.log("Start");
+
+setTimeout(() =&gt; console.log("Timer"), 0);
+
+Promise.resolve().then(() =&gt; {
+  console.log("Promise");
+});
+
+console.log("End");</code></pre><button id="run-async" class="button primary">Run example</button>
+          <div class="async-output" id="async-output" aria-live="polite">Click Run example to see the console output.
+          </div>
+        </div>
+        <figure class="panel lesson-diagram">
+          <figcaption>When each message reaches the console</figcaption>
+          <ol class="diagram-flow" role="list">
+            <li class="diagram-stage">
+              <strong>Synchronous script</strong>
+              <small>Prints <code>Start</code>, schedules the callbacks, then prints <code>End</code>.</small>
+            </li>
+            <li class="diagram-stage">
+              <strong>Microtask checkpoint</strong>
+              <small>The promise reaction runs and prints <code>Promise</code>.</small>
+            </li>
+            <li class="diagram-stage">
+              <strong>Timer task</strong>
+              <small>When the browser runs the timer callback, it prints <code>Timer</code>.</small>
+            </li>
+          </ol>
+        </figure>
+        <p>Even with a delay of zero milliseconds, a timer callback must wait for the current script and the microtask
+          checkpoint to finish.</p>
+      </section>
+      <section class="lesson" id="debugging">
+        <h2 class="section-heading">Inspect execution using DevTools</h2>
+        <ol class="steps-list">
+          <li><b>Open Chrome DevTools</b><span>Right-click → Inspect, or press F12 / Ctrl+Shift+I.</span></li>
+          <li><b>Find the JavaScript source</b><span>Open the Sources tab and locate a script containing the
+              example.</span></li>
+          <li><b>Add breakpoints</b><span>Click the line number before the function call or inside the function.</span>
+          </li>
+          <li><b>Use Step into, over and out</b><span>Inspect Scope and Call Stack while execution is paused.</span>
+          </li>
+          <li><b>Observe the return</b><span>Watch the local scope disappear from the active call stack and the global
+              result update.</span></li>
+        </ol>
+        <details class="card">
+          <summary>Copy this code to a separate script or DevTools Snippet</summary>
+          <pre><code id="debug-code">var a = 41;
+function myFunction(a) {
+  var sum = a + 1;
+  return sum;
+}
+var rr = myFunction(a);
+console.log(rr);
+console.log("Hello World");</code></pre><button class="button secondary" id="copy-debug">Copy code</button><span
+            id="copy-status" role="status"></span>
+        </details>
+      </section>
+     
+    </main>
+  </div>
+</body>
+
+</html>
